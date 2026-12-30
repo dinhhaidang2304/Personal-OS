@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b7be5"/>
+      <stop offset="100%" stop-color="#1b4ea8"/>
+    </linearGradient>
+    <linearGradient id="checkFront" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e8f1ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <!-- Subtle shadow / ribbon fold like MS To-Do -->
+  <path d="M138 268 L216 346 L176 386 L98 308 Z" fill="#133d87" opacity="0.45"/>
+  <path d="M138 264 L216 342 L386 172 L346 132 L216 262 L178 224 Z" fill="url(#checkFront)"/>
+</svg>

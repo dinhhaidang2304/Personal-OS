@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="theme-color" id="meta-theme-color" content="#f3f3f3" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Personal OS</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./diary.css" />
+</head>
+<body data-theme="light" data-accent="blue">
+  <!-- Hidden SVG Filter for Zoho Notebook Tactile Paper Grain (Zero external image!) -->
+  <svg width="0" height="0" style="position:absolute;width:0;height:0;pointer-events:none" aria-hidden="true">
+    <filter id="paper-grain-filter" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" stitchTiles="stitch" result="noise" />
+      <feColorMatrix type="saturate" values="0" in="noise" />
+    </filter>
+  </svg>
+
+  <div id="app" class="app-shell">
+    <!-- Mobile backdrop for sidebar -->
+    <div id="sidebar-backdrop" class="backdrop hidden" aria-hidden="true"></div>
+
+    <!-- Left Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Navigation">
+      <div class="sidebar-top">
+        <div class="brand-row">
+          <div class="brand-info">
+            <img src="./icon.svg" alt="" class="brand-logo" />
+            <div>
+              <div class="brand-name">Personal OS</div>
+              <div class="brand-sub" id="brand-sub">Lưu trực tiếp trên máy</div>
+            </div>
+          </div>
+          <button id="btn-collapse-sidebar" class="icon-btn desktop-only" title="Ẩn thanh bên (Ctrl+\)" aria-label="Hide sidebar">
+            <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2.8" y="3.5" width="14.4" height="13" rx="2"/>
+              <path d="M7.5 3.5v13"/>
+              <path d="M12.5 8l-2 2 2 2"/>
+            </svg>
+          </button>
+          <button id="btn-close-sidebar" class="icon-btn mobile-only" title="Đóng menu" aria-label="Đóng menu">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M5 5l10 10M15 5L5 15" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Search -->
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="8.5" cy="8.5" r="5.5"/>
+            <path d="M13 13l4 4" stroke-linecap="round"/>
+          </svg>
+          <input
+            id="search-input"
+            type="search"
+            enterkeyhint="search"
+            placeholder="Tìm kiếm... (Ctrl+K)"
+            autocomplete="off"
+            aria-label="Search tasks"
+          />
+          <button id="btn-clear-search" class="clear-search-btn hidden" title="Xóa tìm kiếm" aria-label="Clear search">
+            <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M4 4l8 8M12 4l-8 8" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Task lists">
+        <!-- Smart Lists -->
+        <ul class="nav-list" id="smart-lists">
+          <li>
+            <button class="nav-item active" data-view="my-day">
+              <span class="nav-icon sun-icon" aria-hidden="true">
+                <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                  <circle cx="10" cy="10" r="3.5"/>
+                  <path d="M10 2.5v1.6M10 15.9v1.6M2.5 10h1.6M15.9 10h1.6M4.7 4.7l1.1 1.1M14.2 14.2l1.1 1.1M15.3 4.7l-1.1 1.1M5.8 14.2l-1.1 1.1"/>
+                </svg>
+              </span>
+              <span class="nav-label" id="nav-label-my-day">Ngày của tôi</span>
+              <span class="nav-count" data-count="my-day"></span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-item" data-view="important">
+              <span class="nav-icon star-icon" aria-hidden="true">
+                <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+                  <path d="M10 2.7l2.2 4.5 5 .7-3.6 3.5.9 4.9L10 14l-4.5 2.3.9-4.9-3.6-3.5 5-.7z"/>
+                </svg>
+              </span>
+              <span class="nav-label" id="nav-label-important">Quan trọng</span>
+              <span class="nav-count" data-count="important"></span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-item" data-view="planned">
+              <span class="nav-icon calendar-icon" aria-hidden="true">
+                <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4.2" width="14" height="12.8" rx="2"/>
+                  <path d="M3 8.2h14M6.8 2.5v2.8M13.2 2.5v2.8"/>
+                </svg>
+              </span>
+              <span class="nav-label" id="nav-label-planned">Đã lập kế hoạch</span>
+              <span class="nav-count" data-count="planned"></span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-item" data-view="tasks">
+              <span class="nav-icon home-icon" aria-hidden="true">
+                <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3.2 9.4L10 3.4l6.8 6"/>
+                  <path d="M5.2 8.2v8.3h9.6V8.2"/>
+                </svg>
+              </span>
+              <span class="nav-label" id="nav-label-tasks">Tác vụ</span>
+              <span class="nav-count" data-count="tasks"></span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-item" data-view="weekly-report">
+              <span class="nav-icon report-icon" aria-hidden="true">
+                <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 16V10M8.5 16V6M13 16V11.5M17 16V4"/>
+                </svg>
+              </span>
+              <span class="nav-label" id="nav-label-weekly-report">Báo cáo tuần</span>
+              <span class="nav-count" data-count="weekly-report"></span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-item" data-view="goals">
+              <span class="nav-icon goal-icon" aria-hidden="true">
+                <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="10" cy="10" r="7"/>
+                  <circle cx="10" cy="10" r="4"/>
+                  <circle cx="10" cy="10" r="1.4" fill="currentColor" stroke="none"/>
+                </svg>
+              </span>
+              <span class="nav-label" id="nav-label-goals">Mục tiêu</span>
+              <span class="nav-count" data-count="goals"></span>
+            </button>
+          </li>
+        </ul>
+
+        <div class="sidebar-divider"></div>
+
+        <!-- Folders & Custom Lists -->
+        <div class="custom-lists-wrap">
+          <div id="folders-container" class="folders-container"></div>
+          <div id="ungrouped-drop-zone" class="ungrouped-drop-zone">
+            <ul class="nav-list" id="custom-lists"></ul>
+          </div>
+          <div id="archived-lists-section" class="archived-lists-section hidden"></div>
+        </div>
+      </nav>
+
+      <!-- Inline New Folder Form -->
+      <form id="new-folder-form" class="new-folder-form hidden">
+        <span class="folder-form-icon" aria-hidden="true">
+          <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+            <path d="M2.8 5.2a1.6 1.6 0 011.6-1.6h3.5l1.6 1.8h6.1a1.6 1.6 0 011.6 1.6v8.2a1.6 1.6 0 01-1.6 1.6H4.4a1.6 1.6 0 01-1.6-1.6z"/>
+          </svg>
+        </span>
+        <input
+          id="new-folder-input"
+          type="text"
+          placeholder="Tên thư mục mới..."
+          maxlength="80"
+          autocomplete="off"
+          aria-label="New folder"
+        />
+        <button type="button" id="btn-cancel-folder" class="icon-btn tiny-icon-btn" aria-label="Cancel">
+          <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/>
+          </svg>
+        </button>
+      </form>
+
+      <!-- New List + New Folder Bar -->
+      <div class="new-list-box">
+        <span class="new-list-plus" aria-hidden="true">
+          <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M10 4.5v11M4.5 10h11"/>
+          </svg>
+        </span>
+        <input
+          id="new-list-input"
+          type="text"
+          placeholder="Danh sách mới"
+          maxlength="80"
+          aria-label="New list"
+        />
+        <button id="btn-new-folder" type="button" class="new-folder-trigger-btn" title="Tạo thư mục mới" aria-label="New folder">
+          <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2.8 5.2a1.6 1.6 0 011.6-1.6h3.4l1.6 1.8h6.2a1.6 1.6 0 011.6 1.6v7.8a1.6 1.6 0 01-1.6 1.6H4.4a1.6 1.6 0 01-1.6-1.6z"/>
+            <path d="M10 8.5v4.6M7.7 10.8h4.6"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Decluttered Sidebar Footer -->
+      <div class="sidebar-footer">
+        <button id="btn-settings" class="footer-btn settings-footer-btn" title="Cài đặt">
+          <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="10" cy="10" r="2.7"/>
+            <path d="M10 2.7v1.5M10 15.8v1.5M2.7 10h1.5M15.8 10h1.5M4.8 4.8l1.1 1.1M14.1 14.1l1.1 1.1M15.2 4.8l-1.1 1.1M5.9 14.1l-1.1 1.1"/>
+          </svg>
+          <span id="settings-btn-label">Cài đặt</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-area" id="main-area">
+      <!-- Header -->
+      <header class="main-header" id="main-header">
+        <div class="header-left">
+          <button id="btn-open-sidebar" class="icon-btn sidebar-reopen-btn" title="Mở thanh bên (Ctrl+\)" aria-label="Open menu">
+            <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M3 5h14M3 10h14M3 15h14" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <div class="header-title-group">
+            <div class="header-title-row">
+              <span id="view-icon" class="view-icon">☀</span>
+              <h1 id="view-title" class="view-title">Ngày của tôi</h1>
+              <input id="view-title-input" class="view-title-input hidden" type="text" maxlength="80" aria-label="Rename list" />
+            </div>
+            <p id="view-subtitle" class="view-subtitle"></p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <!-- View Mode Dropdown -->
+          <div class="dropdown-wrap" id="view-mode-wrap">
+            <button id="btn-view-mode" class="header-icon-btn" title="Chế độ xem" aria-label="View mode" aria-haspopup="true" aria-expanded="false">
+              <span id="view-mode-icon" aria-hidden="true"></span>
+            </button>
+            <div id="view-mode-menu" class="popover-menu view-mode-popover hidden" role="menu">
+              <div class="popover-section-title" id="view-mode-menu-title">Chế độ xem</div>
+              <button type="button" class="popover-item view-mode-opt active" data-view-mode="list" role="menuitem">
+                <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                  <path d="M4 5.5h12M4 10h12M4 14.5h12"/>
+                </svg>
+                <span id="tab-label-list">Danh sách</span>
+              </button>
+              <button type="button" class="popover-item view-mode-opt" data-view-mode="board" role="menuitem">
+                <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+                  <rect x="3" y="3.5" width="3.8" height="11" rx="1"/>
+                  <rect x="8.1" y="3.5" width="3.8" height="8" rx="1"/>
+                  <rect x="13.2" y="3.5" width="3.8" height="13" rx="1"/>
+                </svg>
+                <span id="tab-label-board">Bảng</span>
+              </button>
+              <button type="button" class="popover-item view-mode-opt" data-view-mode="calendar" role="menuitem">
+                <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4.2" width="14" height="12.8" rx="2"/>
+                  <path d="M3 8.2h14M6.8 2.5v2.8M13.2 2.5v2.8"/>
+                </svg>
+                <span id="tab-label-calendar">Lịch</span>
+              </button>
+              <button type="button" class="popover-item view-mode-opt" data-view-mode="timeline" role="menuitem">
+                <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+                  <path d="M3.5 5.5h7M6.5 10h9M4.5 14.5h6"/>
+                </svg>
+                <span id="tab-label-timeline">Tiến độ</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Sort Dropdown -->
+          <div class="dropdown-wrap" id="sort-wrap">
+            <button id="btn-sort" class="header-icon-btn" title="Sắp xếp" aria-label="Sort" aria-haspopup="true" aria-expanded="false">
+              <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6.5 4v12M4 13.5L6.5 16 9 13.5M13.5 16V4M11 6.5L13.5 4 16 6.5"/>
+              </svg>
+              <span id="sort-active-dot" class="btn-active-dot hidden"></span>
+            </button>
+            <div id="sort-menu" class="popover-menu hidden" role="menu">
+              <button class="popover-item active" data-sort="default" id="sort-opt-default">Mặc định</button>
+              <button class="popover-item" data-sort="important" id="sort-opt-important">Mức độ quan trọng</button>
+              <button class="popover-item" data-sort="priority" id="sort-opt-priority">Độ ưu tiên</button>
+              <button class="popover-item" data-sort="due_date" id="sort-opt-due_date">Ngày kết thúc</button>
+              <button class="popover-item" data-sort="deadline" id="sort-opt-deadline">Deadline</button>
+              <button class="popover-item" data-sort="title" id="sort-opt-title">Theo bảng chữ cái (A-Z)</button>
+              <button class="popover-item" data-sort="created_at" id="sort-opt-created_at">Ngày tạo mới nhất</button>
+            </div>
+          </div>
+
+          <!-- Smart List Background Picker -->
+          <div class="dropdown-wrap" id="bg-picker-wrap">
+            <button id="btn-bg-picker" class="header-icon-btn hidden" title="Chọn hình nền" aria-label="Choose background" aria-haspopup="true" aria-expanded="false">
+              <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3.8" width="14" height="12.4" rx="2"/>
+                <circle cx="7.4" cy="8" r="1.3"/>
+                <path d="M4.2 14.4l3.8-3.8 2.6 2.5 2.4-2.4 2.8 3.7"/>
+              </svg>
+            </button>
+            <div id="bg-picker-menu" class="popover-menu list-options-popover hidden" role="menu">
+              <div class="popover-section-title" id="smart-bg-title">Hình nền toàn trang</div>
+              <div id="smart-bg-picker"></div>
+            </div>
+          </div>
+
+          <!-- Custom List Options (Compact 2-Tab Popover) -->
+          <div class="dropdown-wrap" id="list-options-wrap">
+            <button id="btn-list-options" class="header-icon-btn hidden" title="Tùy chỉnh danh sách" aria-label="List options" aria-haspopup="true" aria-expanded="false">
+              <svg class="ui-svg" viewBox="0 0 20 20" fill="currentColor">
+                <circle cx="4.5" cy="10" r="1.4"/>
+                <circle cx="10" cy="10" r="1.4"/>
+                <circle cx="15.5" cy="10" r="1.4"/>
+              </svg>
+            </button>
+            <div id="list-options-menu" class="popover-menu list-options-popover hidden" role="menu">
+              <div class="popover-tabs">
+                <button type="button" class="popover-tab active" data-pop-tab="style" id="list-opt-tab-style">Biểu tượng & Màu</button>
+                <button type="button" class="popover-tab" data-pop-tab="bg" id="list-opt-tab-bg">Hình nền</button>
+              </div>
+              <div id="list-opt-pane-style" class="popover-tab-pane">
+                <div class="popover-section-title" id="list-opt-icon-title">Biểu tượng</div>
+                <div class="emoji-grid" id="emoji-picker"></div>
+                <div class="popover-section-title" id="list-opt-color-title">Màu sắc</div>
+                <div class="color-grid" id="color-picker"></div>
+              </div>
+              <div id="list-opt-pane-bg" class="popover-tab-pane hidden">
+                <div class="popover-section-title" id="list-opt-bg-title">Hình nền toàn trang</div>
+                <div id="list-bg-picker"></div>
+              </div>
+              <div class="popover-section-title" id="list-opt-folder-title" style="margin-top: 10px;">Thư mục</div>
+              <select id="list-folder-select" class="detail-select compact-folder-select" aria-label="Folder"></select>
+              <div class="popover-divider"></div>
+              <button class="popover-item" id="btn-rename-list">Đổi tên danh sách</button>
+              <button class="popover-item" id="btn-archive-list">Lưu trữ danh sách</button>
+              <button class="popover-item danger" id="btn-delete-list">Xóa danh sách</button>
+            </div>
+          </div>
+
+          <!-- My Day Suggestions Toggle (Far-right prominent pin) -->
+          <button id="btn-suggestions" class="header-icon-btn suggestions-prominent-btn hidden" title="Đề xuất cho hôm nay" aria-label="Suggestions">
+            <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7.5 14h5M8 16.5h4M10 3a4.7 4.7 0 00-3.1 8.2c.6.6 1 1.3 1.1 2.1h4c.1-.8.5-1.5 1.1-2.1A4.7 4.7 0 0010 3z"/>
+            </svg>
+            <span id="suggestions-badge" class="suggestions-badge hidden" aria-hidden="true"></span>
+          </button>
+
+          <!-- Mobile Overflow Menu (Hidden on Desktop; consolidates secondary header actions) -->
+          <div class="dropdown-wrap mobile-more-wrap" id="mobile-more-wrap">
+            <button type="button" id="btn-mobile-more" class="header-icon-btn" title="Tùy chọn" aria-label="More options" aria-haspopup="true" aria-expanded="false">
+              <svg class="ui-svg" viewBox="0 0 20 20" fill="currentColor">
+                <circle cx="4.5" cy="10" r="1.5"/>
+                <circle cx="10" cy="10" r="1.5"/>
+                <circle cx="15.5" cy="10" r="1.5"/>
+              </svg>
+            </button>
+            <div id="mobile-more-menu" class="popover-menu mobile-more-popover hidden" role="menu"></div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Archived List Banner -->
+      <div id="archived-list-banner" class="archived-list-banner hidden" role="status">
+        <div class="archived-list-banner-main">
+          <span class="archived-list-banner-icon" aria-hidden="true">
+            <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2.8" y="3.5" width="14.4" height="3.5" rx="1"/>
+              <path d="M4.2 7v8.2a1.3 1.3 0 001.3 1.3h9a1.3 1.3 0 001.3-1.3V7"/>
+              <path d="M8.2 10.6h3.6"/>
+            </svg>
+          </span>
+          <span id="archived-list-banner-text" class="archived-list-banner-text"></span>
+        </div>
+        <button type="button" id="btn-banner-unarchive" class="btn-secondary btn-sm archived-list-banner-btn"></button>
+      </div>
+
+      <!-- Local App Update Available Banner (Hidden in Cloud/Demo mode) -->
+      <div id="update-available-banner" class="update-banner hidden" role="status">
+        <div class="update-banner-main">
+          <span class="update-banner-icon" aria-hidden="true">
+            <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 3.5v8.5M6.8 9.2L10 12.4l3.2-3.2M4.2 15.8h11.6"/>
+            </svg>
+          </span>
+          <span id="update-banner-text" class="update-banner-text"></span>
+        </div>
+        <div class="update-banner-actions">
+          <button type="button" id="btn-banner-update-now" class="primary-btn btn-sm"></button>
+          <button type="button" id="btn-banner-update-later" class="secondary-btn btn-sm"></button>
+        </div>
+      </div>
+
+      <!-- Workspace Content Container -->
+      <div class="main-scroll" id="main-scroll">
+        <div id="tasks-container" class="tasks-container"></div>
+        <div id="diary-workspace" class="diary-merge-workspace hidden"></div>
+      </div>
+
+      <!-- Mobile Backdrop for Quick-Add Bottom Sheet (hidden on Desktop) -->
+      <div id="mobile-add-backdrop" class="mobile-add-backdrop hidden" aria-hidden="true"></div>
+
+      <!-- Add Task Bar (Pinned to bottom on Desktop; transforms into minimal Todoist-style Bottom Sheet on Mobile <= 768px via FAB) -->
+      <section class="add-task-section" id="add-task-section">
+        <form id="add-task-form" class="add-task-card">
+          <div class="mobile-sheet-grabber" id="mobile-sheet-grabber" aria-hidden="true"><span></span></div>
+          <div class="add-task-row">
+            <span class="add-task-circle" aria-hidden="true">
+              <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <path d="M10 4.8v10.4M4.8 10h10.4"/>
+              </svg>
+            </span>
+            <div class="nlp-input-wrap" id="nlp-input-wrap">
+              <div id="nlp-input-backdrop" class="nlp-input-backdrop" aria-hidden="true"></div>
+              <input
+                id="add-task-input"
+                type="text"
+                enterkeyhint="done"
+                placeholder="Thêm tác vụ..."
+                maxlength="300"
+                autocomplete="off"
+                spellcheck="false"
+              />
+            </div>
+            <button type="button" id="btn-ai-parse" class="ai-bar-btn" title="Tách đoạn văn bản thành nhiều tác vụ bằng Gemini AI">
+              <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10 2.5l1.6 4.4L16 8.5l-4.4 1.6L10 14.5l-1.6-4.4L4 8.5l4.4-1.6z"/>
+                <path d="M15.5 13l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/>
+              </svg>
+              <span id="btn-ai-parse-text">AI tách việc</span>
+            </button>
+            <button type="submit" id="btn-add-task-submit" class="add-submit-btn hidden">Thêm</button>
+          </div>
+          <!-- Todoist-style #List Autocomplete Popover -->
+          <div id="nlp-autocomplete" class="nlp-autocomplete hidden" role="listbox" aria-label="List suggestions"></div>
+          <!-- Live NLP Preview Bar -->
+          <div id="nlp-preview-bar" class="nlp-preview-bar hidden"></div>
+          <div id="add-task-options" class="add-task-options hidden">
+            <div id="nlp-hint-line" class="nlp-hint-line"></div>
+            <div class="quick-pills">
+              <button type="button" id="draft-my-day" class="draft-pill">
+                <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                  <circle cx="10" cy="10" r="3.2"/>
+                  <path d="M10 3v1.5M10 15.5V17M3 10h1.5M15.5 10H17M5 5l1.1 1.1M13.9 13.9L15 15M15 5l-1.1 1.1M6.1 13.9L5 15"/>
+                </svg>
+                <span id="draft-myday-text">Ngày của tôi</span>
+              </button>
+              <button type="button" id="draft-important" class="draft-pill">
+                <span class="draft-star-glyph" aria-hidden="true">☆</span>
+                <span id="draft-important-text">Quan trọng</span>
+              </button>
+              <div class="draft-date-group">
+                <button type="button" class="draft-pill" data-draft-due="today" id="draft-due-today">Hôm nay</button>
+                <button type="button" class="draft-pill" data-draft-due="tomorrow" id="draft-due-tomorrow">Ngày mai</button>
+                <button type="button" class="draft-pill" data-draft-due="next-week" id="draft-due-nextweek">Tuần sau</button>
+                <button type="button" id="draft-due-btn" class="draft-pill" title="Ngày kết thúc">
+                  <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4.2" width="14" height="12.8" rx="2"/>
+                    <path d="M3 8.2h14M6.8 2.5v2.8M13.2 2.5v2.8"/>
+                  </svg>
+                  <span id="draft-due-btn-text"></span>
+                </button>
+                <button type="button" id="draft-due-clear" class="draft-clear-btn hidden" aria-label="Clear due date">×</button>
+
+                <button type="button" id="draft-priority-btn" class="draft-pill" aria-haspopup="listbox" aria-expanded="false">
+                  <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 15.5v-3M8 15.5V9.5M12 15.5v-9M16 15.5V4"/>
+                  </svg>
+                  <span id="draft-priority-btn-text">Ưu tiên...</span>
+                </button>
+
+                <button type="button" id="draft-duration-btn" class="draft-pill" aria-haspopup="listbox" aria-expanded="false">
+                  <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="10" cy="10.5" r="6.2"/>
+                    <path d="M10 7v3.5l2.2 1.4M7.8 2.6h4.4"/>
+                  </svg>
+                  <span id="draft-duration-btn-text">Thời lượng...</span>
+                </button>
+
+                <button type="button" id="draft-deadline-btn" class="draft-pill deadline-picker-label" title="Deadline">
+                  <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 3.5h8M6 16.5h8M6.8 3.5c0 3 3.2 4.5 3.2 6.5s-3.2 3.5-3.2 6.5M13.2 3.5c0 3-3.2 4.5-3.2 6.5s3.2 3.5 3.2 6.5"/>
+                  </svg>
+                  <span id="draft-deadline-btn-text"></span>
+                </button>
+                <button type="button" id="draft-deadline-clear" class="draft-clear-btn hidden" aria-label="Clear deadline">×</button>
+              </div>
+              <button type="button" id="btn-mobile-sheet-ai" class="mobile-sheet-ai-btn" title="AI tách việc" aria-label="AI split tasks">
+                <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10 2.5l1.6 4.4L16 8.5l-4.4 1.6L10 14.5l-1.6-4.4L4 8.5l4.4-1.6z"/>
+                </svg>
+              </button>
+              <button type="submit" id="btn-mobile-sheet-submit" class="mobile-sheet-submit-btn" aria-label="Thêm tác vụ" disabled>
+                <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10 15.5V4.5M5.5 9l4.5-4.5L14.5 9"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <!-- Right Detail Panel (Minimal Property Drawer) -->
+    <aside id="detail-panel" class="detail-panel hidden" aria-label="Task details">
+      <div class="detail-header">
+        <span class="detail-heading" id="detail-heading">Chi tiết tác vụ</span>
+        <button id="btn-close-detail" class="icon-btn" title="Đóng (Esc)" aria-label="Close">
+          <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M5 5l10 10M15 5L5 15" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="detail-body" id="detail-body">
+        <!-- Breadcrumb (Project & Goal), Title, Quick Actions -->
+        <section class="detail-section detail-top-section">
+          <div class="detail-breadcrumb-row">
+            <button type="button" id="detail-list-btn" class="detail-crumb-btn" aria-haspopup="listbox" aria-expanded="false" title="List">
+              <span id="detail-list-display" class="fluent-select-value">Tác vụ</span>
+              <svg class="ui-svg detail-crumb-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 8l4 4 4-4"/>
+              </svg>
+            </button>
+            <span class="detail-crumb-sep" aria-hidden="true">/</span>
+            <div class="detail-crumb-goal-wrap">
+              <button type="button" id="detail-goal-btn" class="detail-crumb-btn" aria-haspopup="listbox" aria-expanded="false" title="Goal">
+                <svg class="ui-svg detail-goal-inline-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="10" cy="10" r="6.8"/>
+                  <circle cx="10" cy="10" r="3.6"/>
+                  <circle cx="10" cy="10" r="1.2" fill="currentColor" stroke="none"/>
+                </svg>
+                <span id="detail-goal-display" class="fluent-select-value">+ Goal</span>
+                <svg class="ui-svg detail-crumb-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 8l4 4 4-4"/>
+                </svg>
+              </button>
+              <button type="button" class="prop-clear-btn detail-crumb-clear hidden" id="detail-goal-clear" aria-label="Clear goal link">×</button>
+            </div>
+          </div>
+
+          <div class="detail-title-row">
+            <button id="detail-complete-btn" class="task-checkbox" type="button" aria-label="Complete"></button>
+            <textarea id="detail-title-input" class="detail-title-input" rows="2" maxlength="300" aria-label="Task title"></textarea>
+            <button id="detail-star-btn" class="star-btn" type="button" aria-label="Important">☆</button>
+          </div>
+          <div class="detail-top-chips">
+            <button id="detail-myday-btn" class="detail-chip-btn detail-myday-chip" type="button">
+              <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                <circle cx="10" cy="10" r="3.2"/>
+                <path d="M10 3v1.5M10 15.5V17M3 10h1.5M15.5 10H17M5 5l1.1 1.1M13.9 13.9L15 15M15 5l-1.1 1.1M6.1 13.9L5 15"/>
+              </svg>
+              <span id="detail-myday-label" class="action-text">Ngày của tôi</span>
+              <span id="detail-myday-remove" class="action-clear hidden">×</span>
+            </button>
+            <button id="detail-doing-btn" class="detail-chip-btn" type="button">
+              <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+                <circle cx="10" cy="10" r="6.6"/>
+                <path d="M10 3.4a6.6 6.6 0 0 1 0 13.2z" fill="currentColor" stroke="none"/>
+              </svg>
+              <span id="detail-doing-label">Đang làm</span>
+            </button>
+            <button id="detail-priority-btn" class="detail-chip-btn detail-prio-chip" type="button" aria-haspopup="listbox" aria-expanded="false">
+              <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 3v14M5 4h9.5l-2 3.5 2 3.5H5"/>
+              </svg>
+              <span id="detail-priority-display">P4</span>
+              <svg class="ui-svg detail-chip-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 8l4 4 4-4"/>
+              </svg>
+            </button>
+          </div>
+        </section>
+
+        <!-- Steps / Subtasks (Collapsible) -->
+        <section class="detail-section detail-steps-section">
+          <div class="detail-steps-header">
+            <button type="button" id="detail-steps-toggle" class="detail-steps-toggle" aria-expanded="true">
+              <svg class="ui-svg detail-steps-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 8l4 4 4-4"/>
+              </svg>
+              <span class="detail-section-label" id="detail-steps-label" style="margin-bottom:0;">Các bước thực hiện</span>
+              <span id="detail-steps-count" class="detail-steps-count hidden">0/0</span>
+            </button>
+            <button type="button" id="btn-ai-steps" class="ai-spark-btn">
+              <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10 2.5l1.6 4.4L16 8.5l-4.4 1.6L10 14.5l-1.6-4.4L4 8.5l4.4-1.6z"/>
+              </svg>
+              <span id="btn-ai-steps-text">AI gợi ý bước</span>
+            </button>
+          </div>
+          <div id="detail-steps-progress" class="detail-steps-progress hidden" aria-hidden="true">
+            <div id="detail-steps-progress-fill" class="detail-steps-progress-fill"></div>
+          </div>
+          <ul id="detail-steps-list" class="steps-list"></ul>
+          <form id="add-step-form" class="add-step-form">
+            <span class="add-step-plus">
+              <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <path d="M10 4.5v11M4.5 10h11"/>
+              </svg>
+            </span>
+            <input id="add-step-input" type="text" enterkeyhint="done" placeholder="Thêm bước" maxlength="200" autocomplete="off" />
+            <button type="button" class="step-add-date-btn" id="add-step-deadline-btn" title="Đặt deadline cho bước này">
+              <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 3.5h8M6 16.5h8M6.8 3.5c0 3 3.2 4.5 3.2 6.5s-3.2 3.5-3.2 6.5M13.2 3.5c0 3-3.2 4.5-3.2 6.5s3.2 3.5 3.2 6.5"/>
+              </svg>
+            </button>
+          </form>
+          <div id="ai-steps-preview" class="ai-steps-preview hidden"></div>
+        </section>
+
+        <!-- Compact Properties (Progressive Disclosure) -->
+        <section class="detail-section detail-props-section detail-props-compact">
+          <!-- When Summary Row (Start + End + Time + Duration combined) -->
+          <div class="prop-item detail-when-item" id="detail-when-item">
+            <div class="prop-row detail-when-row">
+              <button type="button" class="detail-when-btn" id="detail-when-btn" aria-expanded="false">
+                <svg class="ui-svg prop-when-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4.2" width="14" height="12.8" rx="2"/>
+                  <path d="M3 8.2h14M6.8 2.5v2.8M13.2 2.5v2.8"/>
+                </svg>
+                <span id="detail-when-display" class="prop-date-text">Chưa đặt lịch</span>
+                <svg class="ui-svg detail-when-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 8l4 4 4-4"/>
+                </svg>
+              </button>
+              <button type="button" class="prop-clear-btn hidden" id="detail-when-clear" aria-label="Clear schedule">×</button>
+            </div>
+
+            <!-- Collapsible Detailed Schedule Drawer -->
+            <div class="detail-when-drawer hidden" id="detail-when-drawer">
+              <!-- Start Date -->
+              <div class="prop-item" data-prop="start">
+                <div class="prop-row">
+                  <span class="prop-label">
+                    <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="4.2" width="14" height="12.8" rx="2"/>
+                      <path d="M3 8.2h14M6.8 2.5v2.8M13.2 2.5v2.8"/>
+                    </svg>
+                    <span id="detail-start-label">Ngày bắt đầu</span>
+                  </span>
+                  <div class="prop-value-wrap">
+                    <button type="button" class="prop-date-btn" id="detail-start-btn" title="Chọn ngày">
+                      <span id="detail-start-display" class="prop-date-text">Chưa đặt</span>
+                    </button>
+                    <button type="button" class="prop-clear-btn hidden" id="detail-start-clear" aria-label="Clear start date">×</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- End Date -->
+              <div class="prop-item" data-prop="end">
+                <div class="prop-row">
+                  <span class="prop-label">
+                    <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="4.2" width="14" height="12.8" rx="2"/>
+                      <path d="M3 8.2h14M7.2 12.2l2 2 3.8-3.8"/>
+                    </svg>
+                    <span id="detail-end-label">Ngày kết thúc</span>
+                  </span>
+                  <div class="prop-value-wrap">
+                    <button type="button" class="prop-date-btn" id="detail-end-btn" title="Chọn ngày">
+                      <span id="detail-end-display" class="prop-date-text">Chưa đặt</span>
+                    </button>
+                    <button type="button" class="prop-clear-btn hidden" id="detail-end-clear" aria-label="Clear end date">×</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Time-block (Start Time on Calendar) -->
+              <div class="prop-item" data-prop="scheduled_time">
+                <div class="prop-row">
+                  <span class="prop-label">
+                    <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="10" cy="10" r="7"/>
+                      <path d="M10 6v4l2.8 1.8"/>
+                    </svg>
+                    <span id="detail-time-label">Giờ trên lịch</span>
+                  </span>
+                  <div class="prop-value-wrap">
+                    <input type="time" id="detail-time-input" class="prop-time-input" step="900" aria-label="Scheduled time" />
+                    <button type="button" class="prop-clear-btn hidden" id="detail-time-clear" aria-label="Clear scheduled time">×</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Duration -->
+              <div class="prop-item" data-prop="duration">
+                <div class="prop-row">
+                  <span class="prop-label">
+                    <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="10" cy="10.5" r="6.5"/>
+                      <path d="M10 7v3.6l2.4 1.6M7.5 2.5h5"/>
+                    </svg>
+                    <span id="detail-duration-label">Thời lượng</span>
+                  </span>
+                  <div class="prop-value-wrap">
+                    <div class="prop-duration-inline">
+                      <input type="number" inputmode="numeric" id="detail-duration-num" class="prop-num-input" min="1" step="1" placeholder="—" aria-label="Duration value" />
+                      <select id="detail-duration-unit" class="prop-unit-select" aria-label="Duration unit">
+                        <option value="m" id="dur-opt-m">phút</option>
+                        <option value="h" id="dur-opt-h">giờ</option>
+                        <option value="d" id="dur-opt-d">ngày</option>
+                      </select>
+                    </div>
+                    <button type="button" class="prop-quick-toggle" data-toggle-quick="duration" title="Chọn nhanh">
+                      <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 8l4 4 4-4"/>
+                      </svg>
+                    </button>
+                    <button type="button" class="prop-clear-btn hidden" id="detail-duration-clear" aria-label="Clear duration">×</button>
+                  </div>
+                </div>
+                <div class="prop-quick-strip hidden" id="prop-quick-duration">
+                  <button type="button" class="mini-pill" data-dur-preset="30" id="dur-preset-30">30p</button>
+                  <button type="button" class="mini-pill" data-dur-preset="60">1h</button>
+                  <button type="button" class="mini-pill" data-dur-preset="120">2h</button>
+                  <button type="button" class="mini-pill" data-dur-preset="1440">1d</button>
+                  <button type="button" class="mini-pill" data-dur-preset="4320">3d</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Deadline (shown when set or warning) -->
+          <div class="prop-item hidden" id="detail-deadline-card" data-prop="deadline">
+            <div class="prop-row">
+              <span class="prop-label">
+                <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 3.5h8M6 16.5h8M6.8 3.5c0 3 3.2 4.5 3.2 6.5s-3.2 3.5-3.2 6.5M13.2 3.5c0 3-3.2 4.5-3.2 6.5s3.2 3.5 3.2 6.5"/>
+                </svg>
+                <span id="detail-deadline-label">Deadline</span>
+              </span>
+              <div class="prop-value-wrap">
+                <button type="button" class="prop-date-btn" id="detail-deadline-btn" title="Chọn ngày">
+                  <span id="detail-deadline-display" class="prop-date-text">Chưa đặt</span>
+                </button>
+                <button type="button" class="prop-clear-btn hidden" id="detail-deadline-clear" aria-label="Clear deadline">×</button>
+              </div>
+            </div>
+            <div id="detail-deadline-status" class="deadline-status-badge hidden"></div>
+          </div>
+
+          <!-- Reminder (shown when set) -->
+          <div class="prop-item hidden" id="detail-reminder-item" data-prop="reminder">
+            <div class="prop-row">
+              <span class="prop-label">
+                <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5.5 13.5h9l-1-2V8.8a3.5 3.5 0 00-7 0v2.7l-1 2z"/>
+                  <path d="M8.5 15.5a1.6 1.6 0 003 0"/>
+                </svg>
+                <span id="detail-reminder-label">Nhắc nhở</span>
+              </span>
+              <div class="prop-value-wrap">
+                <button type="button" class="prop-date-btn rem-add-inline-btn" id="detail-reminder-btn" title="Thêm nhắc nhở">
+                  <span id="detail-reminder-display" class="prop-date-text">+ Thêm</span>
+                </button>
+                <button type="button" class="prop-clear-btn hidden" id="detail-reminder-clear" aria-label="Clear reminder">×</button>
+              </div>
+            </div>
+            <div id="detail-reminder-list" class="detail-reminder-list"></div>
+          </div>
+
+          <!-- Recurrence / Repeat (shown when set) -->
+          <div class="prop-item hidden" id="detail-recurrence-item" data-prop="recurrence">
+            <div class="prop-row">
+              <span class="prop-label">
+                <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.5 4.5l2.2 2.2-2.2 2.2"/>
+                  <path d="M3.8 10V8.5a1.8 1.8 0 011.8-1.8h11.1"/>
+                  <path d="M5.5 15.5l-2.2-2.2 2.2-2.2"/>
+                  <path d="M16.2 10v1.5a1.8 1.8 0 01-1.8 1.8H3.3"/>
+                </svg>
+                <span id="detail-recurrence-label">Lặp lại</span>
+              </span>
+              <div class="prop-value-wrap">
+                <button type="button" class="prop-date-btn" id="detail-recurrence-btn" title="Đặt lịch lặp lại">
+                  <span id="detail-recurrence-display" class="prop-date-text">Không lặp</span>
+                </button>
+                <button type="button" class="prop-clear-btn hidden" id="detail-recurrence-clear" aria-label="Clear recurrence">×</button>
+              </div>
+            </div>
+            <div class="prop-sub-action hidden" id="detail-complete-forever-wrap">
+              <button type="button" class="complete-forever-btn" id="detail-complete-forever-btn">
+                <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3.5 10.5l3.2 3.2 6.8-7.4"/>
+                  <path d="M10.5 13.7l1.8 1.8 4.8-5.2"/>
+                </svg>
+                <span id="detail-complete-forever-text">Hoàn thành vĩnh viễn</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Progressive Disclosure Add Chips (only shows unset fields) -->
+          <div class="detail-add-props-row" id="detail-add-props-row">
+            <button type="button" class="detail-add-chip" id="detail-add-deadline-btn">+ Deadline</button>
+            <button type="button" class="detail-add-chip" id="detail-add-reminder-btn">+ Nhắc nhở</button>
+            <button type="button" class="detail-add-chip" id="detail-add-repeat-btn">+ Lặp lại</button>
+          </div>
+        </section>
+
+        <!-- Notes (Markdown Editor & Preview) -->
+        <section class="detail-section detail-note-section">
+          <div class="detail-note-header">
+            <label for="detail-note-input" class="detail-section-label" id="detail-note-label" style="margin-bottom:0;">Ghi chú</label>
+            <div class="note-header-actions">
+              <div class="note-md-toolbar" id="note-md-toolbar">
+                <button type="button" class="note-md-btn" data-md="bold" id="md-btn-bold" title="In đậm"><strong>B</strong></button>
+                <button type="button" class="note-md-btn" data-md="italic" id="md-btn-italic" title="In nghiêng"><em>I</em></button>
+                <button type="button" class="note-md-btn" data-md="code" id="md-btn-code" title="Mã code">&lt;/&gt;</button>
+                <button type="button" class="note-md-btn" data-md="bullet" id="md-btn-bullet" title="Danh sách">•</button>
+                <button type="button" class="note-md-btn" data-md="check" id="md-btn-check" title="Checklist">☑</button>
+                <button type="button" class="note-md-btn" data-md="link" id="md-btn-link" title="Chèn liên kết">🔗</button>
+              </div>
+              <button type="button" id="btn-note-preview" class="note-mode-btn">Xem</button>
+              <span id="note-save-status" class="note-save-status"></span>
+            </div>
+          </div>
+          <textarea
+            id="detail-note-input"
+            class="detail-note-input"
+            rows="4"
+            placeholder="Thêm ghi chú cho tác vụ này..."
+          ></textarea>
+          <div id="detail-note-preview" class="detail-note-preview hidden"></div>
+        </section>
+      </div>
+
+      <div class="detail-footer">
+        <span id="detail-created-at" class="detail-created-at"></span>
+        <button id="detail-delete-btn" class="delete-task-btn" aria-label="Delete task">
+          <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3.8 5.5h12.4M7.8 5.5V4a1 1 0 011-1h2.4a1 1 0 011 1v1.5M5.5 5.5l.8 10.5a1.2 1.2 0 001.2 1.1h5a1.2 1.2 0 001.2-1.1l.8-10.5"/>
+          </svg>
+          <span id="detail-delete-text">Xóa</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- My Day Suggestions Right Side Panel -->
+    <aside id="suggestions-drawer" class="suggestions-panel hidden" aria-label="Suggestions">
+      <div class="detail-header">
+        <span class="suggestions-header-title">
+          <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7.5 14h5M8 16.5h4M10 3a4.7 4.7 0 00-3.1 8.2c.6.6 1 1.3 1.1 2.1h4c.1-.8.5-1.5 1.1-2.1A4.7 4.7 0 0010 3z"/>
+          </svg>
+          <span class="detail-heading" id="suggestions-title">Đề xuất cho hôm nay</span>
+        </span>
+        <button id="btn-close-suggestions" class="icon-btn" title="Đóng (Esc)" aria-label="Close">
+          <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M5 5l10 10M15 5L5 15" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <p id="suggestions-sub" class="suggestions-subbar">Các công việc chưa hoàn thành khác</p>
+      <div id="suggestions-list" class="suggestions-list"></div>
+    </aside>
+
+    <!-- Reflection Mode Slide-out Right Drawer (☑ Dò lại hôm nay) -->
+    <aside id="diary-review-drawer" class="suggestions-panel diary-review-drawer hidden" aria-label="Today's Context">
+      <div class="detail-header">
+        <span class="suggestions-header-title">
+          <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3.2" y="3.2" width="13.6" height="13.6" rx="3"/>
+            <path d="M6.8 10.2l2.3 2.3 4.4-4.8"/>
+          </svg>
+          <span class="detail-heading" id="diary-drawer-title">Dò lại hôm nay</span>
+        </span>
+        <button id="btn-close-diary-drawer" class="icon-btn" title="Đóng (Esc)" aria-label="Close">
+          <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M5 5l10 10M15 5L5 15" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <div id="diary-drawer-list" class="suggestions-list"></div>
+    </aside>
+  </div>
+
+  <!-- Mobile Floating Action Button (Context-aware: Add Task / New Note / New Goal; hidden on Desktop) -->
+  <button type="button" id="mobile-fab" class="mobile-fab" data-fab-mode="task" aria-label="Thêm tác vụ" title="Thêm tác vụ">
+    <span class="mobile-fab-icon" id="mobile-fab-icon" aria-hidden="true">
+      <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+        <path d="M10 4v12M4 10h12"/>
+      </svg>
+    </span>
+  </button>
+
+  <!-- Mobile Bottom Navigation Bar (Visible only <= 768px; 1-thumb ergonomics) -->
+  <nav id="mobile-bottom-nav" class="mobile-bottom-nav" aria-label="Mobile navigation">
+    <button type="button" class="mobile-nav-btn active" data-mobile-nav="my-day" aria-current="page">
+      <span class="mobile-nav-icon" aria-hidden="true">
+        <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+          <circle cx="10" cy="10" r="3.5"/>
+          <path d="M10 2.5v1.6M10 15.9v1.6M2.5 10h1.6M15.9 10h1.6M4.7 4.7l1.1 1.1M14.2 14.2l1.1 1.1M15.3 4.7l-1.1 1.1M5.8 14.2l-1.1 1.1"/>
+        </svg>
+      </span>
+      <span class="mobile-nav-label" id="mobile-nav-lbl-myday">Hôm nay</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-mobile-nav="planned">
+      <span class="mobile-nav-icon" aria-hidden="true">
+        <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4.2" width="14" height="12.8" rx="2"/>
+          <path d="M3 8.2h14M6.8 2.5v2.8M13.2 2.5v2.8"/>
+        </svg>
+      </span>
+      <span class="mobile-nav-label" id="mobile-nav-lbl-planned">Lịch</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-mobile-nav="tasks">
+      <span class="mobile-nav-icon" aria-hidden="true">
+        <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3.2 9.4L10 3.4l6.8 6"/>
+          <path d="M5.2 8.2v8.3h9.6V8.2"/>
+        </svg>
+      </span>
+      <span class="mobile-nav-label" id="mobile-nav-lbl-tasks">Tác vụ</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-mobile-nav="reflect">
+      <span class="mobile-nav-icon" aria-hidden="true">
+        <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4.8 3.2h9.6a1.4 1.4 0 011.4 1.4v10.8a1.4 1.4 0 01-1.4 1.4H4.8a1.4 1.4 0 01-1.4-1.4V4.6a1.4 1.4 0 011.4-1.4z"/>
+          <path d="M6.8 3.2v13.6M9.6 7.4h3.6M9.6 10.6h3.6"/>
+        </svg>
+      </span>
+      <span class="mobile-nav-label" id="mobile-nav-lbl-reflect">Phản tư</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-mobile-nav="menu" aria-controls="sidebar" aria-expanded="false">
+      <span class="mobile-nav-icon" aria-hidden="true">
+        <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M3.5 5.5h13M3.5 10h13M3.5 14.5h13"/>
+        </svg>
+      </span>
+      <span class="mobile-nav-label" id="mobile-nav-lbl-menu">Menu</span>
+    </button>
+  </nav>
+
+  <!-- Context Menu -->
+  <div id="context-menu" class="context-menu hidden" role="menu"></div>
+
+  <!-- Sidebar List Quick-Edit Popover -->
+  <div id="sidebar-list-popover" class="popover-menu list-options-popover sidebar-list-popover hidden" role="dialog" aria-label="Edit list"></div>
+
+  <!-- Reusable Fluent Date/Time Picker Popover -->
+  <div id="fluent-date-popover" class="fluent-date-popover hidden" role="dialog" aria-label="Date picker"></div>
+
+  <!-- Reusable Fluent Select Dropdown Popover -->
+  <div id="fluent-select-popover" class="fluent-select-popover hidden" role="listbox" aria-label="Select option"></div>
+
+  <!-- Reusable Fluent Recurrence Popover -->
+  <div id="fluent-recurrence-popover" class="fluent-recurrence-popover hidden" role="dialog" aria-label="Repeat schedule"></div>
+
+  <!-- Reusable Todoist-style Reminder Popover -->
+  <div id="fluent-reminder-popover" class="fluent-reminder-popover hidden" role="dialog" aria-label="Reminders"></div>
+
+  <!-- Unified Settings Modal -->
+  <div id="settings-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+    <div class="modal-card settings-modal-card">
+      <div class="modal-header">
+        <h2 id="settings-modal-title">Cài đặt</h2>
+        <button id="btn-close-settings" class="icon-btn" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body settings-modal-body">
+        <!-- Cloud Account & Sync Section (Cloud mode only) -->
+        <section class="settings-section hidden" id="settings-sec-cloud-wrap">
+          <div class="settings-section-title" id="settings-sec-cloud">Tài khoản &amp; Đồng bộ Cloud</div>
+          <div class="settings-card cloud-account-card">
+            <div class="cloud-account-row">
+              <div class="cloud-user-info">
+                <div class="cloud-avatar-wrap">
+                  <img id="cloud-user-avatar" class="cloud-user-avatar hidden" src="" alt="" referrerpolicy="no-referrer" />
+                  <span id="cloud-user-avatar-fallback" class="cloud-user-avatar-fallback" aria-hidden="true">G</span>
+                </div>
+                <div class="cloud-user-text">
+                  <div class="cloud-user-name-row">
+                    <strong id="cloud-user-name">Personal OS</strong>
+                    <span id="cloud-sync-pill" class="ts-status-pill connected">☁️ Đã đồng bộ</span>
+                  </div>
+                  <div id="cloud-user-email" class="muted-small"></div>
+                </div>
+              </div>
+              <button type="button" id="btn-cloud-logout" class="secondary-btn danger-outline cloud-logout-btn">
+                <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7.5 16.5h-3a1.5 1.5 0 01-1.5-1.5V5a1.5 1.5 0 011.5-1.5h3"/>
+                  <path d="M13 13.5L16.5 10 13 6.5"/>
+                  <path d="M16.5 10H7.5"/>
+                </svg>
+                <span id="cloud-logout-text">Đăng xuất</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Appearance Section -->
+        <section class="settings-section">
+          <div class="settings-section-title" id="settings-sec-appearance">Giao diện</div>
+          <div class="settings-card">
+            <div class="settings-row">
+              <div class="settings-row-info">
+                <strong id="settings-style-label">Phong cách thiết kế</strong>
+                <p class="muted-small" id="settings-style-desc">Chuyển đổi tức thì giữa Windows 11 Fluent 2 và Google Material 3.</p>
+              </div>
+              <div class="fluent-segmented" id="settings-style-seg">
+                <button type="button" class="fluent-seg-btn" data-style-val="fluent" id="seg-style-fluent">Fluent 2</button>
+                <button type="button" class="fluent-seg-btn" data-style-val="material" id="seg-style-material">Material 3</button>
+              </div>
+            </div>
+            <div class="settings-row">
+              <div class="settings-row-info">
+                <strong id="settings-theme-label">Chủ đề màu</strong>
+              </div>
+              <div class="fluent-segmented" id="settings-theme-seg">
+                <button type="button" class="fluent-seg-btn" data-theme-val="light" id="seg-theme-light">
+                  <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                    <circle cx="10" cy="10" r="3.4"/>
+                    <path d="M10 3v1.5M10 15.5V17M3 10h1.5M15.5 10H17M5 5l1.1 1.1M13.9 13.9L15 15M15 5l-1.1 1.1M6.1 13.9L5 15"/>
+                  </svg>
+                  <span id="seg-theme-light-text">Sáng</span>
+                </button>
+                <button type="button" class="fluent-seg-btn" data-theme-val="dark" id="seg-theme-dark">
+                  <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M15.8 12.6A6.5 6.5 0 017.4 4.2a6.6 6.6 0 108.4 8.4z"/>
+                  </svg>
+                  <span id="seg-theme-dark-text">Tối</span>
+                </button>
+                <button type="button" class="fluent-seg-btn" data-theme-val="auto" id="seg-theme-auto">
+                  <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2.8" y="3.8" width="14.4" height="9.8" rx="1.6"/>
+                    <path d="M7.2 16.4h5.6M10 13.6v2.8"/>
+                  </svg>
+                  <span id="seg-theme-auto-text">Tự động</span>
+                </button>
+              </div>
+            </div>
+            <div class="settings-row">
+              <div class="settings-row-info">
+                <strong id="settings-lang-label">Ngôn ngữ</strong>
+              </div>
+              <div class="fluent-segmented" id="settings-lang-seg">
+                <button type="button" class="fluent-seg-btn" data-lang-val="vi" id="seg-lang-vi">Tiếng Việt</button>
+                <button type="button" class="fluent-seg-btn" data-lang-val="en" id="seg-lang-en">English</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Preferences Section -->
+        <section class="settings-section">
+          <div class="settings-section-title" id="settings-sec-prefs">Trải nghiệm & Nhập liệu</div>
+          <div class="settings-card">
+            <div class="settings-row">
+              <div class="settings-row-info">
+                <strong id="settings-nlp-title">NLP thông minh</strong>
+                <p class="muted-small" id="settings-nlp-desc">Tự động nhận diện ngày, thời lượng, deadline, mức quan trọng và #danh sách khi gõ.</p>
+              </div>
+              <button type="button" role="switch" aria-checked="true" id="switch-nlp" class="fluent-switch active">
+                <span class="fluent-switch-thumb"></span>
+              </button>
+            </div>
+            <div class="settings-row">
+              <div class="settings-row-info">
+                <strong id="settings-sound-title">Âm thanh hoàn thành</strong>
+                <p class="muted-small" id="settings-sound-desc">Phát âm thanh nhẹ khi đánh dấu hoàn thành tác vụ.</p>
+              </div>
+              <div class="sound-controls-wrap">
+                <select id="sound-style-select" class="prop-unit-select sound-style-select" aria-label="Sound style">
+                  <option value="ding" id="sound-opt-ding">Wunderlist Ting</option>
+                  <option value="todoist" id="sound-opt-todoist">Todoist Crisp Ting</option>
+                  <option value="marimba" id="sound-opt-marimba">Marimba ấm</option>
+                  <option value="pop" id="sound-opt-pop">Nhẹ nhàng</option>
+                </select>
+                <button type="button" id="btn-test-sound" class="icon-btn sound-test-btn" title="Nghe thử âm thanh" aria-label="Test sound">
+                  <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3.5 8v4h3.2l4.3 3.5V4.5L6.7 8z"/>
+                    <path d="M13.8 7.2a4 4 0 010 5.6M15.8 5.2a6.8 6.8 0 010 9.6"/>
+                  </svg>
+                </button>
+                <button type="button" role="switch" aria-checked="true" id="switch-sound" class="fluent-switch active">
+                  <span class="fluent-switch-thumb"></span>
+                </button>
+              </div>
+            </div>
+            <div class="settings-row">
+              <div class="settings-row-info">
+                <strong id="settings-notif-title">Thông báo nhắc việc</strong>
+                <p class="muted-small" id="settings-notif-desc">Hiện thông báo trên máy tính khi đến giờ nhắc của tác vụ.</p>
+                <span class="notif-perm-badge" id="notif-perm-badge"></span>
+              </div>
+              <div class="settings-sound-controls">
+                <button type="button" id="btn-test-notif" class="secondary-btn notif-test-btn">Gửi thử</button>
+                <button type="button" role="switch" aria-checked="false" id="switch-notif" class="fluent-switch">
+                  <span class="fluent-switch-thumb"></span>
+                </button>
+              </div>
+            </div>
+            <div class="settings-row">
+              <div class="settings-row-info">
+                <strong id="settings-default-rem-title">Nhắc mặc định khi có giờ làm</strong>
+                <p class="muted-small" id="settings-default-rem-desc">Tự động gắn nhắc trước thời hạn khi tạo tác vụ có giờ làm (NLP).</p>
+              </div>
+              <select id="default-reminder-select" class="prop-unit-select default-reminder-select" aria-label="Default reminder">
+                <option value="off" id="def-rem-opt-off">Tắt</option>
+                <option value="0" id="def-rem-opt-0">Đúng giờ</option>
+                <option value="5" id="def-rem-opt-5">5 phút trước</option>
+                <option value="10" id="def-rem-opt-10">10 phút trước</option>
+                <option value="15" id="def-rem-opt-15">15 phút trước</option>
+                <option value="30" id="def-rem-opt-30">30 phút trước</option>
+                <option value="60" id="def-rem-opt-60">1 giờ trước</option>
+                <option value="120" id="def-rem-opt-120">2 giờ trước</option>
+                <option value="1440" id="def-rem-opt-1440">1 ngày trước</option>
+              </select>
+            </div>
+            <div class="settings-row hidden" id="settings-pwa-row">
+              <div class="settings-row-info">
+                <strong id="settings-pwa-title">Cài đặt ứng dụng Windows (PWA)</strong>
+              </div>
+              <button type="button" id="btn-install-pwa" class="secondary-btn">
+                <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10 3.5v9M6.8 9.8L10 13l3.2-3.2M4.5 15.8h11"/>
+                </svg>
+                <span id="install-pwa-text">Cài đặt ngay</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Gemini AI Section -->
+        <section class="settings-section" id="settings-sec-ai-wrap">
+          <div class="settings-section-title" id="settings-sec-ai">Trợ lý AI (Gemini API)</div>
+          <div class="ai-config-card">
+            <div class="ts-status-top">
+              <span class="ts-status-pill offline" id="ai-status-badge">Chưa cấu hình API Key</span>
+              <span class="muted-small" id="ai-key-masked"></span>
+              <div class="ai-model-wrap">
+                <label for="ai-model-select" class="muted-small" id="ai-model-label">Model</label>
+                <select id="ai-model-select" class="detail-select compact-select">
+                  <option value="gemini-4-hydrogen">gemini-4-hydrogen</option>
+                  <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option>
+                  <option value="gemini-4-neon">gemini-4-neon</option>
+                </select>
+              </div>
+            </div>
+            <div class="ai-key-row">
+              <input type="password" id="ai-api-key-input" class="ai-key-input" placeholder="Dán Gemini API Key (AIza...) để lưu cục bộ" autocomplete="off" />
+              <button type="button" id="btn-save-ai-key" class="primary-btn ts-copy-btn">Lưu</button>
+              <button type="button" id="btn-test-ai" class="secondary-btn ts-copy-btn">Kiểm tra</button>
+              <button type="button" id="btn-clear-ai-key" class="secondary-btn ts-copy-btn hidden">Xóa key</button>
+            </div>
+            <p class="muted-small ts-setup-hint">
+              <span id="ai-hint-text">Key chỉ lưu trên máy tính này và không đưa vào file sao lưu. Không nhập key thì mọi tính năng khác vẫn dùng bình thường.</span>
+              <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" style="color:var(--accent-text);margin-left:4px;">Google AI Studio ↗</a>
+            </p>
+            <details class="settings-guide" id="ai-guide-details">
+              <summary id="ai-guide-summary">Hướng dẫn lấy Gemini API Key miễn phí (3 bước)</summary>
+              <ol class="settings-guide-steps" id="ai-guide-steps">
+                <li id="ai-guide-step-1">Mở <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio ↗</a> và đăng nhập bằng tài khoản Google.</li>
+                <li id="ai-guide-step-2">Bấm nút <strong>Create API key</strong> (tạo key miễn phí).</li>
+                <li id="ai-guide-step-3">Copy mã bắt đầu bằng <code>AIza...</code>, dán vào ô phía trên rồi bấm <strong>Lưu</strong>.</li>
+              </ol>
+            </details>
+          </div>
+        </section>
+
+        <!-- Vision Board Covers (Optional Unsplash Access Key) -->
+        <section class="settings-section" id="settings-sec-unsplash-wrap">
+          <div class="settings-section-title" id="settings-sec-unsplash">Ảnh bìa Vision Board (Unsplash Access Key — Tùy chọn)</div>
+          <div class="ai-config-card">
+            <div class="ts-status-top">
+              <span class="ts-status-pill offline" id="unsplash-status-badge">Đang dùng Openverse (Miễn phí)</span>
+            </div>
+            <div class="ai-key-row">
+              <input type="password" id="unsplash-key-input" class="ai-key-input" placeholder="Dán Unsplash Access Key để nâng cấp kho ảnh chuẩn Notion" autocomplete="off" />
+              <button type="button" id="btn-save-unsplash-key" class="primary-btn ts-copy-btn">Lưu</button>
+              <button type="button" id="btn-clear-unsplash-key" class="secondary-btn ts-copy-btn hidden">Xóa key</button>
+            </div>
+            <p class="muted-small ts-setup-hint">
+              <span id="unsplash-hint-text">Miễn phí 50 lượt/giờ. Key chỉ lưu cục bộ và không bao giờ xuất vào file sao lưu.</span>
+              <a href="https://unsplash.com/developers" target="_blank" rel="noopener noreferrer" style="color:var(--accent-text);margin-left:4px;">unsplash.com/developers ↗</a>
+            </p>
+          </div>
+        </section>
+
+        <!-- External Calendars (Google Calendar iCal 1-way sync) -->
+        <section class="settings-section" id="settings-sec-calendars-wrap">
+          <div class="settings-section-title" id="settings-sec-calendars">Lịch bên ngoài (Google Calendar)</div>
+          <div class="ai-config-card ext-cal-card">
+            <div class="ts-status-top" style="margin-bottom:6px;">
+              <span class="muted-small" id="ext-cal-desc">Xem lịch Google Calendar ngay trong app (đồng bộ 1 chiều, miễn phí, không cần đăng nhập Google).</span>
+              <button type="button" id="btn-ext-cal-sync-all" class="secondary-btn ts-copy-btn">↻ Đồng bộ tất cả</button>
+            </div>
+            <div id="ext-cal-list" class="ext-cal-list"></div>
+            <form id="ext-cal-add-form" class="ext-cal-add-form">
+              <div class="ext-cal-form-row">
+                <input type="text" id="ext-cal-name-input" class="ai-key-input ext-cal-name-inp" placeholder="Tên lịch (vd: Công việc, Cá nhân)" maxlength="60" required />
+                <select id="ext-cal-color-select" class="detail-select compact-select" aria-label="Calendar color">
+                  <option value="blue">Blue</option>
+                  <option value="purple">Purple</option>
+                  <option value="teal">Teal</option>
+                  <option value="green">Green</option>
+                  <option value="orange">Orange</option>
+                  <option value="pink">Pink</option>
+                  <option value="red">Red</option>
+                  <option value="slate">Slate</option>
+                </select>
+              </div>
+              <div class="ai-key-row">
+                <input type="url" id="ext-cal-url-input" class="ai-key-input" placeholder="Dán đường dẫn iCal từ Google Calendar (https://.../basic.ics)" required autocomplete="off" />
+                <button type="submit" id="btn-ext-cal-add" class="primary-btn ts-copy-btn">Thêm &amp; Đồng bộ</button>
+              </div>
+            </form>
+            <p class="muted-small ts-setup-hint" id="ext-cal-hint">
+              Đường dẫn lịch chỉ lưu riêng trên máy tính này và không bao giờ đưa vào file sao lưu.
+            </p>
+            <details class="settings-guide" id="ext-cal-guide-details">
+              <summary id="ext-cal-guide-summary">Hướng dẫn lấy đường dẫn Google Calendar (3 bước)</summary>
+              <ol class="settings-guide-steps" id="ext-cal-guide-steps">
+                <li id="ext-cal-guide-step-1">Mở <a href="https://calendar.google.com/calendar/u/0/r/settings" target="_blank" rel="noopener noreferrer">Cài đặt Google Calendar ↗</a> trên máy tính.</li>
+                <li id="ext-cal-guide-step-2">Ở cột trái, bấm chọn lịch bạn muốn đồng bộ (vd: tên của bạn hoặc lịch Công việc).</li>
+                <li id="ext-cal-guide-step-3">Cuộn xuống mục <strong>Tích hợp lịch</strong> (<em>Integrate calendar</em>) → copy dòng <strong>Địa chỉ bí mật ở định dạng iCal</strong> (<em>Secret address in iCal format</em>, đuôi <code>.ics</code>) rồi dán vào ô phía trên.</li>
+              </ol>
+            </details>
+          </div>
+        </section>
+
+        <!-- Tailscale Remote Access Section -->
+        <section class="settings-section" id="settings-sec-remote-wrap">
+          <div class="settings-section-title" id="settings-sec-remote">Truy cập từ điện thoại — Nâng cao (tùy chọn)</div>
+          <div class="ts-status-card">
+            <div class="ts-status-top">
+              <span class="ts-status-pill offline" id="ts-status-badge">Đang kiểm tra...</span>
+              <span class="ts-mode-note muted-small" id="ts-mode-note"></span>
+            </div>
+            <div class="ts-url-row hidden" id="ts-url-row">
+              <code class="ts-url-code" id="ts-url-code"></code>
+              <button type="button" class="secondary-btn ts-copy-btn" id="btn-copy-ts-url">Sao chép link</button>
+            </div>
+            <p class="muted-small ts-setup-hint" id="ts-setup-hint">
+              Chỉ dành cho người dùng muốn mở ứng dụng máy tính từ điện thoại qua mạng riêng Tailscale. Nếu bạn chỉ dùng trên máy tính này, hãy bỏ qua mục này.
+            </p>
+          </div>
+        </section>
+
+        <!-- Data & Backup Section -->
+        <section class="settings-section">
+          <div class="settings-section-title" id="settings-sec-data">Dữ liệu & Sao lưu</div>
+          <p class="modal-desc" id="backup-modal-desc" style="margin-bottom: 10px;">
+            Toàn bộ dữ liệu được lưu an toàn ngay trên máy tính của bạn. Bạn có thể xuất hoặc khôi phục bản sao lưu bất cứ lúc nào.
+          </p>
+          <div class="backup-box">
+            <div>
+              <strong id="export-title">Xuất dữ liệu ra file JSON</strong>
+              <p class="muted-small" id="export-sub">Tải xuống toàn bộ thư mục, danh sách, tác vụ, các bước con và ghi chú.</p>
+            </div>
+            <button id="btn-export-json" class="primary-btn">
+              <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10 3.5v9M6.8 9.8L10 13l3.2-3.2M4.5 15.8h11"/>
+              </svg>
+              <span id="export-btn-text">Tải bản sao lưu</span>
+            </button>
+          </div>
+          <div class="backup-box" style="margin-top: 10px;">
+            <div>
+              <strong id="import-title">Khôi phục từ file JSON</strong>
+              <p class="muted-small" id="import-sub">Chọn file .json đã xuất trước đó để khôi phục dữ liệu.</p>
+            </div>
+            <div class="import-controls">
+              <select id="import-mode-select" class="detail-select compact-select" aria-label="Import mode">
+                <option value="replace" id="import-opt-replace">Thay thế toàn bộ dữ liệu hiện tại</option>
+                <option value="merge" id="import-opt-merge">Gộp thêm vào dữ liệu hiện tại</option>
+              </select>
+              <label class="secondary-btn file-btn">
+                <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10 13V4M6.8 6.8L10 3.6l3.2 3.2M4.5 15.8h11"/>
+                </svg>
+                <span id="import-btn-label">Chọn file JSON</span>
+                <input type="file" id="import-file-input" accept=".json,application/json" hidden />
+              </label>
+            </div>
+          </div>
+          <div class="backup-box" style="margin-top: 10px;" id="diary-export-zip-box">
+            <div>
+              <strong id="diary-export-zip-title">Xuất Sổ phản tư ra Markdown &amp; Ảnh (.ZIP)</strong>
+              <p class="muted-small" id="diary-export-zip-sub">Đóng gói toàn bộ nhật ký ngày, tổng kết định kỳ, kho bài học và ảnh đính kèm (tương thích Obsidian / OneDrive, không chứa thông tin riêng tư như API Key hay đường dẫn lịch).</p>
+            </div>
+            <button type="button" id="btn-export-diary-zip" class="secondary-btn">
+              <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10 3.5v9M6.8 9.8L10 13l3.2-3.2M4.5 15.8h11"/>
+              </svg>
+              <span id="diary-export-zip-btn-text">Xuất file .ZIP</span>
+            </button>
+          </div>
+          <div class="backup-box hidden" style="margin-top: 10px;" id="diary-migrate-settings-box">
+            <div>
+              <strong id="diary-migrate-sec-title">Gộp dữ liệu từ Nhật Ký Cảm Xúc (15. Diary)</strong>
+              <p class="muted-small" id="diary-migrate-sec-sub">Chuyển an toàn toàn bộ bài viết ngày, ảnh kỷ niệm, tổng kết tuần và mục tiêu năm (tự động tạo bản sao lưu .bak trước khi gộp).</p>
+            </div>
+            <button type="button" id="btn-open-diary-migrate" class="secondary-btn">
+              <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5.2 3.2h9.6a1.4 1.4 0 011.4 1.4v10.8a1.4 1.4 0 01-1.4 1.4H5.2a1.4 1.4 0 01-1.4-1.4V4.6a1.4 1.4 0 011.4-1.4z"/>
+                <path d="M7.2 3.2v13.6M9.8 7.2h3.8M9.8 10.4h3.8"/>
+              </svg>
+              <span id="diary-migrate-open-text">Xem trước &amp; Gộp dữ liệu</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="settings-section hidden" id="settings-sec-update-wrap">
+          <div class="settings-section-title" id="settings-sec-update">Phiên bản &amp; Cập nhật</div>
+          <div class="backup-box update-settings-box">
+            <div class="update-settings-info">
+              <div class="update-ver-row">
+                <strong id="update-current-version">Personal OS v1.0.0</strong>
+                <span id="update-status-badge" class="update-status-badge hidden"></span>
+              </div>
+              <p class="muted-small" id="update-status-desc"></p>
+              <div id="update-progress-wrap" class="update-progress-wrap hidden">
+                <div id="update-progress-bar" class="update-progress-bar" style="width: 0%;"></div>
+              </div>
+            </div>
+            <div class="update-settings-actions">
+              <button type="button" id="btn-check-update" class="secondary-btn">Kiểm tra cập nhật</button>
+              <button type="button" id="btn-apply-update" class="primary-btn hidden">Cập nhật ngay</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI Smart Task Capture Modal -->
+  <div id="ai-parse-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="ai-parse-title">
+    <div class="modal-card ai-parse-modal-card">
+      <div class="modal-header">
+        <h2 id="ai-parse-title">Tách tác vụ thông minh (Gemini AI)</h2>
+        <button id="btn-close-ai-parse" class="icon-btn" aria-label="Close">
+          <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M5 5l10 10M15 5L5 15" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc" id="ai-parse-desc" style="margin-bottom:10px;">
+          Dán đoạn tin nhắn, email hoặc ghi chú dài — Gemini sẽ tự trích xuất danh sách công việc kèm deadline, độ ưu tiên và các bước con.
+        </p>
+        <textarea id="ai-parse-textarea" class="ai-parse-textarea" rows="4" placeholder="Ví dụ: ..."></textarea>
+        <div class="ai-parse-actions">
+          <button type="button" id="btn-ai-parse-run" class="primary-btn">
+            <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 2.5l1.6 4.4L16 8.5l-4.4 1.6L10 14.5l-1.6-4.4L4 8.5l4.4-1.6z"/>
+            </svg>
+            <span id="btn-ai-parse-run-text">Phân tích bằng Gemini</span>
+          </button>
+          <span id="ai-parse-status" class="muted-small"></span>
+        </div>
+        <div id="ai-parse-results" class="ai-parsed-list hidden"></div>
+        <div id="ai-parse-footer" class="ai-parse-footer hidden">
+          <button type="button" id="btn-ai-parse-create" class="primary-btn">Tạo tác vụ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Goal Create / Edit Modal -->
+  <div id="goal-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="goal-modal-title">
+    <div class="modal-card goal-modal-card">
+      <div class="modal-header">
+        <h2 id="goal-modal-title">Tạo mục tiêu mới</h2>
+        <button id="btn-close-goal-modal" class="icon-btn" aria-label="Close">✕</button>
+      </div>
+      <form id="goal-modal-form" class="modal-body goal-form-body">
+        <div class="goal-field">
+          <label for="goal-input-title" id="goal-lbl-title">Tên mục tiêu</label>
+          <input type="text" id="goal-input-title" class="goal-text-input" maxlength="160" required placeholder="vd: Sức khỏe & Năng lượng 2027" />
+        </div>
+        <div class="goal-field">
+          <label for="goal-input-why" id="goal-lbl-why">Lý do / Động lực ("Why")</label>
+          <textarea id="goal-input-why" class="goal-text-input" rows="2" maxlength="400" placeholder="Tại sao mục tiêu này quan trọng với bạn trong năm nay?"></textarea>
+        </div>
+        <div class="goal-field-grid">
+          <div class="goal-field">
+            <label for="goal-input-year" id="goal-lbl-year">Năm</label>
+            <input type="number" inputmode="numeric" id="goal-input-year" class="goal-text-input" min="2020" max="2100" value="2027" required />
+          </div>
+          <div class="goal-field">
+            <label for="goal-input-area" id="goal-lbl-area">Lĩnh vực</label>
+            <select id="goal-input-area" class="goal-text-input">
+              <option value="career">Sự nghiệp</option>
+              <option value="health">Sức khỏe</option>
+              <option value="finance">Tài chính</option>
+              <option value="learning">Học tập</option>
+              <option value="personal">Cá nhân</option>
+              <option value="creative">Sáng tạo</option>
+            </select>
+          </div>
+        </div>
+        <div class="goal-field">
+          <label id="goal-lbl-icon">Biểu tượng & Màu sắc</label>
+          <div id="goal-icon-picker" class="goal-picker-row"></div>
+          <div id="goal-color-picker" class="goal-picker-row" style="margin-top:6px;"></div>
+        </div>
+        <div class="goal-field">
+          <div class="goal-cover-header-row">
+            <label id="goal-lbl-cover" style="margin:0;">Ảnh bìa Vision (tùy chọn)</label>
+            <div class="fluent-segmented goal-cover-tabs" id="goal-cover-tabs" role="tablist">
+              <button type="button" class="fluent-seg-btn active" data-cover-tab="search" id="btn-cover-tab-search">🔍 Tìm ảnh</button>
+              <button type="button" class="fluent-seg-btn" data-cover-tab="upload" id="btn-cover-tab-upload">📤 Tải / Dán</button>
+              <button type="button" class="fluent-seg-btn" data-cover-tab="color" id="btn-cover-tab-color">🎨 Nền màu</button>
+            </div>
+          </div>
+
+          <!-- Shared Current Cover Preview (shown on Search & Upload when image is set) -->
+          <div id="goal-cover-preview-wrap" class="goal-cover-preview-wrap hidden">
+            <img id="goal-cover-preview-img" src="" alt="" />
+            <button type="button" id="btn-remove-goal-cover" class="goal-cover-remove-btn" aria-label="Remove cover image" title="Xóa ảnh">✕</button>
+          </div>
+
+          <!-- Tab 1: 2-Tier Search (Openverse Free / Unsplash Key) -->
+          <div id="goal-cover-pane-search" class="goal-cover-pane">
+            <div class="goal-cover-search-bar">
+              <input type="text" id="goal-cover-search-input" class="goal-text-input" placeholder="Nhập từ khóa (vd: morning run, minimalist desk)..." maxlength="120" />
+              <button type="button" id="btn-goal-cover-search" class="primary-btn goal-small-btn">Tìm</button>
+            </div>
+            <div class="goal-cover-meta-bar">
+              <div id="goal-cover-chips" class="goal-cover-chips"></div>
+              <div class="goal-cover-provider-wrap">
+                <span id="goal-cover-provider-badge" class="goal-cover-provider-badge">Openverse (Miễn phí)</span>
+                <button type="button" id="btn-cover-open-unsplash-settings" class="goal-cover-settings-link">Gắn Unsplash Key ↗</button>
+              </div>
+            </div>
+            <div id="goal-cover-search-status" class="goal-cover-search-status hidden"></div>
+            <div id="goal-cover-results-grid" class="goal-cover-results-grid"></div>
+            <div id="goal-cover-load-more-wrap" class="goal-cover-load-more-wrap hidden">
+              <button type="button" id="btn-goal-cover-load-more" class="secondary-btn goal-small-btn">Tải thêm ảnh</button>
+            </div>
+          </div>
+
+          <!-- Tab 2: Local Upload / Ctrl+V Paste -->
+          <div id="goal-cover-pane-upload" class="goal-cover-pane hidden">
+            <div id="goal-cover-dropzone" class="goal-cover-dropzone">
+              <div id="goal-cover-empty-state" class="goal-cover-empty-state">
+                <label class="secondary-btn goal-small-btn goal-cover-upload-lbl">
+                  <span id="goal-cover-pick-text">Chọn ảnh từ máy</span>
+                  <input type="file" id="goal-cover-file-input" accept="image/png,image/jpeg,image/webp,image/gif" hidden />
+                </label>
+                <span id="goal-cover-paste-hint" class="muted-small">hoặc dán trực tiếp Ctrl+V</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 3: Color Gradient (No Cover Image) -->
+          <div id="goal-cover-pane-color" class="goal-cover-pane hidden">
+            <div id="goal-cover-color-preview" class="goal-cover-color-preview">
+              <span id="goal-cover-color-hint" class="goal-cover-color-hint">Thẻ Vision sẽ dùng nền gradient trầm theo màu Lĩnh vực.</span>
+            </div>
+          </div>
+        </div>
+        <div class="goal-modal-footer">
+          <button type="button" id="btn-delete-goal-modal" class="secondary-btn danger-outline hidden">Xóa mục tiêu</button>
+          <div class="goal-modal-footer-right">
+            <button type="button" id="btn-cancel-goal-modal" class="secondary-btn">Hủy</button>
+            <button type="submit" id="btn-save-goal-modal" class="primary-btn">Lưu mục tiêu</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Sub-Goal (Project / Lifestyle) Create / Edit Modal -->
+  <div id="subgoal-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="subgoal-modal-title">
+    <div class="modal-card goal-modal-card">
+      <div class="modal-header">
+        <h2 id="subgoal-modal-title">Thêm mục tiêu con</h2>
+        <button id="btn-close-subgoal-modal" class="icon-btn" aria-label="Close">✕</button>
+      </div>
+      <form id="subgoal-modal-form" class="modal-body goal-form-body">
+        <div class="goal-field">
+          <label id="subgoal-lbl-kind">Loại mục tiêu con</label>
+          <div class="fluent-segmented subgoal-kind-seg" id="subgoal-kind-seg">
+            <button type="button" class="fluent-seg-btn active" data-sg-kind="project" id="seg-sg-project">🎯 Dự án / Cột mốc</button>
+            <button type="button" class="fluent-seg-btn" data-sg-kind="lifestyle" id="seg-sg-lifestyle">🌱 Lối sống / Thói quen</button>
+          </div>
+        </div>
+        <div class="goal-field">
+          <label for="subgoal-input-title" id="subgoal-lbl-title">Tên mục tiêu con</label>
+          <input type="text" id="subgoal-input-title" class="goal-text-input" maxlength="180" required placeholder="vd: Chạy giải 21km hoặc Tập thể dục đều đặn" />
+        </div>
+
+        <!-- Project-specific fields -->
+        <div id="subgoal-project-fields">
+          <div class="goal-field-grid">
+            <div class="goal-field">
+              <label for="subgoal-input-horizon" id="subgoal-lbl-horizon">Khung thời gian</label>
+              <select id="subgoal-input-horizon" class="goal-text-input">
+                <option value="year">Cả năm</option>
+                <option value="quarter" selected>Theo Quý</option>
+                <option value="month">Theo Tháng</option>
+              </select>
+            </div>
+            <div class="goal-field" id="subgoal-quarter-wrap">
+              <label for="subgoal-input-quarter" id="subgoal-lbl-quarter">Quý</label>
+              <select id="subgoal-input-quarter" class="goal-text-input">
+                <option value="1">Q1 (Th1–Th3)</option>
+                <option value="2">Q2 (Th4–Th6)</option>
+                <option value="3">Q3 (Th7–Th9)</option>
+                <option value="4">Q4 (Th10–Th12)</option>
+              </select>
+            </div>
+            <div class="goal-field hidden" id="subgoal-month-wrap">
+              <label for="subgoal-input-month" id="subgoal-lbl-month">Tháng</label>
+              <select id="subgoal-input-month" class="goal-text-input">
+                <option value="1">Tháng 1</option><option value="2">Tháng 2</option><option value="3">Tháng 3</option>
+                <option value="4">Tháng 4</option><option value="5">Tháng 5</option><option value="6">Tháng 6</option>
+                <option value="7">Tháng 7</option><option value="8">Tháng 8</option><option value="9">Tháng 9</option>
+                <option value="10">Tháng 10</option><option value="11">Tháng 11</option><option value="12">Tháng 12</option>
+              </select>
+            </div>
+          </div>
+          <div class="goal-field-grid">
+            <div class="goal-field">
+              <label for="subgoal-input-metric-target" id="subgoal-lbl-metric-target">Chỉ số mục tiêu (tùy chọn)</label>
+              <input type="number" id="subgoal-input-metric-target" class="goal-text-input" min="1" step="any" placeholder="vd: 24" />
+            </div>
+            <div class="goal-field">
+              <label for="subgoal-input-metric-unit" id="subgoal-lbl-metric-unit">Đơn vị</label>
+              <input type="text" id="subgoal-input-metric-unit" class="goal-text-input" maxlength="30" placeholder="vd: cuốn, km, bài" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Lifestyle-specific fields -->
+        <div id="subgoal-lifestyle-fields" class="hidden">
+          <div class="goal-field-grid">
+            <div class="goal-field">
+              <label for="subgoal-input-cadence-target" id="subgoal-lbl-cadence-target">Mục tiêu tần suất</label>
+              <input type="number" id="subgoal-input-cadence-target" class="goal-text-input" min="1" max="31" value="4" />
+            </div>
+            <div class="goal-field">
+              <label for="subgoal-input-cadence-period" id="subgoal-lbl-cadence-period">Chu kỳ</label>
+              <select id="subgoal-input-cadence-period" class="goal-text-input">
+                <option value="week">lần / tuần</option>
+                <option value="month">lần / tháng</option>
+              </select>
+            </div>
+          </div>
+          <div class="goal-field">
+            <label for="subgoal-input-current-level" id="subgoal-lbl-current-level">Mức hiện tại (tùy chọn)</label>
+            <input type="text" id="subgoal-input-current-level" class="goal-text-input" maxlength="80" placeholder="vd: 1 vòng/ngày, 5 phút/ngày" />
+          </div>
+          <label class="goal-checkbox-row" id="subgoal-auto-task-wrap">
+            <input type="checkbox" id="subgoal-auto-task-check" />
+            <span id="subgoal-auto-task-label">Tự động tạo task lặp lại (everyday) gắn với lối sống này</span>
+          </label>
+        </div>
+
+        <div class="goal-modal-footer">
+          <button type="button" id="btn-delete-subgoal-modal" class="secondary-btn danger-outline hidden">Xóa</button>
+          <div class="goal-modal-footer-right">
+            <button type="button" id="btn-cancel-subgoal-modal" class="secondary-btn">Hủy</button>
+            <button type="submit" id="btn-save-subgoal-modal" class="primary-btn">Lưu</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Vision Goal Detail Drawer / Modal -->
+  <div id="vision-detail-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="vision-detail-title">
+    <div class="modal-card vision-detail-card">
+      <div id="vision-detail-content"></div>
+    </div>
+  </div>
+
+  <!-- AI Goal Roadmap Modal -->
+  <div id="goal-ai-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="goal-ai-modal-title">
+    <div class="modal-card ai-parse-modal-card">
+      <div class="modal-header">
+        <h2 id="goal-ai-modal-title">AI lập lộ trình mục tiêu</h2>
+        <button id="btn-close-goal-ai-modal" class="icon-btn" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="goal-ai-status" class="muted-small" style="margin-bottom:10px;"></p>
+        <div id="goal-ai-results" class="ai-parsed-list"></div>
+        <div id="goal-ai-footer" class="ai-parse-footer hidden">
+          <button type="button" id="btn-goal-ai-apply" class="primary-btn">Thêm vào mục tiêu</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Manage Life Areas Modal -->
+  <div id="life-areas-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="life-areas-modal-title">
+    <div class="modal-card goal-modal-card">
+      <div class="modal-header">
+        <h2 id="life-areas-modal-title">Quản lý lĩnh vực</h2>
+        <button id="btn-close-life-areas-modal" class="icon-btn" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body goal-form-body">
+        <div id="life-areas-list" class="life-areas-list"></div>
+        <div class="rec-custom-divider"></div>
+        <form id="life-area-add-form" class="life-area-add-form">
+          <div class="goal-field">
+            <label for="life-area-name-input" id="life-area-lbl-new">Thêm lĩnh vực mới</label>
+            <div class="life-area-input-row">
+              <input type="text" id="life-area-name-input" class="goal-text-input" maxlength="60" required placeholder="vd: Gia đình, Tâm linh, Đóng góp..." />
+              <button type="submit" id="btn-add-life-area" class="primary-btn">Thêm</button>
+            </div>
+          </div>
+          <div id="life-area-icon-picker" class="goal-picker-row"></div>
+          <div id="life-area-color-picker" class="goal-picker-row"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reusable Diary Popover Portal (Mini Calendar / 144 Mood Meter / Areas / Paper Colors) -->
+  <div id="diary-portal-popover" class="diary-portal-popover hidden" role="dialog" aria-label="Diary picker"></div>
+
+  <!-- Native Modal Dialog: 15. Diary Migration Wizard (Modern Web Guidance <dialog closedby="any">) -->
+  <dialog id="diary-migrate-dialog" class="diary-migrate-dialog" closedby="any" aria-labelledby="diary-migrate-dialog-title">
+    <div class="modal-header">
+      <h1 id="diary-migrate-dialog-title" class="diary-dialog-h1">Xem trước &amp; Gộp dữ liệu từ Nhật Ký Cảm Xúc</h1>
+      <button type="button" id="btn-close-diary-migrate" class="icon-btn" aria-label="Close">✕</button>
+    </div>
+    <div id="diary-migrate-dialog-body" class="modal-body diary-migrate-body"></div>
+  </dialog>
+
+  <!-- Cloud Auth Gate Overlay (Hidden by default; shown only in Cloud mode when unauthenticated) -->
+  <div id="auth-gate-overlay" class="auth-gate-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="auth-gate-title">
+    <div class="auth-gate-card">
+      <div class="auth-gate-top">
+        <button type="button" id="btn-auth-gate-lang" class="auth-gate-lang-btn" title="Switch language">EN</button>
+      </div>
+      <div class="auth-gate-brand">
+        <img src="./icon.svg" alt="" class="auth-gate-logo" />
+        <h1 id="auth-gate-title" class="auth-gate-title">Personal OS Cloud</h1>
+        <p id="auth-gate-subtitle" class="auth-gate-subtitle">
+          Đăng nhập bằng tài khoản Google được cấp phép để đồng bộ dữ liệu an toàn trên mọi thiết bị.
+        </p>
+      </div>
+      <div id="auth-gate-error" class="auth-gate-error hidden" role="alert"></div>
+      <button type="button" id="btn-auth-google-signin" class="auth-google-btn">
+        <svg class="auth-google-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.3h6.45a5.52 5.52 0 01-2.39 3.62v3h3.87c2.26-2.08 3.56-5.15 3.56-8.65z"/>
+          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.93-2.91l-3.87-3c-1.07.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.71-4.95H1.29v3.1A12 12 0 0012 24z"/>
+          <path fill="#FBBC05" d="M5.29 14.29A7.19 7.19 0 014.91 12c0-.79.14-1.56.38-2.29v-3.1H1.29A12 12 0 000 12c0 1.94.46 3.77 1.29 5.39l4-3.1z"/>
+          <path fill="#EA4335" d="M12 4.76c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 001.29 6.61l4 3.1C6.23 6.87 8.88 4.76 12 4.76z"/>
+        </svg>
+        <span id="auth-gate-signin-text">Tiếp tục với Google</span>
+      </button>
+      <div id="auth-gate-status" class="auth-gate-status hidden" aria-live="polite">
+        <span class="auth-gate-spinner" aria-hidden="true"></span>
+        <span id="auth-gate-status-text">Đang xác thực phiên đăng nhập...</span>
+      </div>
+      <p id="auth-gate-privacy-note" class="auth-gate-privacy-note">
+        Bảo vệ 3 lớp: Firebase Auth + Cloud Run + Firestore Rules khóa cứng 1 tài khoản duy nhất.
+      </p>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="./static-config.js"></script>
+  <script src="./static-idb.js"></script>
+  <script src="./static-backend.js"></script>
+  <script src="./i18n.js"></script>
+  <script src="./auth.js"></script>
+  <script src="./nlp.js"></script>
+  <script src="./myday.js"></script>
+  <script src="./app.js"></script>
+  <script src="./diary.js"></script>
+  <script src="./reviews.js"></script>
+  <script src="./tutorial.js"></script>
+</body>
+</html>

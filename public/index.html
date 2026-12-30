@@ -1210,10 +1210,23 @@
                 <input type="url" id="ext-cal-url-input" class="ai-key-input" placeholder="Dán đường dẫn iCal từ Google Calendar (https://.../basic.ics)" required autocomplete="off" />
                 <button type="submit" id="btn-ext-cal-add" class="primary-btn ts-copy-btn">Thêm &amp; Đồng bộ</button>
               </div>
+              <div class="ext-cal-file-row static-only" id="ext-cal-file-row">
+                <input type="file" id="ext-cal-file-input" accept=".ics,text/calendar" class="hidden" />
+                <button type="button" id="btn-ext-cal-file-import" class="secondary-btn ts-copy-btn">📂 Hoặc chọn file lịch (.ics) từ máy</button>
+                <span class="muted-small" id="ext-cal-file-note">Không cần copy link — chọn trực tiếp file .ics đã tải về.</span>
+              </div>
             </form>
             <p class="muted-small ts-setup-hint" id="ext-cal-hint">
               Đường dẫn lịch chỉ lưu riêng trên máy tính này và không bao giờ đưa vào file sao lưu.
             </p>
+            <details class="settings-guide" id="ext-cal-tb-guide-details">
+              <summary id="ext-cal-tb-guide-summary">📅 Hướng dẫn nhanh dùng Lịch Time-Blocking (dành cho người mới)</summary>
+              <ol class="settings-guide-steps" id="ext-cal-tb-guide-steps">
+                <li id="ext-cal-tb-step-1"><strong>Mở khung Lịch:</strong> Ở góc trên bên phải danh sách việc (<em>Ngày của tôi</em> hoặc <em>Đã lập kế hoạch</em>), bấm biểu tượng <strong>Lịch (Calendar)</strong> để xem lịch theo Ngày / Tuần / Tháng.</li>
+                <li id="ext-cal-tb-step-2"><strong>Xếp lịch làm việc (Time-Blocking):</strong> Kéo thả một tác vụ vào khung giờ trống trên lịch, hoặc bấm vào tác vụ → chọn <strong>Giờ bắt đầu</strong> và <strong>Thời lượng</strong> (vd: 30 phút, 1 giờ).</li>
+                <li id="ext-cal-tb-step-3"><strong>Hiện lịch họp Google Calendar song song:</strong> Thêm lịch Google ở ô phía trên để thấy lịch họp và tác vụ trên cùng một màn hình, tránh xếp trùng giờ.</li>
+              </ol>
+            </details>
             <details class="settings-guide" id="ext-cal-guide-details">
               <summary id="ext-cal-guide-summary">Hướng dẫn lấy đường dẫn Google Calendar (3 bước)</summary>
               <ol class="settings-guide-steps" id="ext-cal-guide-steps">

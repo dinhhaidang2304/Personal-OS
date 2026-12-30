@@ -12972,10 +12972,9 @@ a,
   font-size: 11.5px;
 }
 
-/* Static Local-First Web PWA (GitHub Pages): hide AI & server-only controls cleanly */
+/* Static Local-First Web PWA: hide AI & desktop-only controls cleanly (Calendar stays enabled!) */
 body.static-mode #settings-sec-ai-wrap,
 body.static-mode #settings-sec-unsplash-wrap,
-body.static-mode #settings-sec-calendars-wrap,
 body.static-mode #settings-sec-remote-wrap,
 body.static-mode #settings-sec-update-wrap,
 body.static-mode #btn-ai-parse,
@@ -12988,4 +12987,17 @@ body.static-mode .mobile-sheet-ai-btn,
 body.static-mode .cal-hdr-ai-btn,
 body.static-mode .goal-ai-btn {
   display: none !important;
+}
+
+.static-only {
+  display: none;
+}
+body.static-mode .static-only {
+  display: flex;
+}
+.ext-cal-file-row {
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
 }

@@ -517,9 +517,243 @@
   }
 
   // -------------------------------------------------------------------------
+  // Pure JS RFC-5545 iCal (.ics) Parser (Google Calendar / Outlook / Apple)
+  // -------------------------------------------------------------------------
+  function unescapeIcsText(s) {
+    return String(s || "")
+      .replace(/\\n/gi, "\n")
+      .replace(/\\,/g, ",")
+      .replace(/\\;/g, ";")
+      .replace(/\\\\/g, "\\")
+      .trim();
+  }
+
+  function parseIcsDateVal(rawVal, paramsStr) {
+    const val = String(rawVal || "").trim();
+    const isDateOnly = /VALUE=DATE\b/i.test(paramsStr || "") || /^\d{8}$/.test(val);
+    if (isDateOnly) {
+      const m = val.match(/^(\d{4})(\d{2})(\d{2})/);
+      if (!m) return null;
+      return {
+        date: `${m[1]}-${m[2]}-${m[3]}`,
+        time: null,
+        allDay: true,
+        utcMs: Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]))
+      };
+    }
+    const m = val.match(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})?(Z)?$/i);
+    if (!m) return null;
+    const y = Number(m[1]);
+    const mo = Number(m[2]) - 1;
+    const d = Number(m[3]);
+    const hh = Number(m[4]);
+    const mm = Number(m[5]);
+    const ss = Number(m[6] || 0);
+    if (m[7]) {
+      const dt = new Date(Date.UTC(y, mo, d, hh, mm, ss));
+      const ly = dt.getFullYear();
+      const lmo = String(dt.getMonth() + 1).padStart(2, "0");
+      const ld = String(dt.getDate()).padStart(2, "0");
+      const lhh = String(dt.getHours()).padStart(2, "0");
+      const lmm = String(dt.getMinutes()).padStart(2, "0");
+      return { date: `${ly}-${lmo}-${ld}`, time: `${lhh}:${lmm}`, allDay: false, utcMs: dt.getTime() };
+    }
+    return {
+      date: `${m[1]}-${m[2]}-${m[3]}`,
+      time: `${m[4]}:${m[5]}`,
+      allDay: false,
+      utcMs: Date.UTC(y, mo, d, hh, mm, ss)
+    };
+  }
+
+  function parseIcsEvents(icsText) {
+    const raw = String(icsText || "");
+    if (!raw.toUpperCase().includes("BEGIN:VCALENDAR")) {
+      throw new ApiErr(400, "File hoặc đường dẫn không phải định dạng lịch iCal (.ics) hợp lệ.");
+    }
+    // Unfold RFC 5545 folded lines
+    const unfolded = raw.replace(/\r\n[ \t]/g, "").replace(/\n[ \t]/g, "");
+    const lines = unfolded.split(/\r?\n/);
+
+    const todayD = parseIsoDate(todayIso());
+    const winStartIso = formatUtcDate(addDays(todayD, -60));
+    const winEndIso = formatUtcDate(addDays(todayD, 365));
+    const winEndDate = parseIsoDate(winEndIso);
+
+    const events = [];
+    let inEvent = false;
+    let cur = null;
+
+    const pushIfInWindow = (ev) => {
+      if (ev.end_date >= winStartIso && ev.start_date <= winEndIso) {
+        events.push(ev);
+      }
+    };
+
+    const flushEvent = () => {
+      if (!cur || !cur.dtstart) return;
+      const startInfo = cur.dtstart;
+      let endInfo = cur.dtend || startInfo;
+      let endDateStr = endInfo.date;
+      if (startInfo.allDay && cur.dtend && endDateStr > startInfo.date) {
+        const ed = parseIsoDate(endDateStr);
+        if (ed) endDateStr = formatUtcDate(addDays(ed, -1));
+      }
+      if (endDateStr < startInfo.date) endDateStr = startInfo.date;
+
+      const baseEv = {
+        uid: cur.uid || uuid(),
+        title: cur.summary || "(Không tiêu đề)",
+        start_date: startInfo.date,
+        end_date: endDateStr,
+        start_time: startInfo.allDay ? null : startInfo.time,
+        end_time: startInfo.allDay ? null : (cur.dtend ? cur.dtend.time : null),
+        all_day: Boolean(startInfo.allDay),
+        location: cur.location || "",
+        description: (cur.description || "").slice(0, 600)
+      };
+
+      if (!cur.rrule) {
+        pushIfInWindow(baseEv);
+        return;
+      }
+
+      // Expand basic RRULE (DAILY / WEEKLY / MONTHLY / YEARLY) within window
+      const rParts = {};
+      for (const seg of String(cur.rrule).split(";")) {
+        const [k, v] = seg.split("=");
+        if (k && v) rParts[k.toUpperCase()] = v;
+      }
+      const freq = rParts.FREQ || "";
+      const interval = Math.max(1, Number(rParts.INTERVAL || 1));
+      const maxCount = rParts.COUNT ? Math.min(200, Number(rParts.COUNT)) : 200;
+      const untilInfo = rParts.UNTIL ? parseIcsDateVal(rParts.UNTIL, "") : null;
+      const untilDate = untilInfo ? parseIsoDate(untilInfo.date) : winEndDate;
+      const capDate = untilDate && untilDate < winEndDate ? untilDate : winEndDate;
+
+      const startD = parseIsoDate(baseEv.start_date);
+      const endD = parseIsoDate(baseEv.end_date);
+      if (!startD) {
+        pushIfInWindow(baseEv);
+        return;
+      }
+      const spanDays = endD ? Math.max(0, Math.round((endD - startD) / 86400000)) : 0;
+
+      const ruleMap = { DAILY: "daily", WEEKLY: "weekly", MONTHLY: "monthly", YEARLY: "yearly" };
+      const mappedType = ruleMap[freq];
+      if (!mappedType) {
+        pushIfInWindow(baseEv);
+        return;
+      }
+      const ruleObj = { type: mappedType, interval };
+      if (mappedType === "weekly" && rParts.BYDAY) {
+        const wdMap = { MO: 0, TU: 1, WE: 2, TH: 3, FR: 4, SA: 5, SU: 6 };
+        const dows = rParts.BYDAY.split(",").map((x) => wdMap[x.slice(-2).toUpperCase()]).filter((x) => x !== undefined);
+        if (dows.length) ruleObj.days_of_week = dows;
+      }
+
+      let curD = startD;
+      let count = 0;
+      while (curD <= capDate && count < maxCount) {
+        const sIso = formatUtcDate(curD);
+        const eIso = formatUtcDate(addDays(curD, spanDays));
+        pushIfInWindow({ ...baseEv, start_date: sIso, end_date: eIso });
+        count++;
+        const nextD = computeNextOccurrence(curD, ruleObj);
+        if (!nextD || nextD <= curD) break;
+        curD = nextD;
+      }
+    };
+
+    for (const line of lines) {
+      if (line === "BEGIN:VEVENT") {
+        inEvent = true;
+        cur = {};
+        continue;
+      }
+      if (line === "END:VEVENT") {
+        if (inEvent) flushEvent();
+        inEvent = false;
+        cur = null;
+        continue;
+      }
+      if (!inEvent || !cur) continue;
+      const colonIdx = line.indexOf(":");
+      if (colonIdx <= 0) continue;
+      const left = line.slice(0, colonIdx);
+      const val = line.slice(colonIdx + 1);
+      const semiIdx = left.indexOf(";");
+      const propName = (semiIdx === -1 ? left : left.slice(0, semiIdx)).toUpperCase();
+      const paramsStr = semiIdx === -1 ? "" : left.slice(semiIdx + 1);
+
+      if (propName === "UID") cur.uid = val.trim();
+      else if (propName === "SUMMARY") cur.summary = unescapeIcsText(val);
+      else if (propName === "LOCATION") cur.location = unescapeIcsText(val);
+      else if (propName === "DESCRIPTION") cur.description = unescapeIcsText(val);
+      else if (propName === "RRULE") cur.rrule = val.trim();
+      else if (propName === "DTSTART") cur.dtstart = parseIcsDateVal(val, paramsStr);
+      else if (propName === "DTEND") cur.dtend = parseIcsDateVal(val, paramsStr);
+    }
+
+    return events;
+  }
+
+  function maskIcsUrl(rawUrl) {
+    const s = String(rawUrl || "").trim();
+    if (!s) return "File .ics đã nhập từ máy";
+    try {
+      const u = new URL(s);
+      return `${u.hostname}/...`;
+    } catch (_) {
+      return "iCal URL";
+    }
+  }
+
+  // -------------------------------------------------------------------------
   // Core Static API Router (Testable in both Browser & Node.js)
   // -------------------------------------------------------------------------
-  function createStaticApiHandler(store) {
+  function createStaticApiHandler(store, options = {}) {
+    const rawFetch = options.rawFetch || (typeof window !== "undefined" && window.fetch ? window.fetch.bind(window) : null);
+
+    async function fetchIcsViaProxy(icsUrl) {
+      if (!rawFetch) {
+        throw new ApiErr(400, "Không thể tải link lịch trong môi trường này — hãy chọn nhập file .ics từ máy.");
+      }
+      const proxyUrl = `./ics-proxy?url=${encodeURIComponent(icsUrl)}`;
+      let res;
+      try {
+        res = await rawFetch(proxyUrl, { method: "GET", cache: "no-store" });
+      } catch (_) {
+        throw new ApiErr(400, "Không thể tải link lịch trực tiếp trên host này. Hãy dùng nút 'Chọn file .ics từ máy' ngay bên dưới!");
+      }
+      const text = await res.text();
+      if (!res.ok) {
+        let msg = "";
+        try { msg = JSON.parse(text).error || ""; } catch (_) {}
+        if (res.status === 404 || res.status === 405) {
+          throw new ApiErr(400, "Host hiện tại chưa bật cổng đồng bộ link tự động. Bạn hãy bấm 'Chọn file .ics từ máy' (hoặc dùng bản Cloudflare) nhé!");
+        }
+        throw new ApiErr(res.status, msg || "Không thể tải lịch từ đường dẫn này. Vui lòng kiểm tra lại link .ics.");
+      }
+      return text;
+    }
+
+    async function formatExternalCalendarOut(cal, allEvents) {
+      const cnt = allEvents.filter((e) => e.calendar_id === cal.id).length;
+      return {
+        id: cal.id,
+        name: cal.name,
+        url_masked: maskIcsUrl(cal.ics_url),
+        source_type: cal.ics_url ? "url" : "file",
+        color: ALLOWED_THEMES.has(cal.color) ? cal.color : "blue",
+        enabled: Boolean(cal.enabled),
+        last_synced_at: cal.last_synced_at || null,
+        last_error: cal.last_error || null,
+        event_count: cnt,
+        created_at: cal.created_at,
+        updated_at: cal.updated_at
+      };
+    }
     async function fetchAllGoalsWithChildren() {
       const [goals, subGoals, notes] = await Promise.all([
         store.getAll("goals"),
@@ -561,7 +795,9 @@
         viewSettings,
         diaryDays,
         diaryNotes,
-        customEmotions
+        customEmotions,
+        extCalendars,
+        extEvents
       ] = await Promise.all([
         store.getAll("folders"),
         store.getAll("lists"),
@@ -574,7 +810,9 @@
         store.getKV("view_settings", {}),
         store.getAll("diary_days"),
         store.getAll("diary_notes"),
-        store.getKV("diary_custom_emotions", [])
+        store.getKV("diary_custom_emotions", []),
+        store.getKV("external_calendars", []),
+        store.getKV("external_events", [])
       ]);
 
       folders.sort((a, b) => (a.position - b.position) || String(a.created_at).localeCompare(String(b.created_at)));
@@ -599,7 +837,9 @@
         })),
         life_areas: lifeAreas,
         wheel_reviews: wheelReviews,
-        external_calendars: [],
+        external_calendars: await Promise.all(
+          (Array.isArray(extCalendars) ? extCalendars : []).map((c) => formatExternalCalendarOut(c, Array.isArray(extEvents) ? extEvents : []))
+        ),
         view_prefs: viewPrefs || {},
         view_settings: viewSettings || {},
         has_unsplash_key: false,
@@ -1742,13 +1982,157 @@
         return { status: 200, json: { sub_goal: updated, date: dateStr, checked } };
       }
 
-      // --- External Calendars (CORS-limited on static GitHub Pages) ---
+      // --- External Calendars (Supports both .ics file import & Cloudflare /ics-proxy URL sync) ---
       if (parts[1] === "calendars") {
-        if (method === "GET") return { status: 200, json: { calendars: [] } };
-        throw new ApiErr(400, "Đồng bộ lịch iCal ngoài cần chạy bản Desktop hoặc Cloud (do trình duyệt chặn CORS).");
+        const cals = (await store.getKV("external_calendars", [])) || [];
+        const allEvs = (await store.getKV("external_events", [])) || [];
+
+        if (parts.length === 2 && method === "GET") {
+          const out = await Promise.all(cals.map((c) => formatExternalCalendarOut(c, allEvs)));
+          return { status: 200, json: { calendars: out } };
+        }
+
+        if (parts.length === 2 && method === "POST") {
+          const name = String(body.name || "").trim().slice(0, 60);
+          if (!name) throw new ApiErr(400, "Vui lòng nhập tên lịch.");
+          const color = ALLOWED_THEMES.has(body.color) ? body.color : "blue";
+          const icsTextIn = typeof body.ics_text === "string" ? body.ics_text : "";
+          const icsUrlIn = String(body.ics_url || "").trim();
+          if (!icsTextIn && !icsUrlIn) {
+            throw new ApiErr(400, "Vui lòng dán đường dẫn iCal (.ics) hoặc chọn file .ics từ máy.");
+          }
+
+          let rawIcs = icsTextIn;
+          if (!rawIcs && icsUrlIn) {
+            rawIcs = await fetchIcsViaProxy(icsUrlIn);
+          }
+          const parsedEvents = parseIcsEvents(rawIcs);
+          const calId = uuid();
+          const newCal = {
+            id: calId,
+            name,
+            ics_url: icsUrlIn || "",
+            color,
+            enabled: true,
+            last_synced_at: ts,
+            last_error: null,
+            created_at: ts,
+            updated_at: ts
+          };
+          const mappedEvs = parsedEvents.map((ev) => ({ ...ev, id: uuid(), calendar_id: calId }));
+          cals.push(newCal);
+          const nextEvs = [...allEvs, ...mappedEvs];
+          await Promise.all([
+            store.setKV("external_calendars", cals),
+            store.setKV("external_events", nextEvs)
+          ]);
+          return { status: 201, json: await formatExternalCalendarOut(newCal, nextEvs) };
+        }
+
+        if (parts.length === 3 && parts[2] === "sync-all" && method === "POST") {
+          let synced = 0;
+          let nextEvs = [...allEvs];
+          for (let i = 0; i < cals.length; i++) {
+            const c = cals[i];
+            if (!c.ics_url) continue; // File-imported calendars stay intact
+            try {
+              const rawIcs = await fetchIcsViaProxy(c.ics_url);
+              const parsed = parseIcsEvents(rawIcs);
+              nextEvs = nextEvs.filter((e) => e.calendar_id !== c.id);
+              nextEvs.push(...parsed.map((ev) => ({ ...ev, id: uuid(), calendar_id: c.id })));
+              cals[i] = { ...c, last_synced_at: ts, last_error: null, updated_at: ts };
+              synced++;
+            } catch (err) {
+              cals[i] = { ...c, last_error: err.message || "Sync error", updated_at: ts };
+            }
+          }
+          await Promise.all([
+            store.setKV("external_calendars", cals),
+            store.setKV("external_events", nextEvs)
+          ]);
+          const out = await Promise.all(cals.map((c) => formatExternalCalendarOut(c, nextEvs)));
+          return { status: 200, json: { calendars: out, synced } };
+        }
+
+        if (parts.length === 4 && parts[3] === "sync" && method === "POST") {
+          const calId = decodeURIComponent(parts[2]);
+          const idx = cals.findIndex((c) => c.id === calId);
+          if (idx === -1) throw new ApiErr(404, "External calendar not found");
+          const c = cals[idx];
+          const icsTextIn = typeof body.ics_text === "string" ? body.ics_text : "";
+          if (!icsTextIn && !c.ics_url) {
+            return { status: 200, json: await formatExternalCalendarOut(c, allEvs) };
+          }
+          const rawIcs = icsTextIn || (await fetchIcsViaProxy(c.ics_url));
+          const parsed = parseIcsEvents(rawIcs);
+          const nextEvs = allEvs.filter((e) => e.calendar_id !== calId);
+          nextEvs.push(...parsed.map((ev) => ({ ...ev, id: uuid(), calendar_id: calId })));
+          cals[idx] = { ...c, last_synced_at: ts, last_error: null, updated_at: ts };
+          await Promise.all([
+            store.setKV("external_calendars", cals),
+            store.setKV("external_events", nextEvs)
+          ]);
+          return { status: 200, json: await formatExternalCalendarOut(cals[idx], nextEvs) };
+        }
+
+        if (parts.length === 3) {
+          const calId = decodeURIComponent(parts[2]);
+          const idx = cals.findIndex((c) => c.id === calId);
+          if (idx === -1) throw new ApiErr(404, "External calendar not found");
+          if (method === "PATCH") {
+            const cur = cals[idx];
+            cals[idx] = {
+              ...cur,
+              name: body.name !== undefined ? String(body.name).trim().slice(0, 60) : cur.name,
+              color: body.color !== undefined && ALLOWED_THEMES.has(body.color) ? body.color : cur.color,
+              enabled: body.enabled !== undefined ? Boolean(body.enabled) : cur.enabled,
+              updated_at: ts
+            };
+            await store.setKV("external_calendars", cals);
+            return { status: 200, json: await formatExternalCalendarOut(cals[idx], allEvs) };
+          }
+          if (method === "DELETE") {
+            cals.splice(idx, 1);
+            const nextEvs = allEvs.filter((e) => e.calendar_id !== calId);
+            await Promise.all([
+              store.setKV("external_calendars", cals),
+              store.setKV("external_events", nextEvs)
+            ]);
+            return { status: 200, json: { deleted: calId } };
+          }
+        }
       }
+
       if (path === "/api/calendar-events" && method === "GET") {
-        return { status: 200, json: { events: [] } };
+        const startQ = String(q.get("start") || "").trim();
+        const endQ = String(q.get("end") || "").trim();
+        const [cals, allEvs] = await Promise.all([
+          store.getKV("external_calendars", []),
+          store.getKV("external_events", [])
+        ]);
+        const enabledMap = new Map((cals || []).filter((c) => c.enabled).map((c) => [c.id, c]));
+        const events = (allEvs || [])
+          .filter((ev) => {
+            if (!enabledMap.has(ev.calendar_id)) return false;
+            if (startQ && ev.end_date < startQ) return false;
+            if (endQ && ev.start_date > endQ) return false;
+            return true;
+          })
+          .map((ev) => {
+            const c = enabledMap.get(ev.calendar_id);
+            return {
+              ...ev,
+              calendar_name: c.name,
+              calendar_color: ALLOWED_THEMES.has(c.color) ? c.color : "blue"
+            };
+          })
+          .sort((a, b) => (
+            a.start_date.localeCompare(b.start_date) ||
+            (b.all_day ? 1 : 0) - (a.all_day ? 1 : 0) ||
+            String(a.start_time || "").localeCompare(String(b.start_time || "")) ||
+            a.title.localeCompare(b.title)
+          ));
+        return { status: 200, json: { events } };
       }
 
       // --- Diary Endpoints ---
@@ -2116,7 +2500,7 @@
     if (window.__PERSONAL_OS_STATIC__ === true) return true;
     try {
       const host = String(window.location.hostname || "").toLowerCase();
-      if (host.endsWith(".github.io")) return true;
+      if (host.endsWith(".github.io") || host.endsWith(".pages.dev") || host.endsWith(".workers.dev")) return true;
       const params = new URLSearchParams(window.location.search || "");
       if (params.get("mode") === "static") return true;
     } catch (_) {}
@@ -2141,8 +2525,8 @@
     const active = detectStaticMode();
     if (active && IDBMod) {
       const store = new IDBMod.StaticIDBStore();
-      const api = createStaticApiHandler(store);
       const nativeFetch = window.fetch.bind(window);
+      const api = createStaticApiHandler(store, { rawFetch: nativeFetch });
 
       window.fetch = async (input, init = {}) => {
         const urlStr = typeof input === "string"

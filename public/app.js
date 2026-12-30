@@ -1987,6 +1987,12 @@
     if ($("ext-cal-guide-step-1")) $("ext-cal-guide-step-1").innerHTML = t("extCalGuideStep1");
     if ($("ext-cal-guide-step-2")) $("ext-cal-guide-step-2").textContent = t("extCalGuideStep2");
     if ($("ext-cal-guide-step-3")) $("ext-cal-guide-step-3").innerHTML = t("extCalGuideStep3");
+    if ($("btn-ext-cal-file-import")) $("btn-ext-cal-file-import").textContent = t("extCalFileImportBtn");
+    if ($("ext-cal-file-note")) $("ext-cal-file-note").textContent = t("extCalFileImportNote");
+    if ($("ext-cal-tb-guide-summary")) $("ext-cal-tb-guide-summary").textContent = t("extCalTbGuideSummary");
+    if ($("ext-cal-tb-step-1")) $("ext-cal-tb-step-1").innerHTML = t("extCalTbGuideStep1");
+    if ($("ext-cal-tb-step-2")) $("ext-cal-tb-step-2").innerHTML = t("extCalTbGuideStep2");
+    if ($("ext-cal-tb-step-3")) $("ext-cal-tb-step-3").innerHTML = t("extCalTbGuideStep3");
 
     els.detailDurationLabel.textContent = t("durationLabel");
     els.durOptM.textContent = t("unitMin");
@@ -4429,7 +4435,9 @@
       els.extCalAddForm.classList.remove("hidden");
     }
     if (els.extCalHint) {
-      els.extCalHint.textContent = isCloudMode() ? t("cloudSecretManagedCalHint") : t("extCalHint");
+      els.extCalHint.textContent = isCloudMode()
+        ? t("cloudSecretManagedCalHint")
+        : (isStaticMode() ? t("extCalHintStatic") : t("extCalHint"));
     }
     els.extCalList.textContent = "";
     const cals = state.externalCalendars || [];
@@ -16464,6 +16472,37 @@
           showToast(err.message, true);
         } finally {
           els.btnExtCalAdd.disabled = false;
+        }
+      });
+    }
+    const btnExtCalFile = $("btn-ext-cal-file-import");
+    const inpExtCalFile = $("ext-cal-file-input");
+    if (btnExtCalFile && inpExtCalFile) {
+      btnExtCalFile.addEventListener("click", () => inpExtCalFile.click());
+      inpExtCalFile.addEventListener("change", async () => {
+        const file = inpExtCalFile.files && inpExtCalFile.files[0];
+        inpExtCalFile.value = "";
+        if (!file) return;
+        const defaultName = (els.extCalNameInput && els.extCalNameInput.value.trim()) ||
+          file.name.replace(/\.ics$/i, "").slice(0, 60) || "Google Calendar";
+        const color = els.extCalColorSelect ? els.extCalColorSelect.value : "blue";
+        btnExtCalFile.disabled = true;
+        try {
+          const icsText = await file.text();
+          const created = await apiRequest("/api/calendars", {
+            method: "POST",
+            body: JSON.stringify({ name: defaultName, ics_text: icsText, color })
+          });
+          state.externalCalendars.push(created);
+          state.externalEventsRange = "";
+          if (els.extCalNameInput) els.extCalNameInput.value = "";
+          renderExternalCalendarsSettings();
+          renderTasks();
+          showToast(t("extCalAddedToast", defaultName));
+        } catch (err) {
+          showToast(err.message, true);
+        } finally {
+          btnExtCalFile.disabled = false;
         }
       });
     }

@@ -1993,6 +1993,8 @@
     if ($("ext-cal-tb-step-1")) $("ext-cal-tb-step-1").innerHTML = t("extCalTbGuideStep1");
     if ($("ext-cal-tb-step-2")) $("ext-cal-tb-step-2").innerHTML = t("extCalTbGuideStep2");
     if ($("ext-cal-tb-step-3")) $("ext-cal-tb-step-3").innerHTML = t("extCalTbGuideStep3");
+    if ($("static-tour-btn-label")) $("static-tour-btn-label").textContent = t("staticTourBtn");
+    if ($("btn-static-tour")) $("btn-static-tour").title = t("staticTourBtn");
 
     els.detailDurationLabel.textContent = t("durationLabel");
     els.durOptM.textContent = t("unitMin");
@@ -16503,6 +16505,15 @@
           showToast(err.message, true);
         } finally {
           btnExtCalFile.disabled = false;
+        }
+      });
+    }
+
+    const btnStaticTour = $("btn-static-tour");
+    if (btnStaticTour) {
+      btnStaticTour.addEventListener("click", () => {
+        if (window.PersonalOSTutorial && typeof window.PersonalOSTutorial.start === "function") {
+          window.PersonalOSTutorial.start({ startStep: 0 });
         }
       });
     }

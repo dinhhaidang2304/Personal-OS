@@ -9,6 +9,14 @@
   // =========================================================================
 
   const SEEN_KEY = "personalOS.demoTourSeen";
+  const STATIC_SEEN_KEY = "personalOS.staticTourSeen";
+
+  function isStaticMode() {
+    return Boolean(
+      (window.PersonalOSAuth && typeof window.PersonalOSAuth.isStaticMode === "function" && window.PersonalOSAuth.isStaticMode()) ||
+      (window.PersonalOSStatic && typeof window.PersonalOSStatic.isActive === "function" && window.PersonalOSStatic.isActive())
+    );
+  }
 
   const COPY = {
     en: {
@@ -113,6 +121,109 @@
     }
   };
 
+  const STATIC_COPY = {
+    en: {
+      badge: "Welcome Guide",
+      stepOf: (i, n) => `${i} / ${n}`,
+      startTour: "Start 1-min Guide",
+      exploreOwn: "Skip & Start",
+      back: "Back",
+      next: "Next",
+      skip: "Skip",
+      done: "Start Using Personal OS",
+      tryNlpBtn: "Try quick example",
+      tryNlpDone: "Example filled!",
+      nlpSample: "Team meeting tomorrow 9am 1h p1",
+      steps: [
+        {
+          id: "welcome",
+          title: "Welcome to Personal OS!",
+          body: "Everything you write is saved privately right in this browser — free forever, no account needed, and works even offline. Tip: export a JSON backup in Settings once in a while so you never lose data if you switch devices."
+        },
+        {
+          id: "nlp",
+          title: "Add Tasks Like Everyday Speech",
+          body: "Just type what you need to do along with a date or time (for example: \"Team meeting tomorrow 9am 1h\") and press Enter. Click \"Try quick example\" below to see it in action!"
+        },
+        {
+          id: "sidebar",
+          title: "Organize Your Lists & Folders",
+          body: "Keep today's priorities in My Day, star key tasks in Important, or create your own Lists and Folders below. You can drag and drop any task straight into a list."
+        },
+        {
+          id: "views",
+          title: "Calendar Time-Blocking Made Simple",
+          body: "Click the Calendar icon here to see your tasks by Day, Week, or Month. Drag any task onto an open time slot to plan your day — and connect Google Calendar in Settings to see your meetings side by side."
+        },
+        {
+          id: "goals",
+          title: "Goals & Daily Habits",
+          body: "Set your big yearly goals with inspiring cover photos, break them into milestones, and check off daily habits to build your streak."
+        },
+        {
+          id: "reflect",
+          title: "Daily Journal & Life Reviews",
+          body: "Switch to Reflect mode to jot down daily thoughts, track your emotions on the Mood Meter, and do Weekly / Monthly / Yearly reviews with the Wheel of Life."
+        },
+        {
+          id: "settings",
+          title: "Google Calendar, Backup & Themes",
+          body: "Open Settings anytime to connect Google Calendar (with a simple 3-step guide inside), export/restore JSON backups, switch Light/Dark theme, or change language. You can replay this guide anytime from the sidebar!"
+        }
+      ]
+    },
+    vi: {
+      badge: "Hướng dẫn cho người mới",
+      stepOf: (i, n) => `${i} / ${n}`,
+      startTour: "Xem hướng dẫn 1 phút",
+      exploreOwn: "Bỏ qua & Dùng ngay",
+      back: "Quay lại",
+      next: "Tiếp theo",
+      skip: "Bỏ qua",
+      done: "Bắt đầu sử dụng",
+      tryNlpBtn: "Thử mẫu nhanh",
+      tryNlpDone: "Đã điền mẫu!",
+      nlpSample: "Họp nhóm ngày mai 9h 1h p1",
+      steps: [
+        {
+          id: "welcome",
+          title: "Chào mừng đến với Personal OS!",
+          body: "Toàn bộ dữ liệu của bạn được lưu riêng tư ngay trên trình duyệt này — hoàn toàn miễn phí, không cần tạo tài khoản và dùng được cả khi mất mạng. Mẹo nhỏ: nhớ xuất file sao lưu JSON định kỳ trong mục Cài đặt nếu bạn muốn chuyển sang máy khác nhé!"
+        },
+        {
+          id: "nlp",
+          title: "Thêm việc nhanh như nói chuyện",
+          body: "Chỉ cần gõ tên việc kèm ngày/giờ tự nhiên (ví dụ: \"Họp nhóm ngày mai 9h 1h\") rồi nhấn Enter, app sẽ tự xếp lịch giúp bạn. Bấm \"Thử mẫu nhanh\" bên dưới để xem thử!"
+        },
+        {
+          id: "sidebar",
+          title: "Sắp xếp danh sách gọn gàng",
+          body: "Theo dõi việc cần làm trong Ngày của tôi, đánh dấu sao Quan trọng, hoặc tự tạo thêm Danh sách & Thư mục riêng ở bên dưới. Bạn có thể kéo thả việc trực tiếp vào bất kỳ danh sách nào."
+        },
+        {
+          id: "views",
+          title: "Lịch Time-Blocking cực dễ dùng",
+          body: "Bấm biểu tượng Lịch (Calendar) ở góc này để xem công việc theo Ngày / Tuần / Tháng. Bạn có thể kéo thả việc vào khung giờ trống để chia giờ làm việc, và gắn thêm Google Calendar trong Cài đặt để thấy lịch họp song song!"
+        },
+        {
+          id: "goals",
+          title: "Mục tiêu & Thói quen mỗi ngày",
+          body: "Đặt mục tiêu năm kèm ảnh bìa truyền cảm hứng, chia nhỏ thành từng bước cụ thể và tick thói quen hằng ngày để giữ chuỗi (streak)."
+        },
+        {
+          id: "reflect",
+          title: "Nhật ký cảm xúc & Tổng kết",
+          body: "Chuyển sang Sổ phản tư để viết nhật ký mỗi ngày, ghi nhận cảm xúc và làm Tổng kết Tuần → Tháng → Quý → Năm cùng Bánh Xe Cuộc Sống."
+        },
+        {
+          id: "settings",
+          title: "Google Calendar, Sao lưu & Giao diện",
+          body: "Mở Cài đặt bất cứ lúc nào để kết nối Google Calendar (có sẵn hướng dẫn 3 bước rất dễ làm), xuất/nhập bản sao lưu JSON, đổi chế độ Sáng/Tối hoặc Tiếng Việt/Anh. Bạn có thể bấm nút \"Hướng dẫn\" ở góc trái để xem lại bất cứ lúc nào!"
+        }
+      ]
+    }
+  };
+
   function getLang() {
     try {
       const saved = localStorage.getItem("localTodo.lang");
@@ -122,7 +233,11 @@
   }
 
   function getCopy() {
-    return COPY[getLang()] || COPY.en;
+    const lang = getLang();
+    if (isStaticMode()) {
+      return STATIC_COPY[lang] || STATIC_COPY.vi;
+    }
+    return COPY[lang] || COPY.en;
   }
 
   const STEP_TARGETS = [
@@ -648,7 +763,11 @@
     if (!tourState.active) return;
     cleanupStepSideEffects();
     try {
-      sessionStorage.setItem(SEEN_KEY, "1");
+      if (isStaticMode()) {
+        localStorage.setItem(STATIC_SEEN_KEY, "1");
+      } else {
+        sessionStorage.setItem(SEEN_KEY, "1");
+      }
     } catch (_) {}
     if (tourState.onKeyDown) {
       window.removeEventListener("keydown", tourState.onKeyDown);
@@ -670,7 +789,11 @@
 
   function maybeAutoStart() {
     try {
-      if (sessionStorage.getItem(SEEN_KEY) === "1") return;
+      if (isStaticMode()) {
+        if (localStorage.getItem(STATIC_SEEN_KEY) === "1") return;
+      } else {
+        if (sessionStorage.getItem(SEEN_KEY) === "1") return;
+      }
     } catch (_) {}
     setTimeout(() => {
       if (!tourState.active) start({ startStep: 0 });
@@ -680,6 +803,7 @@
   function resetSeen() {
     try {
       sessionStorage.removeItem(SEEN_KEY);
+      localStorage.removeItem(STATIC_SEEN_KEY);
     } catch (_) {}
   }
 

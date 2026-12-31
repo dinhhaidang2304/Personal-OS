@@ -855,6 +855,12 @@
         renderAuthGate();
         if (state.appMode === "demo") {
           mountDemoBanner(cfg && cfg.demo_ttl_seconds);
+        } else if (state.appMode === "static") {
+          setTimeout(() => {
+            if (window.PersonalOSTutorial && typeof window.PersonalOSTutorial.maybeAutoStart === "function") {
+              window.PersonalOSTutorial.maybeAutoStart();
+            }
+          }, 400);
         }
         resolveReadyWaiters();
         return { authEnabled: false, authenticated: true, user: null };

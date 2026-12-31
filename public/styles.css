@@ -807,6 +807,17 @@ body[data-theme="dark"] .popover-item.active {
   margin-bottom: 10px;
 }
 
+.popover-tabs-3 {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+.view-controls-popover {
+  width: 276px;
+  padding: 10px;
+  max-height: 78vh;
+  overflow-y: auto;
+}
+
 .popover-tab {
   border: none;
   background: transparent;
@@ -816,7 +827,134 @@ body[data-theme="dark"] .popover-item.active {
   padding: 5px 6px;
   border-radius: 4px;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
   transition: background 0.12s ease, color 0.12s ease;
+}
+
+.vc-tab-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+.vctrl-chip-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.vctrl-chip {
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-input);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+.vctrl-chip:hover {
+  background: var(--bg-pill);
+  color: var(--text-primary);
+}
+.vctrl-chip.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+body[data-theme="dark"] .vctrl-chip.active {
+  background: rgba(91, 147, 237, 0.22);
+  color: #ffffff;
+}
+
+.vctrl-footer {
+  border-top: 1px solid var(--border-subtle);
+  margin-top: 8px;
+  padding-top: 8px;
+}
+
+.vctrl-reset-btn {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--danger);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+.vctrl-reset-btn:hover {
+  background: var(--danger-bg);
+}
+
+/* Active Filter / Group Bar above tasks */
+.vctrl-active-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 10px;
+  padding: 6px 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.vctrl-active-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px 3px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: 12px;
+  font-weight: 600;
+}
+body[data-theme="dark"] .vctrl-active-chip {
+  background: rgba(91, 147, 237, 0.22);
+  color: #ffffff;
+}
+
+.vctrl-active-chip-x {
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-size: 13px;
+  line-height: 1;
+  padding: 0 2px;
+  cursor: pointer;
+  opacity: 0.75;
+}
+.vctrl-active-chip-x:hover {
+  opacity: 1;
+}
+
+.vctrl-clear-all-btn {
+  margin-left: auto;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 6px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+.vctrl-clear-all-btn:hover {
+  color: var(--danger);
+  background: var(--danger-bg);
 }
 .popover-tab:hover {
   color: var(--text-primary);
@@ -885,16 +1023,22 @@ body[data-theme="dark"] .popover-tab.active {
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  border: 1.5px solid var(--border-strong);
-  color: var(--text-muted);
+  border: 1.5px solid var(--accent);
+  background: var(--accent);
+  color: #ffffff;
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  transition: border-color 0.15s ease, color 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.add-task-circle .ui-svg {
+  stroke-width: 2.1;
 }
 .add-task-card:focus-within .add-task-circle {
-  border-color: var(--accent);
-  color: var(--accent-text);
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: #ffffff;
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
 .add-task-card {
@@ -1609,6 +1753,7 @@ body[data-style="material"] .suggestion-backlog-toggle {
 .detail-section {
   padding: 14px 16px;
   border-bottom: 1px solid var(--border-subtle);
+  flex-shrink: 0;
 }
 .detail-section:last-child {
   border-bottom: none;

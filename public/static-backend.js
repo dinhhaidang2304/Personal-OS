@@ -1390,10 +1390,12 @@
       if (parts.length === 3 && parts[1] === "view-settings" && method === "PATCH") {
         const viewKey = decodeURIComponent(parts[2]);
         const cur = (await store.getKV("view_settings", {})) || {};
-        const prev = cur[viewKey] || { view_mode: null, sort_by: null };
+        const prev = cur[viewKey] || { view_mode: null, sort_by: null, group_by: null, filter_by: null };
         cur[viewKey] = {
           view_mode: body.view_mode !== undefined ? body.view_mode : prev.view_mode,
-          sort_by: body.sort_by !== undefined ? body.sort_by : prev.sort_by
+          sort_by: body.sort_by !== undefined ? body.sort_by : prev.sort_by,
+          group_by: body.group_by !== undefined ? body.group_by : prev.group_by,
+          filter_by: body.filter_by !== undefined ? body.filter_by : prev.filter_by
         };
         await store.setKV("view_settings", cur);
         return { status: 200, json: { view_key: viewKey, ...cur[viewKey] } };

@@ -284,22 +284,90 @@
             </div>
           </div>
 
-          <!-- Sort Dropdown -->
+          <!-- Sort, Filter & Group Dropdown -->
           <div class="dropdown-wrap" id="sort-wrap">
-            <button id="btn-sort" class="header-icon-btn" title="Sắp xếp" aria-label="Sort" aria-haspopup="true" aria-expanded="false">
+            <button id="btn-sort" class="header-icon-btn" title="Sắp xếp, lọc & nhóm" aria-label="Sort, filter & group" aria-haspopup="true" aria-expanded="false">
               <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M6.5 4v12M4 13.5L6.5 16 9 13.5M13.5 16V4M11 6.5L13.5 4 16 6.5"/>
               </svg>
               <span id="sort-active-dot" class="btn-active-dot hidden"></span>
             </button>
-            <div id="sort-menu" class="popover-menu hidden" role="menu">
-              <button class="popover-item active" data-sort="default" id="sort-opt-default">Mặc định</button>
-              <button class="popover-item" data-sort="important" id="sort-opt-important">Mức độ quan trọng</button>
-              <button class="popover-item" data-sort="priority" id="sort-opt-priority">Độ ưu tiên</button>
-              <button class="popover-item" data-sort="due_date" id="sort-opt-due_date">Ngày kết thúc</button>
-              <button class="popover-item" data-sort="deadline" id="sort-opt-deadline">Deadline</button>
-              <button class="popover-item" data-sort="title" id="sort-opt-title">Theo bảng chữ cái (A-Z)</button>
-              <button class="popover-item" data-sort="created_at" id="sort-opt-created_at">Ngày tạo mới nhất</button>
+            <div id="sort-menu" class="popover-menu view-controls-popover hidden" role="menu">
+              <div class="popover-tabs popover-tabs-3" role="tablist">
+                <button type="button" class="popover-tab active" data-vc-tab="sort" id="vc-tab-sort" role="tab" aria-selected="true">
+                  <span id="vc-tab-sort-label">Sắp xếp</span>
+                  <span class="vc-tab-dot hidden" id="vc-dot-sort"></span>
+                </button>
+                <button type="button" class="popover-tab" data-vc-tab="filter" id="vc-tab-filter" role="tab" aria-selected="false">
+                  <span id="vc-tab-filter-label">Lọc</span>
+                  <span class="vc-tab-dot hidden" id="vc-dot-filter"></span>
+                </button>
+                <button type="button" class="popover-tab" data-vc-tab="group" id="vc-tab-group" role="tab" aria-selected="false">
+                  <span id="vc-tab-group-label">Nhóm</span>
+                  <span class="vc-tab-dot hidden" id="vc-dot-group"></span>
+                </button>
+              </div>
+
+              <!-- Pane 1: Sort -->
+              <div id="vc-pane-sort" class="popover-tab-pane">
+                <button type="button" class="popover-item active" data-sort="default" id="sort-opt-default">Mặc định</button>
+                <button type="button" class="popover-item" data-sort="important" id="sort-opt-important">Mức độ quan trọng</button>
+                <button type="button" class="popover-item" data-sort="priority" id="sort-opt-priority">Độ ưu tiên</button>
+                <button type="button" class="popover-item" data-sort="due_date" id="sort-opt-due_date">Ngày kết thúc</button>
+                <button type="button" class="popover-item" data-sort="deadline" id="sort-opt-deadline">Deadline</button>
+                <button type="button" class="popover-item" data-sort="title" id="sort-opt-title">Theo bảng chữ cái (A-Z)</button>
+                <button type="button" class="popover-item" data-sort="created_at" id="sort-opt-created_at">Ngày tạo mới nhất</button>
+              </div>
+
+              <!-- Pane 2: Filter -->
+              <div id="vc-pane-filter" class="popover-tab-pane hidden">
+                <div class="popover-section-title" id="filter-sec-priority">Độ ưu tiên</div>
+                <div class="vctrl-chip-grid" data-filter-group="priority">
+                  <button type="button" class="vctrl-chip active" data-filter-priority="all" id="filter-prio-all">Tất cả</button>
+                  <button type="button" class="vctrl-chip" data-filter-priority="high" id="filter-prio-high">Cao</button>
+                  <button type="button" class="vctrl-chip" data-filter-priority="medium" id="filter-prio-medium">Trung bình</button>
+                  <button type="button" class="vctrl-chip" data-filter-priority="low" id="filter-prio-low">Thấp</button>
+                  <button type="button" class="vctrl-chip" data-filter-priority="none" id="filter-prio-none">Không</button>
+                </div>
+
+                <div class="popover-section-title" id="filter-sec-status">Trạng thái</div>
+                <div class="vctrl-chip-grid" data-filter-group="status">
+                  <button type="button" class="vctrl-chip active" data-filter-status="all" id="filter-status-all">Tất cả</button>
+                  <button type="button" class="vctrl-chip" data-filter-status="incomplete" id="filter-status-incomplete">Chưa xong</button>
+                  <button type="button" class="vctrl-chip" data-filter-status="in_progress" id="filter-status-in_progress">Đang làm</button>
+                  <button type="button" class="vctrl-chip" data-filter-status="completed" id="filter-status-completed">Đã xong</button>
+                </div>
+
+                <div class="popover-section-title" id="filter-sec-due">Thời hạn</div>
+                <div class="vctrl-chip-grid" data-filter-group="due">
+                  <button type="button" class="vctrl-chip active" data-filter-due="all" id="filter-due-all">Tất cả</button>
+                  <button type="button" class="vctrl-chip" data-filter-due="overdue" id="filter-due-overdue">Quá hạn</button>
+                  <button type="button" class="vctrl-chip" data-filter-due="today" id="filter-due-today">Hôm nay</button>
+                  <button type="button" class="vctrl-chip" data-filter-due="has_date" id="filter-due-has_date">Có hạn</button>
+                  <button type="button" class="vctrl-chip" data-filter-due="no_date" id="filter-due-no_date">Chưa lên lịch</button>
+                </div>
+
+                <div class="popover-section-title" id="filter-sec-flags">Nhanh</div>
+                <div class="vctrl-chip-grid" data-filter-group="flags">
+                  <button type="button" class="vctrl-chip" data-filter-flag="important" id="filter-flag-important">★ Quan trọng</button>
+                  <button type="button" class="vctrl-chip" data-filter-flag="recurring" id="filter-flag-recurring">🔁 Lặp lại</button>
+                  <button type="button" class="vctrl-chip" data-filter-flag="has_deadline" id="filter-flag-has_deadline">🎯 Có Deadline</button>
+                </div>
+              </div>
+
+              <!-- Pane 3: Group -->
+              <div id="vc-pane-group" class="popover-tab-pane hidden">
+                <button type="button" class="popover-item active" data-group="none" id="group-opt-none">Không nhóm (Mặc định)</button>
+                <button type="button" class="popover-item" data-group="priority" id="group-opt-priority">Theo độ ưu tiên</button>
+                <button type="button" class="popover-item" data-group="due_date" id="group-opt-due_date">Theo ngày hạn</button>
+                <button type="button" class="popover-item" data-group="list" id="group-opt-list">Theo danh sách</button>
+                <button type="button" class="popover-item" data-group="status" id="group-opt-status">Theo trạng thái</button>
+                <button type="button" class="popover-item" data-group="important" id="group-opt-important">Theo mức quan trọng</button>
+              </div>
+
+              <div id="vc-reset-wrap" class="vctrl-footer hidden">
+                <button type="button" id="btn-vc-reset" class="vctrl-reset-btn">Đặt lại tất cả</button>
+              </div>
             </div>
           </div>
 

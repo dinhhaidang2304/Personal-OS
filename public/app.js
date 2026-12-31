@@ -209,6 +209,8 @@
     archivedListsExpanded: false,
     sidebarPopoverListId: null,
     listPopoverTab: "style",
+    viewControlsTab: "sort",
+    collapsedCustomGroups: new Set(),
     openDetailQuickProp: null,
     collapsedDetailStepsTasks: new Set(),
     expandedInlineStepsTasks: new Set(),
@@ -1899,6 +1901,9 @@
     els.suggestionsTitle.textContent = t("suggestionsTitle");
     els.suggestionsSub.textContent = t("suggestionsSub");
 
+    if ($("vc-tab-sort-label")) $("vc-tab-sort-label").textContent = t("sortTabLabel");
+    if ($("vc-tab-filter-label")) $("vc-tab-filter-label").textContent = t("filterTabLabel");
+    if ($("vc-tab-group-label")) $("vc-tab-group-label").textContent = t("groupTabLabel");
     $("sort-opt-default").textContent = t("sortDefault");
     $("sort-opt-important").textContent = t("sortImportant");
     if ($("sort-opt-priority")) $("sort-opt-priority").textContent = t("sortPriority");
@@ -1906,6 +1911,36 @@
     $("sort-opt-deadline").textContent = t("sortDeadline");
     $("sort-opt-title").textContent = t("sortTitle");
     $("sort-opt-created_at").textContent = t("sortCreated");
+
+    if ($("filter-sec-priority")) $("filter-sec-priority").textContent = t("filterSecPriority");
+    if ($("filter-sec-status")) $("filter-sec-status").textContent = t("filterSecStatus");
+    if ($("filter-sec-due")) $("filter-sec-due").textContent = t("filterSecDue");
+    if ($("filter-sec-flags")) $("filter-sec-flags").textContent = t("filterSecFlags");
+    if ($("filter-prio-all")) $("filter-prio-all").textContent = t("filterAll");
+    if ($("filter-prio-high")) $("filter-prio-high").textContent = t("filterPrioHigh");
+    if ($("filter-prio-medium")) $("filter-prio-medium").textContent = t("filterPrioMedium");
+    if ($("filter-prio-low")) $("filter-prio-low").textContent = t("filterPrioLow");
+    if ($("filter-prio-none")) $("filter-prio-none").textContent = t("filterPrioNone");
+    if ($("filter-status-all")) $("filter-status-all").textContent = t("filterAll");
+    if ($("filter-status-incomplete")) $("filter-status-incomplete").textContent = t("filterStatusIncomplete");
+    if ($("filter-status-in_progress")) $("filter-status-in_progress").textContent = t("filterStatusInProgress");
+    if ($("filter-status-completed")) $("filter-status-completed").textContent = t("filterStatusCompleted");
+    if ($("filter-due-all")) $("filter-due-all").textContent = t("filterAll");
+    if ($("filter-due-overdue")) $("filter-due-overdue").textContent = t("filterDueOverdue");
+    if ($("filter-due-today")) $("filter-due-today").textContent = t("filterDueToday");
+    if ($("filter-due-has_date")) $("filter-due-has_date").textContent = t("filterDueHasDate");
+    if ($("filter-due-no_date")) $("filter-due-no_date").textContent = t("filterDueNoDate");
+    if ($("filter-flag-important")) $("filter-flag-important").textContent = t("filterFlagImportant");
+    if ($("filter-flag-recurring")) $("filter-flag-recurring").textContent = t("filterFlagRecurring");
+    if ($("filter-flag-has_deadline")) $("filter-flag-has_deadline").textContent = t("filterFlagDeadline");
+
+    if ($("group-opt-none")) $("group-opt-none").textContent = t("groupNone");
+    if ($("group-opt-priority")) $("group-opt-priority").textContent = t("groupPriority");
+    if ($("group-opt-due_date")) $("group-opt-due_date").textContent = t("groupDueDate");
+    if ($("group-opt-list")) $("group-opt-list").textContent = t("groupList");
+    if ($("group-opt-status")) $("group-opt-status").textContent = t("groupStatus");
+    if ($("group-opt-important")) $("group-opt-important").textContent = t("groupImportant");
+    if ($("btn-vc-reset")) $("btn-vc-reset").textContent = t("vcResetAll");
 
     els.listOptTabStyle.textContent = t("tabStyle");
     els.listOptTabBg.textContent = t("tabBackground");
@@ -2369,6 +2404,80 @@
   function getSortBy(viewKey = getEffectiveViewKey()) {
     const cfg = state.viewSettings && state.viewSettings[viewKey];
     return (cfg && cfg.sort_by) || "default";
+  }
+
+  function getGroupBy(viewKey = getEffectiveViewKey()) {
+    const cfg = state.viewSettings && state.viewSettings[viewKey];
+    return (cfg && cfg.group_by) || "none";
+  }
+
+  function getFilterBy(viewKey = getEffectiveViewKey()) {
+    const cfg = state.viewSettings && state.viewSettings[viewKey];
+    const fb = cfg && cfg.filter_by;
+    return fb && typeof fb === "object" ? fb : {};
+  }
+
+  function hasActiveFilter(viewKey = getEffectiveViewKey()) {
+    const fb = getFilterBy(viewKey);
+    return Boolean(
+      (fb.priority && fb.priority !== "all") ||
+      (fb.status && fb.status !== "all") ||
+      (fb.due && fb.due !== "all") ||
+      fb.important ||
+      fb.recurring ||
+      fb.has_deadline
+    );
+  }
+
+  function hasActiveViewControls(viewKey = getEffectiveViewKey()) {
+    return getSortBy(viewKey) !== "default" || getGroupBy(viewKey) !== "none" || hasActiveFilter(viewKey);
+  }
+
+  function updateViewFilter(patch, viewKey = getEffectiveViewKey()) {
+    const cur = { ...getFilterBy(viewKey), ...patch };
+    const clean = {};
+    if (cur.priority && cur.priority !== "all") clean.priority = cur.priority;
+    if (cur.status && cur.status !== "all") clean.status = cur.status;
+    if (cur.due && cur.due !== "all") clean.due = cur.due;
+    if (cur.important) clean.important = true;
+    if (cur.recurring) clean.recurring = true;
+    if (cur.has_deadline) clean.has_deadline = true;
+    setViewSetting(viewKey, { filter_by: Object.keys(clean).length ? clean : null });
+  }
+
+  function applyTaskFilters(tasks, viewKey = getEffectiveViewKey()) {
+    const fb = getFilterBy(viewKey);
+    if (!hasActiveFilter(viewKey)) return tasks;
+    const today = todayISO();
+    return tasks.filter((task) => {
+      if (fb.priority && fb.priority !== "all") {
+        if ((task.priority || "none") !== fb.priority) return false;
+      }
+      if (fb.status && fb.status !== "all") {
+        const st = getTaskStatus(task);
+        if (fb.status === "incomplete" && task.completed) return false;
+        if (fb.status === "in_progress" && st !== "in_progress") return false;
+        if (fb.status === "completed" && !task.completed) return false;
+      }
+      if (fb.due && fb.due !== "all") {
+        const endDate = getTaskEnd(task) || task.start_date || null;
+        const primaryDate = task.deadline || endDate || getEarliestStepDeadline(task);
+        if (fb.due === "overdue") {
+          if (task.completed || !primaryDate || primaryDate >= today) return false;
+        } else if (fb.due === "today") {
+          const isToday = endDate === today || task.start_date === today || task.deadline === today;
+          if (!isToday) return false;
+        } else if (fb.due === "has_date") {
+          if (!primaryDate) return false;
+        } else if (fb.due === "no_date") {
+          if (primaryDate) return false;
+        }
+      }
+      if (fb.important && !task.important) return false;
+      if (fb.recurring && !task.recurrence) return false;
+      if (fb.has_deadline && !task.deadline) return false;
+      return true;
+    });
   }
 
   function setViewSetting(viewKey, patch) {
@@ -3363,10 +3472,63 @@
       title: "sortTitle",
       created_at: "sortCreated"
     };
-    els.btnSort.title = `${t("sortBtnTitle")}: ${t(sortKeys[currentSortBy] || "sortDefault")}`;
-    els.sortActiveDot.classList.toggle("hidden", currentSortBy === "default");
-    els.sortMenu.querySelectorAll(".popover-item").forEach((item) => {
+    const groupKeys = {
+      none: "groupNone",
+      priority: "groupPriority",
+      due_date: "groupDueDate",
+      list: "groupList",
+      status: "groupStatus",
+      important: "groupImportant"
+    };
+    const currentGroupBy = getGroupBy();
+    const currentFilterBy = getFilterBy();
+    const sortActive = currentSortBy !== "default";
+    const filterActive = hasActiveFilter();
+    const groupActive = currentGroupBy !== "none";
+    const anyCtrlActive = sortActive || filterActive || groupActive;
+
+    const tipParts = [];
+    if (sortActive) tipParts.push(`${t("vcChipSort")}: ${t(sortKeys[currentSortBy] || "sortDefault")}`);
+    if (filterActive) tipParts.push(t("vcChipFilter"));
+    if (groupActive) tipParts.push(`${t("vcChipGroup")}: ${t(groupKeys[currentGroupBy] || "groupNone")}`);
+    els.btnSort.title = tipParts.length ? `${t("sortBtnTitle")} (${tipParts.join(" · ")})` : t("sortBtnTitle");
+    els.sortActiveDot.classList.toggle("hidden", !anyCtrlActive);
+
+    // Sync 3-tab view controls popover
+    const activeTab = state.viewControlsTab || "sort";
+    els.sortMenu.querySelectorAll("[data-vc-tab]").forEach((tabBtn) => {
+      const isAct = tabBtn.dataset.vcTab === activeTab;
+      tabBtn.classList.toggle("active", isAct);
+      tabBtn.setAttribute("aria-selected", isAct ? "true" : "false");
+    });
+    if ($("vc-pane-sort")) $("vc-pane-sort").classList.toggle("hidden", activeTab !== "sort");
+    if ($("vc-pane-filter")) $("vc-pane-filter").classList.toggle("hidden", activeTab !== "filter");
+    if ($("vc-pane-group")) $("vc-pane-group").classList.toggle("hidden", activeTab !== "group");
+    if ($("vc-dot-sort")) $("vc-dot-sort").classList.toggle("hidden", !sortActive);
+    if ($("vc-dot-filter")) $("vc-dot-filter").classList.toggle("hidden", !filterActive);
+    if ($("vc-dot-group")) $("vc-dot-group").classList.toggle("hidden", !groupActive);
+    if ($("vc-reset-wrap")) $("vc-reset-wrap").classList.toggle("hidden", !anyCtrlActive);
+
+    els.sortMenu.querySelectorAll("[data-sort]").forEach((item) => {
       item.classList.toggle("active", item.dataset.sort === currentSortBy);
+    });
+    els.sortMenu.querySelectorAll("[data-group]").forEach((item) => {
+      item.classList.toggle("active", item.dataset.group === currentGroupBy);
+    });
+    const curPrio = currentFilterBy.priority || "all";
+    const curStat = currentFilterBy.status || "all";
+    const curDue = currentFilterBy.due || "all";
+    els.sortMenu.querySelectorAll("[data-filter-priority]").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.filterPriority === curPrio);
+    });
+    els.sortMenu.querySelectorAll("[data-filter-status]").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.filterStatus === curStat);
+    });
+    els.sortMenu.querySelectorAll("[data-filter-due]").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.filterDue === curDue);
+    });
+    els.sortMenu.querySelectorAll("[data-filter-flag]").forEach((btn) => {
+      btn.classList.toggle("active", Boolean(currentFilterBy[btn.dataset.filterFlag]));
     });
 
     els.btnSuggestions.classList.toggle("active", state.suggestionsOpen);
@@ -3963,12 +4125,266 @@
     return box;
   }
 
-  function renderListView(filtered) {
+  function renderActiveControlsBar() {
+    const viewKey = getEffectiveViewKey();
+    const fb = getFilterBy(viewKey);
+    const gb = getGroupBy(viewKey);
+    const chips = [];
+
+    if (fb.priority && fb.priority !== "all") {
+      const pMap = { high: "filterPrioHigh", medium: "filterPrioMedium", low: "filterPrioLow", none: "filterPrioNone" };
+      chips.push({
+        label: `${t("filterSecPriority")}: ${t(pMap[fb.priority] || "filterAll")}`,
+        onRemove: () => { updateViewFilter({ priority: "all" }); renderHeader(); renderTasks(); }
+      });
+    }
+    if (fb.status && fb.status !== "all") {
+      const sMap = { incomplete: "filterStatusIncomplete", in_progress: "filterStatusInProgress", completed: "filterStatusCompleted" };
+      chips.push({
+        label: `${t("filterSecStatus")}: ${t(sMap[fb.status] || "filterAll")}`,
+        onRemove: () => { updateViewFilter({ status: "all" }); renderHeader(); renderTasks(); }
+      });
+    }
+    if (fb.due && fb.due !== "all") {
+      const dMap = { overdue: "filterDueOverdue", today: "filterDueToday", has_date: "filterDueHasDate", no_date: "filterDueNoDate" };
+      chips.push({
+        label: `${t("filterSecDue")}: ${t(dMap[fb.due] || "filterAll")}`,
+        onRemove: () => { updateViewFilter({ due: "all" }); renderHeader(); renderTasks(); }
+      });
+    }
+    if (fb.important) {
+      chips.push({
+        label: t("filterFlagImportant"),
+        onRemove: () => { updateViewFilter({ important: false }); renderHeader(); renderTasks(); }
+      });
+    }
+    if (fb.recurring) {
+      chips.push({
+        label: t("filterFlagRecurring"),
+        onRemove: () => { updateViewFilter({ recurring: false }); renderHeader(); renderTasks(); }
+      });
+    }
+    if (fb.has_deadline) {
+      chips.push({
+        label: t("filterFlagDeadline"),
+        onRemove: () => { updateViewFilter({ has_deadline: false }); renderHeader(); renderTasks(); }
+      });
+    }
+    if (gb !== "none" && getViewMode() === "list") {
+      const gMap = {
+        priority: "groupPriority",
+        due_date: "groupDueDate",
+        list: "groupList",
+        status: "groupStatus",
+        important: "groupImportant"
+      };
+      chips.push({
+        label: `${t("vcChipGroup")}: ${t(gMap[gb] || "groupNone")}`,
+        onRemove: () => { setViewSetting(viewKey, { group_by: "none" }); renderHeader(); renderTasks(); }
+      });
+    }
+
+    if (chips.length === 0) return null;
+
+    const bar = document.createElement("div");
+    bar.className = "vctrl-active-bar";
+    for (const ch of chips) {
+      const pill = document.createElement("span");
+      pill.className = "vctrl-active-chip";
+      const txt = document.createElement("span");
+      txt.textContent = ch.label;
+      const xBtn = document.createElement("button");
+      xBtn.type = "button";
+      xBtn.className = "vctrl-active-chip-x";
+      xBtn.textContent = "×";
+      xBtn.setAttribute("aria-label", "Remove");
+      xBtn.addEventListener("click", ch.onRemove);
+      pill.append(txt, xBtn);
+      bar.appendChild(pill);
+    }
+
+    const clearBtn = document.createElement("button");
+    clearBtn.type = "button";
+    clearBtn.className = "vctrl-clear-all-btn";
+    clearBtn.textContent = t("vcClearFilters");
+    clearBtn.addEventListener("click", () => {
+      setViewSetting(viewKey, { filter_by: null, group_by: "none" });
+      renderHeader();
+      renderTasks();
+    });
+    bar.appendChild(clearBtn);
+    return bar;
+  }
+
+  function renderFilteredEmptyState() {
+    const box = document.createElement("div");
+    box.className = "empty-state";
+    const emoji = document.createElement("div");
+    emoji.className = "empty-emoji";
+    emoji.textContent = "🔍";
+    const title = document.createElement("h3");
+    title.textContent = t("vcEmptyFilteredTitle");
+    const desc = document.createElement("p");
+    desc.textContent = t("vcEmptyFilteredDesc");
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "primary-btn";
+    btn.style.marginTop = "12px";
+    btn.textContent = t("vcClearFilters");
+    btn.addEventListener("click", () => {
+      setViewSetting(getEffectiveViewKey(), { filter_by: null });
+      renderHeader();
+      renderTasks();
+    });
+    box.append(emoji, title, desc, btn);
+    return box;
+  }
+
+  function buildCustomGroups(tasks, groupBy) {
+    const groups = [];
+    if (groupBy === "priority") {
+      const defs = [
+        { key: "prio:high", label: `▲ ${t("priorityHigh")}`, items: [] },
+        { key: "prio:medium", label: `● ${t("priorityMedium")}`, items: [] },
+        { key: "prio:low", label: `▼ ${t("priorityLow")}`, items: [] },
+        { key: "prio:none", label: t("groupNoPriority"), items: [] }
+      ];
+      const byKey = { high: defs[0], medium: defs[1], low: defs[2], none: defs[3] };
+      for (const task of tasks) {
+        (byKey[task.priority || "none"] || defs[3]).items.push(task);
+      }
+      return defs;
+    }
+    if (groupBy === "due_date") {
+      const today = todayISO();
+      const tomorrow = addDaysISO(today, 1);
+      const weekEnd = addDaysISO(today, 7);
+      const defs = [
+        { key: "due:overdue", label: t("overdue"), extra: "overdue-header", isOverdue: true, items: [] },
+        { key: "due:today", label: t("today"), items: [] },
+        { key: "due:tomorrow", label: t("tomorrow"), items: [] },
+        { key: "due:week", label: t("thisWeek"), items: [] },
+        { key: "due:later", label: t("later"), items: [] },
+        { key: "due:none", label: t("groupNoDate"), items: [] }
+      ];
+      for (const task of tasks) {
+        const d = task.recurrence
+          ? (getTaskEnd(task) || task.start_date || task.deadline || getEarliestStepDeadline(task))
+          : (task.deadline || getTaskEnd(task) || task.start_date || getEarliestStepDeadline(task));
+        if (!d) defs[5].items.push(task);
+        else if (d < today && !task.completed) defs[0].items.push(task);
+        else if (d === today) defs[1].items.push(task);
+        else if (d === tomorrow) defs[2].items.push(task);
+        else if (d <= weekEnd) defs[3].items.push(task);
+        else defs[4].items.push(task);
+      }
+      return defs;
+    }
+    if (groupBy === "list") {
+      const map = new Map();
+      const inbox = { key: "list:__inbox__", label: `🏠 ${t("smartTasks")}`, items: [] };
+      for (const lst of state.lists) {
+        map.set(lst.id, { key: `list:${lst.id}`, label: `${lst.icon || "☰"} ${lst.name}`, items: [] });
+      }
+      for (const task of tasks) {
+        if (task.list_id && map.has(task.list_id)) map.get(task.list_id).items.push(task);
+        else inbox.items.push(task);
+      }
+      if (inbox.items.length > 0) groups.push(inbox);
+      for (const g of map.values()) {
+        if (g.items.length > 0) groups.push(g);
+      }
+      return groups;
+    }
+    if (groupBy === "status") {
+      const defs = [
+        { key: "status:todo", label: t("ctxStatusTodoShort"), items: [] },
+        { key: "status:in_progress", label: t("ctxStatusInProgressShort"), items: [] },
+        { key: "status:done", label: t("ctxStatusDoneShort"), items: [] }
+      ];
+      const byKey = { todo: defs[0], in_progress: defs[1], done: defs[2] };
+      for (const task of tasks) {
+        (byKey[getTaskStatus(task)] || defs[0]).items.push(task);
+      }
+      return defs;
+    }
+    if (groupBy === "important") {
+      const defs = [
+        { key: "imp:yes", label: `★ ${t("smartImportant")}`, items: [] },
+        { key: "imp:no", label: t("groupNotImportant"), items: [] }
+      ];
+      for (const task of tasks) {
+        (task.important ? defs[0] : defs[1]).items.push(task);
+      }
+      return defs;
+    }
+    return groups;
+  }
+
+  function renderListView(filtered, unfilteredCount = filtered.length) {
     const incomplete = sortTasks(filtered.filter((task) => !task.completed));
     const completed = sortTasks(filtered.filter((task) => task.completed));
 
     if (incomplete.length === 0 && completed.length === 0) {
-      els.tasksContainer.appendChild(renderEmptyState());
+      if (hasActiveFilter() && unfilteredCount > 0) {
+        els.tasksContainer.appendChild(renderFilteredEmptyState());
+      } else {
+        els.tasksContainer.appendChild(renderEmptyState());
+      }
+      return;
+    }
+
+    const groupBy = getGroupBy();
+    const filterStatus = getFilterBy().status || "all";
+
+    if (groupBy !== "none") {
+      const groupAll = groupBy === "status" || filterStatus === "completed";
+      const sourceItems = groupAll ? sortTasks(filtered) : incomplete;
+      const groups = buildCustomGroups(sourceItems, groupBy);
+      for (const g of groups) {
+        if (g.items.length === 0) continue;
+        const collapsed = state.collapsedCustomGroups.has(g.key);
+        let headerAction = null;
+        if (g.isOverdue) {
+          const reschedBtn = document.createElement("button");
+          reschedBtn.type = "button";
+          reschedBtn.className = "overdue-reschedule-btn";
+          reschedBtn.textContent = t("ctxRescheduleBtn");
+          reschedBtn.title = t("ctxRescheduleTitle");
+          reschedBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            openReschedulePopover(reschedBtn, g.items);
+          });
+          headerAction = reschedBtn;
+        }
+        els.tasksContainer.appendChild(
+          renderCollapsibleSection(
+            g.label,
+            g.items,
+            collapsed,
+            () => {
+              if (state.collapsedCustomGroups.has(g.key)) state.collapsedCustomGroups.delete(g.key);
+              else state.collapsedCustomGroups.add(g.key);
+              renderTasks();
+            },
+            g.extra || "",
+            headerAction
+          )
+        );
+      }
+      if (!groupAll && completed.length > 0) {
+        els.tasksContainer.appendChild(
+          renderCollapsibleSection(
+            t("completedSection"),
+            completed,
+            state.completedCollapsed,
+            () => {
+              state.completedCollapsed = !state.completedCollapsed;
+              renderTasks();
+            }
+          )
+        );
+      }
       return;
     }
 
@@ -4087,11 +4503,12 @@
     }
 
     if (completed.length > 0) {
+      const forceExpanded = (getFilterBy().status === "completed");
       els.tasksContainer.appendChild(
         renderCollapsibleSection(
           t("completedSection"),
           completed,
-          state.completedCollapsed,
+          forceExpanded ? false : state.completedCollapsed,
           () => {
             state.completedCollapsed = !state.completedCollapsed;
             renderTasks();
@@ -10948,12 +11365,15 @@
       return;
     }
 
-    const filtered = filterTasksForView(state.activeView, state.searchQuery);
+    const baseTasks = filterTasksForView(state.activeView, state.searchQuery);
+    const filtered = applyTaskFilters(baseTasks);
+    const activeBar = renderActiveControlsBar();
+    if (activeBar) els.tasksContainer.appendChild(activeBar);
     const mode = getViewMode();
     if (mode === "board") renderBoardView(filtered);
     else if (mode === "calendar") renderCalendarView(filtered);
     else if (mode === "timeline") renderTimelineView(filtered);
-    else renderListView(filtered);
+    else renderListView(filtered, baseTasks.length);
   }
 
   function renderSuggestions() {
@@ -12321,7 +12741,7 @@
       addItem(t("sortBtnTitle"), () => {
         els.sortMenu.classList.remove("hidden");
         els.btnSort.setAttribute("aria-expanded", "true");
-      }, { dot: getSortBy() !== "default" });
+      }, { dot: hasActiveViewControls() });
     }
     if (els.btnBgPicker && !els.btnBgPicker.classList.contains("hidden")) {
       addItem(t("mobileBgOption"), () => {
@@ -15216,18 +15636,80 @@
       e.stopPropagation();
       const willOpen = els.sortMenu.classList.contains("hidden");
       closeAllPopovers();
-      if (willOpen) els.sortMenu.classList.remove("hidden");
+      if (willOpen) {
+        els.sortMenu.classList.remove("hidden");
+        els.btnSort.setAttribute("aria-expanded", "true");
+      }
+    });
+    els.sortMenu.addEventListener("click", (e) => e.stopPropagation());
+
+    els.sortMenu.querySelectorAll("[data-vc-tab]").forEach((tabBtn) => {
+      tabBtn.addEventListener("click", () => {
+        state.viewControlsTab = tabBtn.dataset.vcTab || "sort";
+        renderHeader();
+      });
     });
 
-    els.sortMenu.querySelectorAll(".popover-item").forEach((item) => {
+    els.sortMenu.querySelectorAll("[data-sort]").forEach((item) => {
       item.addEventListener("click", () => {
         setViewSetting(getEffectiveViewKey(), { sort_by: item.dataset.sort });
-        closeAllPopovers();
         renderHeader();
         renderTasks();
         triggerViewTransition();
       });
     });
+
+    els.sortMenu.querySelectorAll("[data-group]").forEach((item) => {
+      item.addEventListener("click", () => {
+        setViewSetting(getEffectiveViewKey(), { group_by: item.dataset.group });
+        renderHeader();
+        renderTasks();
+        triggerViewTransition();
+      });
+    });
+
+    els.sortMenu.querySelectorAll("[data-filter-priority]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        updateViewFilter({ priority: btn.dataset.filterPriority });
+        renderHeader();
+        renderTasks();
+      });
+    });
+
+    els.sortMenu.querySelectorAll("[data-filter-status]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        updateViewFilter({ status: btn.dataset.filterStatus });
+        renderHeader();
+        renderTasks();
+      });
+    });
+
+    els.sortMenu.querySelectorAll("[data-filter-due]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        updateViewFilter({ due: btn.dataset.filterDue });
+        renderHeader();
+        renderTasks();
+      });
+    });
+
+    els.sortMenu.querySelectorAll("[data-filter-flag]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.filterFlag;
+        const cur = getFilterBy();
+        updateViewFilter({ [key]: !cur[key] });
+        renderHeader();
+        renderTasks();
+      });
+    });
+
+    if ($("btn-vc-reset")) {
+      $("btn-vc-reset").addEventListener("click", () => {
+        setViewSetting(getEffectiveViewKey(), { sort_by: "default", group_by: "none", filter_by: null });
+        renderHeader();
+        renderTasks();
+        triggerViewTransition();
+      });
+    }
 
     els.btnListOptions.addEventListener("click", (e) => {
       e.stopPropagation();

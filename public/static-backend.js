@@ -17,6 +17,16 @@
   const ALLOWED_THEMES = new Set(["blue", "purple", "pink", "red", "green", "teal", "orange", "slate"]);
   const ALLOWED_STATUSES = new Set(["todo", "in_progress", "done"]);
   const ALLOWED_PRIORITIES = new Set(["none", "low", "medium", "high"]);
+  const ALLOWED_GOAL_STATUSES = new Set(["active", "completed", "archived", "deferred"]);
+  const ALLOWED_FOCUS_TIERS = new Set(["must_win", "maintenance"]);
+  const ALLOWED_COACHING_PROMPT_SCOPES = new Set([
+    "life_canvas_lookback",
+    "life_canvas_ahead",
+    "daily_close",
+    "daily_wrapup",
+    "weekly_review",
+    "weekly_plan"
+  ]);
   const ALLOWED_PAPER_COLORS = new Set(["cream", "butter", "sage", "sky", "lavender", "blush", "sand", "white"]);
   const ALLOWED_QUADRANTS = new Set(["yellow", "green", "red", "blue"]);
 
@@ -486,7 +496,7 @@
       images,
       linked_task_id: raw.linked_task_id ? String(raw.linked_task_id).trim().slice(0, 80) : null,
       linked_goal_id: raw.linked_goal_id ? String(raw.linked_goal_id).trim().slice(0, 80) : null,
-      source_ref: raw.source_ref ? String(raw.source_ref).trim().slice(0, 160) : null,
+      source_ref: raw.source_ref ? String(raw.source_ref).trim().slice(0, 120) : null,
       created_at: String(raw.created_at || ts),
       updated_at: ts
     };
@@ -511,6 +521,88 @@
           icon: String(v.icon || "🎯").trim().slice(0, 8) || "🎯",
           color: ALLOWED_THEMES.has(v.color) ? v.color : "blue"
         };
+      }
+    }
+    return out;
+  }
+
+  function parseMitDateStrict(val) {
+    if (val === null || val === "") return null;
+    const s = String(val).trim();
+    if (!parseIsoDate(s)) {
+      throw new ApiErr(400, "mit_date must be a valid YYYY-MM-DD date or null");
+    }
+    return s;
+  }
+
+  function parseMitRankStrict(val) {
+    if (val === null || val === "") return null;
+    if (typeof val === "boolean") {
+      throw new ApiErr(400, "mit_rank must be 1, 2, 3, or null");
+    }
+    const rk = Number(val);
+    if (!Number.isInteger(rk) || rk < 1 || rk > 3) {
+      throw new ApiErr(400, "mit_rank must be 1, 2, 3, or null");
+    }
+    return rk;
+  }
+
+  function resolveMitFields(body, existingDate = null, existingRank = null, isCreate = false) {
+    const hasDate = Object.prototype.hasOwnProperty.call(body, "mit_date");
+    const hasRank = Object.prototype.hasOwnProperty.call(body, "mit_rank");
+    if (!hasDate && !hasRank) {
+      return { mit_date: existingDate || null, mit_rank: existingDate ? existingRank : null };
+    }
+    if (hasDate) {
+      const mitDate = parseMitDateStrict(body.mit_date);
+      if (mitDate === null) {
+        return { mit_date: null, mit_rank: null };
+      }
+      if (hasRank) {
+        const mitRank = parseMitRankStrict(body.mit_rank);
+        if (mitRank === null) {
+          throw new ApiErr(400, "mit_rank (1..3) is required when mit_date is set");
+        }
+        return { mit_date: mitDate, mit_rank: mitRank };
+      }
+      if (!isCreate && [1, 2, 3].includes(existingRank)) {
+        return { mit_date: mitDate, mit_rank: existingRank };
+      }
+      throw new ApiErr(400, "mit_rank (1..3) is required when mit_date is set");
+    }
+    const mitRank = parseMitRankStrict(body.mit_rank);
+    if (mitRank === null) {
+      return { mit_date: null, mit_rank: null };
+    }
+    if (!isCreate && existingDate && parseIsoDate(existingDate)) {
+      return { mit_date: existingDate, mit_rank: mitRank };
+    }
+    throw new ApiErr(400, "mit_date (YYYY-MM-DD) is required when mit_rank is set");
+  }
+
+  function normalizeCoachingPromptsStrict(raw, existing = {}) {
+    if (raw === null) return {};
+    if (typeof raw !== "object" || Array.isArray(raw)) {
+      throw new ApiErr(400, "coaching_prompts must be an object");
+    }
+    if (Object.keys(raw).length === 0) return {};
+    const out = { ...(existing && typeof existing === "object" ? existing : {}) };
+    for (const [scope, cfg] of Object.entries(raw)) {
+      if (!ALLOWED_COACHING_PROMPT_SCOPES.has(scope)) {
+        throw new ApiErr(400, `Unsupported coaching_prompts scope: ${scope}`);
+      }
+      if (cfg === null) {
+        delete out[scope];
+        continue;
+      }
+      if (typeof cfg !== "object") {
+        throw new ApiErr(400, `coaching_prompts.${scope} must be an object or array`);
+      }
+      const cleaned = IDBMod ? IDBMod.sanitizePromptTree(cfg, 1) : cfg;
+      if (!cleaned || (Array.isArray(cleaned) ? cleaned.length === 0 : Object.keys(cleaned).length === 0)) {
+        delete out[scope];
+      } else {
+        out[scope] = cleaned;
       }
     }
     return out;
@@ -797,7 +889,8 @@
         diaryNotes,
         customEmotions,
         extCalendars,
-        extEvents
+        extEvents,
+        coachingPrompts
       ] = await Promise.all([
         store.getAll("folders"),
         store.getAll("lists"),
@@ -812,7 +905,8 @@
         store.getAll("diary_notes"),
         store.getKV("diary_custom_emotions", []),
         store.getKV("external_calendars", []),
-        store.getKV("external_events", [])
+        store.getKV("external_events", []),
+        store.getKV("coaching_prompts", {})
       ]);
 
       folders.sort((a, b) => (a.position - b.position) || String(a.created_at).localeCompare(String(b.created_at)));
@@ -826,15 +920,27 @@
       const starredCount = diaryNotes.filter((n) => n.is_starred || String(n.lesson_text || "").trim()).length;
       const totalDays = diaryDays.filter((d) => (d.note_count || 0) > 0).length;
 
+      const yearVisionsMap = {};
+      for (const v of yearVisions) {
+        if (v && Number.isFinite(Number(v.year))) {
+          yearVisionsMap[String(Number(v.year))] = IDBMod ? IDBMod.formatYearVisionRecord(v.year, v) : v;
+        }
+      }
+
       return {
         folders,
         lists,
-        tasks: tasks.map((t) => ({ ...t, steps: Array.isArray(t.steps) ? t.steps : [] })),
+        tasks: tasks.map((t) => {
+          const sm = IDBMod ? IDBMod.sanitizeMitForImport(t.mit_date, t.mit_rank) : { mit_date: t.mit_date || null, mit_rank: t.mit_rank || null };
+          return {
+            ...t,
+            mit_date: sm.mit_date,
+            mit_rank: sm.mit_rank,
+            steps: Array.isArray(t.steps) ? t.steps : []
+          };
+        }),
         goals,
-        year_visions: yearVisions.map((v) => ({
-          ...v,
-          exists: Boolean(String(v.north_star || "").trim() || String(v.subtitle || "").trim())
-        })),
+        year_visions: yearVisionsMap,
         life_areas: lifeAreas,
         wheel_reviews: wheelReviews,
         external_calendars: await Promise.all(
@@ -843,6 +949,7 @@
         view_prefs: viewPrefs || {},
         view_settings: viewSettings || {},
         has_unsplash_key: false,
+        coaching_prompts: IDBMod ? IDBMod.sanitizeCoachingPromptsForImport(coachingPrompts) : (coachingPrompts || {}),
         diary_meta: {
           today,
           today_quadrant: todayDay ? (todayDay.primary_quadrant || "") : "",
@@ -940,13 +1047,14 @@
       const nextKey = shiftPeriodKey(pt, pk, 1);
       const [nextStartD] = periodDateRange(pt, nextKey);
 
-      const [allReviews, allNotes, allTasks, allGoals, allSubGoals, allYearVisions] = await Promise.all([
+      const [allReviews, allNotes, allTasks, allGoals, allSubGoals, allYearVisions, allAreas] = await Promise.all([
         store.getAll("wheel_reviews"),
         store.getAll("diary_notes"),
         store.getAll("tasks"),
         fetchAllGoalsWithChildren(),
         store.getAll("sub_goals"),
-        store.getAll("year_visions")
+        store.getAll("year_visions"),
+        store.getAll("life_areas")
       ]);
 
       const revMap = new Map(allReviews.map((r) => [`${r.period_type}:${r.period_key}`, r]));
@@ -1023,10 +1131,28 @@
           .map((x) => [String(x.id), Boolean(x.completed)])
       );
       const taskMap = new Map(allTasks.map((t) => [t.id, t]));
+      review.next_focus = (review.next_focus || []).map((it) => {
+        const copy = { ...it };
+        if (copy.task_id && taskMap.has(copy.task_id)) {
+          const tk = taskMap.get(copy.task_id);
+          copy.completed = Boolean(tk.completed);
+          copy.task_exists = true;
+          if (tk.goal_id) copy.goal_id = tk.goal_id;
+          if (tk.due_date) copy.due_date = tk.due_date;
+          if (tk.deadline) copy.deadline = tk.deadline;
+          if (tk.duration_minutes != null) copy.duration_minutes = Number(tk.duration_minutes);
+        } else {
+          copy.task_exists = false;
+        }
+        return copy;
+      });
       const prevFocusItems = (prevRev.next_focus || []).map((it) => {
         const copy = { ...it };
         if (copy.task_id && taskMap.has(copy.task_id)) {
-          copy.completed = Boolean(taskMap.get(copy.task_id).completed);
+          const tk = taskMap.get(copy.task_id);
+          copy.completed = Boolean(tk.completed);
+          copy.task_exists = true;
+          if (tk.goal_id) copy.goal_id = tk.goal_id;
         } else if (prevOverrides.has(String(copy.id))) {
           copy.completed = prevOverrides.get(String(copy.id));
         }
@@ -1058,26 +1184,219 @@
       };
 
       // Execution summary (tasks + habits in period)
-      const tasksCompleted = allTasks.filter((t) => {
-        const d = String(t.completed_at || "").slice(0, 10);
-        return t.completed && d >= startIso && d <= endIso;
+      const goalsById = new Map(allGoals.map((g) => [g.id, g]));
+      const areasById = new Map((allAreas || []).map((a) => [a.id, a]));
+      const tasksCompletedRaw = allTasks.filter((t) => {
+        if (!t.completed) return false;
+        const cat = String(t.completed_at || "").slice(0, 10);
+        if (cat) return cat >= startIso && cat <= endIso;
+        const fb = String(t.my_day_date || t.due_date || "");
+        return fb >= startIso && fb <= endIso;
+      });
+      let totalDurMin = 0;
+      const completedTasksList = tasksCompletedRaw.map((t) => {
+        const dm = t.duration_minutes != null ? Number(t.duration_minutes) : null;
+        if (dm && dm > 0) totalDurMin += dm;
+        const g = t.goal_id ? goalsById.get(t.goal_id) : null;
+        return {
+          id: t.id,
+          title: t.title,
+          duration_minutes: dm,
+          goal_id: t.goal_id || null,
+          sub_goal_id: t.sub_goal_id || null,
+          goal_title: (g && g.title) || "",
+          area_id: (g && g.area) || "",
+          completed_date: String(t.completed_at || "").slice(0, 10) || t.my_day_date || t.due_date || ""
+        };
       });
       const tasksPlanned = allTasks.filter((t) => {
         const d = t.end_date || t.due_date || t.start_date || "";
         return d >= startIso && d <= endIso;
       });
       let habitCheckinCount = 0;
+      const habitsSummary = [];
       for (const sg of allSubGoals) {
+        let cnt = 0;
         for (const d of (sg.checkins || [])) {
-          if (d >= startIso && d <= endIso) habitCheckinCount++;
+          if (d >= startIso && d <= endIso) cnt++;
+        }
+        if (cnt > 0) {
+          habitCheckinCount += cnt;
+          const g = sg.goal_id ? goalsById.get(sg.goal_id) : null;
+          habitsSummary.push({
+            id: sg.id,
+            title: sg.title,
+            goal_id: sg.goal_id || null,
+            goal_title: (g && g.title) || "",
+            area_id: (g && g.area) || "",
+            icon: (g && g.icon) || "🌱",
+            count: cnt
+          });
         }
       }
+      habitsSummary.sort((a, b) => b.count - a.count || String(a.title || "").localeCompare(String(b.title || "")));
+
+      const periodYear = Number(pk.slice(0, 4)) || Number(startIso.slice(0, 4));
+      const yvMap = new Map(allYearVisions.map((v) => [Number(v.year), v]));
+      const getYv = (yr) => IDBMod
+        ? IDBMod.formatYearVisionRecord(yr, yvMap.get(yr))
+        : (yvMap.get(yr) || { year: yr, north_star: "", subtitle: "", focus_areas: [], area_resources: {}, lookback: {}, updated_at: "", exists: false });
+
+      const activeGoals = allGoals.filter((g) => g.status === "active");
+      let periodActiveGoals = activeGoals.filter((g) => Number(g.year) === periodYear);
+      if (!periodActiveGoals.length && pt !== "year") {
+        periodActiveGoals = activeGoals.slice(0, 12);
+      }
+      const goalsProgress = periodActiveGoals.map((g) => {
+        const sgs = g.sub_goals || [];
+        const doneSgs = sgs.filter((sg) => sg.completed).length;
+        return {
+          id: g.id,
+          title: g.title,
+          icon: g.icon || "🎯",
+          color: g.color || "blue",
+          area: g.area || "",
+          year: Number(g.year),
+          progress_pct: sgs.length ? Math.round((doneSgs / sgs.length) * 100) : 0,
+          completed_tasks_in_period: completedTasksList.filter((t) => t.goal_id === g.id).length
+        };
+      });
+
+      // Compute Alignment Mirror (focus vs maintenance vs unlinked)
+      const periodVision = getYv(periodYear);
+      const focusAreaIds = [];
+      const focusAreaSet = new Set();
+      for (const rawAid of (periodVision.focus_areas || [])) {
+        const aid = String(rawAid || "").trim();
+        if (aid && !focusAreaSet.has(aid)) {
+          focusAreaSet.add(aid);
+          focusAreaIds.push(aid);
+        }
+      }
+      const hasExplicitFocusAreas = focusAreaIds.length > 0;
+      const taskAreaFallback = new Map();
+      for (const it of prevFocusItems) {
+        if (it && it.task_id && it.area_id) taskAreaFallback.set(String(it.task_id), String(it.area_id));
+      }
+      for (const it of (review.next_focus || [])) {
+        if (it && it.task_id && it.area_id && !taskAreaFallback.has(String(it.task_id))) {
+          taskAreaFallback.set(String(it.task_id), String(it.area_id));
+        }
+      }
+      const activeGoalIds = new Set(goalsProgress.map((g) => String(g.id)));
+      const byFocusMap = new Map();
+      for (const aid of focusAreaIds) {
+        const aMeta = areasById.get(aid) || {};
+        byFocusMap.set(aid, {
+          area_id: aid,
+          name: aMeta.name || aid,
+          icon: aMeta.icon || "🎯",
+          minutes: 0,
+          actions: 0
+        });
+      }
+      let focusMinutes = 0;
+      let maintenanceMinutes = 0;
+      let unlinkedMinutes = 0;
+      let focusActions = 0;
+      let maintenanceActions = 0;
+      let unlinkedActions = 0;
+
+      const classifyBucket = (aid, gid) => {
+        if (hasExplicitFocusAreas) {
+          if (focusAreaSet.has(aid)) return "focus";
+          if (aid && areasById.has(aid)) return "maintenance";
+          return "unlinked";
+        }
+        if (gid && activeGoalIds.has(String(gid))) return "focus";
+        if (aid && areasById.has(aid)) return "maintenance";
+        return "unlinked";
+      };
+
+      for (const tk of completedTasksList) {
+        const aid = String(tk.area_id || "").trim() || taskAreaFallback.get(String(tk.id)) || "";
+        const mins = Math.max(0, Number(tk.duration_minutes || 0));
+        const bucket = classifyBucket(aid, tk.goal_id);
+        if (bucket === "focus") {
+          focusActions += 1;
+          focusMinutes += mins;
+        } else if (bucket === "maintenance") {
+          maintenanceActions += 1;
+          maintenanceMinutes += mins;
+        } else {
+          unlinkedActions += 1;
+          unlinkedMinutes += mins;
+        }
+        if (byFocusMap.has(aid)) {
+          const entry = byFocusMap.get(aid);
+          entry.actions += 1;
+          entry.minutes += mins;
+        }
+      }
+      for (const hb of habitsSummary) {
+        const cnt = Math.max(0, Number(hb.count || 0));
+        if (cnt <= 0) continue;
+        const aid = String(hb.area_id || "").trim();
+        const bucket = classifyBucket(aid, hb.goal_id);
+        if (bucket === "focus") focusActions += cnt;
+        else if (bucket === "maintenance") maintenanceActions += cnt;
+        else unlinkedActions += cnt;
+        if (byFocusMap.has(aid)) {
+          byFocusMap.get(aid).actions += cnt;
+        }
+      }
+
+      const roundPcts100 = (vals) => {
+        const tot = vals[0] + vals[1] + vals[2];
+        if (tot <= 0) return [0, 0, 0];
+        const raw = vals.map((v) => (v * 100) / tot);
+        const floors = raw.map((x) => Math.floor(x));
+        const rem = 100 - (floors[0] + floors[1] + floors[2]);
+        if (rem > 0) {
+          const order = [0, 1, 2].sort((a, b) => (raw[b] - floors[b]) - (raw[a] - floors[a]) || vals[b] - vals[a]);
+          for (let i = 0; i < rem; i++) floors[order[i]] += 1;
+        }
+        return floors;
+      };
+
+      const totalMinutes = focusMinutes + maintenanceMinutes + unlinkedMinutes;
+      const totalActions = focusActions + maintenanceActions + unlinkedActions;
+      const mirrorBasis = totalMinutes > 0 ? "minutes" : "actions";
+      const [focusPct, maintenancePct, unlinkedPct] = mirrorBasis === "minutes"
+        ? roundPcts100([focusMinutes, maintenanceMinutes, unlinkedMinutes])
+        : roundPcts100([focusActions, maintenanceActions, unlinkedActions]);
+
+      const alignmentMirror = {
+        year: periodYear,
+        basis: mirrorBasis,
+        has_explicit_focus_areas: hasExplicitFocusAreas,
+        total_minutes: totalMinutes,
+        total_actions: totalActions,
+        focus_minutes: focusMinutes,
+        maintenance_minutes: maintenanceMinutes,
+        unlinked_minutes: unlinkedMinutes,
+        focus_actions: focusActions,
+        maintenance_actions: maintenanceActions,
+        unlinked_actions: unlinkedActions,
+        focus_pct: focusPct,
+        maintenance_pct: maintenancePct,
+        unlinked_pct: unlinkedPct,
+        by_focus_area: focusAreaIds.map((aid) => byFocusMap.get(aid))
+      };
+
       const executionSummary = {
-        tasks_completed: tasksCompleted.length,
+        tasks_completed: completedTasksList.length,
         tasks_planned: tasksPlanned.length,
         habit_checkins: habitCheckinCount,
         diary_days: moodSummary.total_days,
-        lessons_count: notesInPeriod.filter((n) => String(n.lesson_text || "").trim()).length
+        lessons_count: notesInPeriod.filter((n) => String(n.lesson_text || "").trim()).length,
+        completed_tasks: completedTasksList,
+        completed_tasks_count: completedTasksList.length,
+        total_duration_minutes: totalDurMin,
+        habit_checkins_count: habitCheckinCount,
+        habits_summary: habitsSummary,
+        goals_progress: goalsProgress,
+        alignment_mirror: alignmentMirror
       };
 
       // Source cards (starred/lesson notes) & goals summary cards
@@ -1085,18 +1404,20 @@
         .filter((n) => n.is_starred || String(n.lesson_text || "").trim())
         .slice(0, 30)
         .map((n) => ({
+          kind: "note",
           id: n.id,
           date: n.date,
           title: n.title,
           lesson_text: n.lesson_text,
           content_md: n.content_md.slice(0, 300),
           paper_color: n.paper_color,
-          emotions: n.emotions
+          emotions: n.emotions,
+          area_ids: n.area_ids || []
         }));
 
       const curYear = Number(startIso.slice(0, 4));
       const goalsSummaryCards = allGoals
-        .filter((g) => g.year === curYear && g.status !== "archived")
+        .filter((g) => g.year === curYear && g.status !== "archived" && g.status !== "deferred")
         .map((g) => {
           const sgs = g.sub_goals || [];
           const doneSgs = sgs.filter((sg) => sg.completed).length;
@@ -1124,6 +1445,7 @@
         start_date: startIso,
         end_date: endIso,
         prev_key: prevKey,
+        prev_exists: Boolean(prevRev.exists),
         next_key: nextKey,
         next_period_start_date: formatUtcDate(nextStartD),
         review,
@@ -1132,10 +1454,21 @@
         trend_series: trendSeries,
         prev_focus_items: prevFocusItems,
         execution_summary: executionSummary,
+        alignment_mirror: alignmentMirror,
         mood_summary: moodSummary,
         source_cards: sourceCards,
         goals_summary_cards: goalsSummaryCards
       };
+
+      if (pt === "week" || pt === "month" || pt === "quarter") {
+        const pkYr = Number(pk.slice(0, 4)) || curYear;
+        const curCompass = getYv(pkYr);
+        bundle.compass_vision = curCompass;
+        if (pt === "week") {
+          const nextPkYr = Number(nextKey.slice(0, 4)) || pkYr;
+          bundle.next_compass_vision = nextPkYr === pkYr ? curCompass : getYv(nextPkYr);
+        }
+      }
 
       if (pt === "month") {
         bundle.progressive_habits = allSubGoals
@@ -1162,13 +1495,6 @@
       }
 
       if (pt === "year") {
-        const yvMap = new Map(allYearVisions.map((v) => [Number(v.year), v]));
-        const getYv = (yr) => {
-          const v = yvMap.get(yr);
-          return v
-            ? { ...v, exists: Boolean(String(v.north_star || "").trim() || String(v.subtitle || "").trim()) }
-            : { year: yr, north_star: "", subtitle: "", updated_at: "", exists: false };
-        };
         const nextYr = curYear + 1;
         bundle.current_year_goals = goalsSummaryCards;
         bundle.current_year_vision = getYv(curYear);
@@ -1176,6 +1502,7 @@
         bundle.next_year_vision = getYv(nextYr);
         bundle.next_year_goals = allGoals
           .filter((g) => g.year === nextYr && g.status !== "archived")
+          .sort((a, b) => ((a.status === "deferred" ? 1 : 0) - (b.status === "deferred" ? 1 : 0)) || (a.position - b.position))
           .map((g) => ({
             id: g.id,
             title: g.title,
@@ -1234,14 +1561,45 @@
 
       // --- Settings ---
       if (path === "/api/settings") {
-        const cur = (await store.getKV("settings", {})) || {};
+        const [cur, curPrompts] = await Promise.all([
+          store.getKV("settings", {}),
+          store.getKV("coaching_prompts", {})
+        ]);
+        const safeSettings = { ...(cur || {}) };
+        delete safeSettings.gemini_api_key;
+        delete safeSettings.unsplash_access_key;
+        delete safeSettings.api_key;
         if (method === "GET") {
-          return { status: 200, json: cur };
+          return {
+            status: 200,
+            json: {
+              has_unsplash_key: false,
+              ...safeSettings,
+              coaching_prompts: IDBMod ? IDBMod.sanitizeCoachingPromptsForImport(curPrompts) : (curPrompts || {})
+            }
+          };
         }
         if (method === "PUT" || method === "PATCH" || method === "POST") {
-          const next = { ...cur, ...body };
+          let nextPrompts = IDBMod ? IDBMod.sanitizeCoachingPromptsForImport(curPrompts) : (curPrompts || {});
+          if (Object.prototype.hasOwnProperty.call(body, "coaching_prompts")) {
+            nextPrompts = normalizeCoachingPromptsStrict(body.coaching_prompts, nextPrompts);
+            await store.setKV("coaching_prompts", nextPrompts);
+          }
+          const rest = { ...body };
+          delete rest.coaching_prompts;
+          delete rest.gemini_api_key;
+          delete rest.unsplash_access_key;
+          delete rest.api_key;
+          const next = { ...safeSettings, ...rest };
           await store.setKV("settings", next);
-          return { status: 200, json: next };
+          return {
+            status: 200,
+            json: {
+              has_unsplash_key: false,
+              ...next,
+              coaching_prompts: nextPrompts
+            }
+          };
         }
       }
 
@@ -1416,16 +1774,29 @@
         return { status: 200, blob: rec.blob, contentType: rec.content_type };
       }
 
+      async function clearMitSlotConflict(mitDate, mitRank, excludeTaskId) {
+        if (!mitDate || !mitRank) return;
+        const allTasks = await store.getAll("tasks");
+        for (const t of allTasks) {
+          if (t.id !== excludeTaskId && t.mit_date === mitDate && Number(t.mit_rank) === Number(mitRank)) {
+            await store.put("tasks", { ...t, mit_date: null, mit_rank: null, updated_at: ts });
+          }
+        }
+      }
+
       // --- Tasks ---
       if (parts.length === 2 && parts[1] === "tasks" && method === "POST") {
         const title = String(body.title || "").trim();
         if (!title) throw new ApiErr(400, "Task title is required");
+        const { mit_date, mit_rank } = resolveMitFields(body, null, null, true);
         const existing = await store.getAll("tasks");
         const completed = Boolean(body.completed) || body.status === "done";
         const status = completed ? "done" : (ALLOWED_STATUSES.has(body.status) ? body.status : "todo");
         const endDate = body.end_date !== undefined ? (body.end_date || null) : (body.due_date || null);
+        const newId = uuid();
+        await clearMitSlotConflict(mit_date, mit_rank, newId);
         const task = {
-          id: uuid(),
+          id: newId,
           list_id: body.list_id ? String(body.list_id) : null,
           goal_id: body.goal_id ? String(body.goal_id) : null,
           sub_goal_id: body.sub_goal_id ? String(body.sub_goal_id) : null,
@@ -1445,6 +1816,8 @@
           duration_minutes: body.duration_minutes != null ? Number(body.duration_minutes) : null,
           scheduled_time: body.scheduled_time || null,
           recurrence: body.recurrence && typeof body.recurrence === "object" ? body.recurrence : null,
+          mit_date,
+          mit_rank,
           note: String(body.note || ""),
           position: existing.length,
           created_at: ts,
@@ -1489,6 +1862,13 @@
           if (body.scheduled_time !== undefined) next.scheduled_time = body.scheduled_time || null;
           if (body.recurrence !== undefined) {
             next.recurrence = body.recurrence && typeof body.recurrence === "object" ? body.recurrence : null;
+          }
+          if (Object.prototype.hasOwnProperty.call(body, "mit_date") || Object.prototype.hasOwnProperty.call(body, "mit_rank")) {
+            const curMit = IDBMod ? IDBMod.sanitizeMitForImport(cur.mit_date, cur.mit_rank) : { mit_date: cur.mit_date || null, mit_rank: cur.mit_rank || null };
+            const resolvedMit = resolveMitFields(body, curMit.mit_date, curMit.mit_rank, false);
+            await clearMitSlotConflict(resolvedMit.mit_date, resolvedMit.mit_rank, id);
+            next.mit_date = resolvedMit.mit_date;
+            next.mit_rank = resolvedMit.mit_rank;
           }
           if (body.note !== undefined) next.note = String(body.note || "");
           if (body.position !== undefined) next.position = Number(body.position);
@@ -1557,6 +1937,8 @@
             remind_at: task.remind_at,
             reminders: task.reminders,
             my_day_date: task.my_day_date,
+            mit_date: task.mit_date || null,
+            mit_rank: task.mit_rank || null,
             completed_step_ids: (task.steps || []).filter((s) => s.completed).map((s) => s.id),
             auto_checkin_sub_goal_id: null,
             auto_checkin_date: null
@@ -1588,6 +1970,8 @@
             due_date: newEnd,
             remind_at: deltaDays ? shiftIsoTimestampByDays(task.remind_at, deltaDays) : task.remind_at,
             my_day_date: task.my_day_date && nextIso > todayRef ? null : task.my_day_date,
+            mit_date: null,
+            mit_rank: null,
             steps: (task.steps || []).map((s) => ({ ...s, completed: false })),
             updated_at: ts
           };
@@ -1619,6 +2003,14 @@
 
         if (action === "restore-recurring") {
           const stepSet = new Set(Array.isArray(body.completed_step_ids) ? body.completed_step_ids : []);
+          let nextMitDate = task.mit_date || null;
+          let nextMitRank = task.mit_rank || null;
+          if (Object.prototype.hasOwnProperty.call(body, "mit_date") || Object.prototype.hasOwnProperty.call(body, "mit_rank")) {
+            const sm = IDBMod ? IDBMod.sanitizeMitForImport(body.mit_date, body.mit_rank) : { mit_date: null, mit_rank: null };
+            nextMitDate = sm.mit_date;
+            nextMitRank = sm.mit_rank;
+            await clearMitSlotConflict(nextMitDate, nextMitRank, taskId);
+          }
           const restored = {
             ...task,
             status: body.status || "todo",
@@ -1630,6 +2022,8 @@
             remind_at: body.remind_at !== undefined ? body.remind_at : task.remind_at,
             reminders: body.reminders !== undefined ? body.reminders : task.reminders,
             my_day_date: body.my_day_date !== undefined ? body.my_day_date : task.my_day_date,
+            mit_date: nextMitDate,
+            mit_rank: nextMitRank,
             recurrence: body.recurrence !== undefined ? body.recurrence : task.recurrence,
             steps: (task.steps || []).map((s) => ({ ...s, completed: stepSet.has(s.id) })),
             updated_at: ts
@@ -1727,7 +2121,7 @@
         throw new ApiErr(404, "Step not found");
       }
 
-      // --- Year Visions ---
+      // --- Year Visions (Partial Merge v12) ---
       if (parts.length === 3 && parts[1] === "year-visions") {
         const yr = Number(parts[2]);
         if (!Number.isFinite(yr) || yr < 1900 || yr > 2200) throw new ApiErr(400, "Invalid year");
@@ -1735,22 +2129,45 @@
           const cur = await store.get("year_visions", yr);
           return {
             status: 200,
-            json: cur
-              ? { ...cur, exists: Boolean(String(cur.north_star || "").trim() || String(cur.subtitle || "").trim()) }
-              : { year: yr, north_star: "", subtitle: "", updated_at: "", exists: false }
+            json: IDBMod ? IDBMod.formatYearVisionRecord(yr, cur) : (cur || { year: yr, north_star: "", subtitle: "", exists: false })
           };
         }
         if (method === "PUT" || method === "POST" || method === "PATCH") {
+          const existing = IDBMod
+            ? IDBMod.formatYearVisionRecord(yr, await store.get("year_visions", yr))
+            : ((await store.get("year_visions", yr)) || { north_star: "", subtitle: "", focus_areas: [], area_resources: {}, lookback: {} });
+          if (Object.prototype.hasOwnProperty.call(body, "focus_areas") && body.focus_areas !== null && !Array.isArray(body.focus_areas)) {
+            throw new ApiErr(400, "focus_areas must be an array");
+          }
+          if (Object.prototype.hasOwnProperty.call(body, "area_resources") && body.area_resources !== null && (typeof body.area_resources !== "object" || Array.isArray(body.area_resources))) {
+            throw new ApiErr(400, "area_resources must be an object");
+          }
+          if (Object.prototype.hasOwnProperty.call(body, "lookback") && body.lookback !== null && (typeof body.lookback !== "object" || Array.isArray(body.lookback))) {
+            throw new ApiErr(400, "lookback must be an object");
+          }
           const rec = {
             year: yr,
-            north_star: String(body.north_star || "").slice(0, 400),
-            subtitle: String(body.subtitle || "").slice(0, 600),
+            north_star: Object.prototype.hasOwnProperty.call(body, "north_star")
+              ? String(body.north_star || "").trim().slice(0, 300)
+              : existing.north_star,
+            subtitle: Object.prototype.hasOwnProperty.call(body, "subtitle")
+              ? String(body.subtitle || "").trim().slice(0, 500)
+              : existing.subtitle,
+            focus_areas: Object.prototype.hasOwnProperty.call(body, "focus_areas")
+              ? (IDBMod ? IDBMod.normalizeFocusAreas(body.focus_areas) : [])
+              : existing.focus_areas,
+            area_resources: Object.prototype.hasOwnProperty.call(body, "area_resources")
+              ? (IDBMod ? IDBMod.normalizeAreaResources(body.area_resources) : {})
+              : existing.area_resources,
+            lookback: Object.prototype.hasOwnProperty.call(body, "lookback")
+              ? (IDBMod ? IDBMod.normalizeLookback(body.lookback, existing.lookback) : {})
+              : existing.lookback,
             updated_at: ts
           };
           await store.put("year_visions", rec);
           return {
             status: 200,
-            json: { ...rec, exists: Boolean(rec.north_star.trim() || rec.subtitle.trim()) }
+            json: IDBMod ? IDBMod.formatYearVisionRecord(yr, rec) : rec
           };
         }
       }
@@ -1854,7 +2271,7 @@
             icon: String(body.icon || "🎯").slice(0, 8),
             color: ALLOWED_THEMES.has(body.color) ? body.color : "blue",
             cover_image: body.cover_image || null,
-            status: ["active", "completed", "archived"].includes(body.status) ? body.status : "active",
+            status: ALLOWED_GOAL_STATUSES.has(body.status) ? body.status : "active",
             position: existing.length,
             created_at: ts,
             updated_at: ts
@@ -1875,6 +2292,9 @@
         const cur = await store.get("goals", id);
         if (!cur) throw new ApiErr(404, "Goal not found");
         if (method === "PATCH") {
+          if (body.status !== undefined && !ALLOWED_GOAL_STATUSES.has(body.status)) {
+            throw new ApiErr(400, "Invalid goal status");
+          }
           const updated = {
             ...cur,
             title: body.title !== undefined ? String(body.title).trim().slice(0, 160) : cur.title,
@@ -1884,7 +2304,7 @@
             icon: body.icon !== undefined ? String(body.icon || "🎯").slice(0, 8) : cur.icon,
             color: body.color !== undefined && ALLOWED_THEMES.has(body.color) ? body.color : cur.color,
             cover_image: body.cover_image !== undefined ? (body.cover_image || null) : cur.cover_image,
-            status: body.status !== undefined && ["active", "completed", "archived"].includes(body.status) ? body.status : cur.status,
+            status: body.status !== undefined ? body.status : cur.status,
             position: body.position !== undefined ? Number(body.position) : cur.position,
             updated_at: ts
           };
@@ -2160,14 +2580,40 @@
           if (method === "PUT" || method === "POST") {
             const incoming = Array.isArray(body.notes) ? body.notes : [];
             const allNotes = await store.getAll("diary_notes");
+            const oldById = new Map();
+            const oldBySrc = new Map();
             for (const old of allNotes) {
-              if (old.date === dateStr) await store.delete("diary_notes", old.id);
+              if (old.date === dateStr) {
+                oldById.set(old.id, old);
+                if (old.source_ref) oldBySrc.set(old.source_ref, old);
+                await store.delete("diary_notes", old.id);
+              }
             }
-            const cleaned = incoming
-              .map((raw, idx) => sanitizeNote(raw, dateStr, idx, ts))
-              .filter((n) => (
+            const cleaned = [];
+            const seenSrcIdx = new Map();
+            incoming.forEach((raw, idx) => {
+              if (!raw || typeof raw !== "object") return;
+              const n = sanitizeNote(raw, dateStr, idx, ts);
+              const prevId = oldById.get(n.id);
+              if (prevId) {
+                n.created_at = prevId.created_at || ts;
+                if (!n.source_ref && prevId.source_ref) n.source_ref = prevId.source_ref;
+              } else if (n.source_ref && oldBySrc.has(n.source_ref)) {
+                const prevSr = oldBySrc.get(n.source_ref);
+                n.id = prevSr.id;
+                n.created_at = prevSr.created_at || ts;
+              }
+              const meaningful = Boolean(
                 n.title || n.content_md.trim() || n.lesson_text || n.emotions.length || n.images.length
-              ));
+              );
+              if (!meaningful) return;
+              if (n.source_ref && seenSrcIdx.has(n.source_ref)) {
+                cleaned[seenSrcIdx.get(n.source_ref)] = n;
+              } else {
+                if (n.source_ref) seenSrcIdx.set(n.source_ref, cleaned.length);
+                cleaned.push(n);
+              }
+            });
             await store.putMany("diary_notes", cleaned);
             await syncDiaryDay(dateStr);
             return { status: 200, json: await buildDayBundle(dateStr) };
@@ -2186,7 +2632,18 @@
           const dateStr = parseIsoDate(body.date) ? String(body.date) : todayIso();
           const allNotes = await store.getAll("diary_notes");
           const sameDay = allNotes.filter((n) => n.date === dateStr);
-          const note = sanitizeNote(body, dateStr, sameDay.length, ts);
+          let note = sanitizeNote(body, dateStr, sameDay.length, ts);
+          if (note.source_ref) {
+            const existingSr = allNotes.find((n) => n.source_ref === note.source_ref);
+            if (existingSr) {
+              note = sanitizeNote(
+                { ...existingSr, ...body, id: existingSr.id, created_at: existingSr.created_at, sort_order: existingSr.sort_order },
+                dateStr,
+                existingSr.sort_order,
+                ts
+              );
+            }
+          }
           await store.put("diary_notes", note);
           await syncDiaryDay(dateStr);
           return { status: 201, json: note };
@@ -2364,11 +2821,15 @@
         }
 
         if (parts.length === 3 && parts[2] === "export-zip" && method === "GET") {
-          const [allNotes, allReviews, allAssets] = await Promise.all([
+          const [allNotes, allReviews, allAssets, allYearVisions, allAreas, allGoals] = await Promise.all([
             store.getAll("diary_notes"),
             store.getAll("wheel_reviews"),
-            store.getAll("assets")
+            store.getAll("assets"),
+            store.getAll("year_visions"),
+            store.getAll("life_areas"),
+            store.getAll("goals")
           ]);
+          const areaMap = new Map(allAreas.map((a) => [a.id, a]));
           const byDate = new Map();
           for (const n of allNotes) {
             if (!byDate.has(n.date)) byDate.set(n.date, []);
@@ -2390,14 +2851,65 @@
             zipEntries.push({ name: `diary/${dt.slice(0, 7)}/${dt}.md`, text: lines.join("\n") });
           }
           for (const r of allReviews) {
-            const md = [
+            const mdLines = [
               `# Review ${r.period_type} ${r.period_key}`,
               "",
               r.highlights_md || r.wins || "",
-              "",
-              r.lessons_md || r.lessons || ""
-            ].join("\n");
-            zipEntries.push({ name: `reviews/${r.period_type}/${r.period_key}.md`, text: md });
+              ""
+            ];
+            if (r.improvements) {
+              mdLines.push("## Điều sẽ làm khác đi / Cải thiện", String(r.improvements), "");
+            }
+            mdLines.push(r.lessons_md || r.lessons || "");
+            zipEntries.push({ name: `reviews/${r.period_type}/${r.period_key}.md`, text: mdLines.join("\n") });
+          }
+          for (const rawYv of allYearVisions) {
+            const yv = IDBMod ? IDBMod.formatYearVisionRecord(rawYv.year, rawYv) : rawYv;
+            if (!yv || !yv.exists) continue;
+            const lc = [`# Bức Tranh Cuộc Đời ${yv.year}`, ""];
+            if (yv.north_star || yv.subtitle) {
+              lc.push("## 🧭 Kim chỉ nam (North Star)");
+              if (yv.north_star) lc.push(`**${yv.north_star}**`);
+              if (yv.subtitle) lc.push(`*${yv.subtitle}*`);
+              lc.push("");
+            }
+            if ((yv.focus_areas && yv.focus_areas.length) || (yv.area_resources && Object.keys(yv.area_resources).length)) {
+              lc.push("## ★ Lĩnh vực Trọng tâm & Nguồn lực");
+              const ids = Array.from(new Set([...(yv.focus_areas || []), ...Object.keys(yv.area_resources || {})]));
+              for (const aid of ids) {
+                const a = areaMap.get(aid);
+                const nm = a ? `${a.icon || "★"} ${a.name}` : aid;
+                const res = (yv.area_resources && yv.area_resources[aid]) ? `: ${yv.area_resources[aid]}` : "";
+                lc.push(`- **${nm}**${res}`);
+              }
+              lc.push("");
+            }
+            const lb = yv.lookback || {};
+            const lbPairs = [
+              ["moments", "Khoảnh khắc nhớ nhất / tự hào nhất"],
+              ["gratitude", "Người cảm thấy biết ơn / trân trọng nhất"],
+              ["lessons", "Bài học / nhận thức sâu sắc nhất"],
+              ["wins", "Thành tựu muốn neo lại nhất"],
+              ["redo", "Điều sẽ chọn làm khác đi"]
+            ];
+            if (lbPairs.some(([k]) => String(lb[k] || "").trim())) {
+              lc.push("## 🪞 Nhìn lại");
+              for (const [k, lbl] of lbPairs) {
+                if (String(lb[k] || "").trim()) {
+                  lc.push(`### ${lbl}`, String(lb[k]).trim(), "");
+                }
+              }
+            }
+            const yrGoals = allGoals.filter((g) => Number(g.year) === Number(yv.year) && g.status !== "archived");
+            if (yrGoals.length) {
+              lc.push(`## 🎯 Mục tiêu ${yv.year}`);
+              for (const g of yrGoals) {
+                const tag = g.status === "deferred" ? "🌱 *(Để dành mùa sau)* " : "🎯 ";
+                lc.push(`- ${tag}**${g.title}**${g.why ? ` — *${g.why}*` : ""}`);
+              }
+              lc.push("");
+            }
+            zipEntries.push({ name: `life-canvas/${yv.year}.md`, text: lc.join("\n") });
           }
           for (const a of allAssets) {
             if (a.category === "diary" && a.blob) {
@@ -2431,26 +2943,132 @@
         const pt = String(body.period_type || "week");
         const pk = String(body.period_key || "");
         const lang = body.lang === "en" ? "en" : "vi";
+        const en = lang === "en";
         const bundle = await buildReviewBundle(pt, pk);
-        const lines = lang === "en"
-          ? [
-              `Please help me synthesize my ${bundle.label_en} review (${bundle.start_date} to ${bundle.end_date}).`,
-              `Tasks completed: ${bundle.execution_summary.tasks_completed}/${bundle.execution_summary.tasks_planned}`,
-              `Habit check-ins: ${bundle.execution_summary.habit_checkins}`,
-              `Diary notes: ${bundle.mood_summary.total_notes} across ${bundle.mood_summary.total_days} days`,
-              "",
-              "Key highlights & lessons from my journal:",
-              ...bundle.source_cards.map((c) => `- [${c.date}] ${c.title || ""}: ${c.lesson_text || c.content_md}`)
-            ]
-          : [
-              `Hãy giúp mình tổng kết ${bundle.label_vi} (${bundle.start_date} đến ${bundle.end_date}).`,
-              `Tác vụ hoàn thành: ${bundle.execution_summary.tasks_completed}/${bundle.execution_summary.tasks_planned}`,
-              `Check-in thói quen: ${bundle.execution_summary.habit_checkins}`,
-              `Nhật ký: ${bundle.mood_summary.total_notes} ghi chú trong ${bundle.mood_summary.total_days} ngày`,
-              "",
-              "Những ghi chú & bài học nổi bật:",
-              ...bundle.source_cards.map((c) => `- [${c.date}] ${c.title || ""}: ${c.lesson_text || c.content_md}`)
-            ];
+        const allAreas = await store.getAll("life_areas");
+        const areasById = new Map((allAreas || []).map((a) => [a.id, a]));
+        const areaDisp = (aid) => {
+          const meta = areasById.get(aid) || {};
+          return `${meta.icon || "🎯"} ${meta.name || aid}`.trim();
+        };
+        const periodYear = Number(String(bundle.period_key || "").slice(0, 4)) || Number(String(bundle.start_date || "").slice(0, 4));
+        const vision = bundle.compass_vision || bundle.current_year_vision || {};
+        const northStar = String(vision.north_star || "").trim();
+        const subtitle = String(vision.subtitle || "").trim();
+        const focusIds = (vision.focus_areas || []).map((x) => String(x || "").trim()).filter(Boolean);
+        const areaResources = (vision.area_resources && typeof vision.area_resources === "object") ? vision.area_resources : {};
+        const am = bundle.alignment_mirror || (bundle.execution_summary && bundle.execution_summary.alignment_mirror) || {};
+        const prevFocus = bundle.prev_focus_items || [];
+        const curRev = bundle.review || {};
+        const lines = [];
+
+        if (en) {
+          lines.push(`# ICF Co-Coach Reflection Request — ${bundle.label_en}`);
+          lines.push("You are a warm, non-judgmental, ICF-aligned Co-Coach and reflection partner. Do NOT lecture or assign numeric Wheel of Life scores on my behalf.");
+          lines.push("Mirror the honest gap or harmony between my Life Canvas Compass (North Star, Focus Areas, Stated Resources) and my actual actions, emotions, and what I wish I had done differently.");
+          lines.push("");
+          lines.push("## Life Canvas Compass");
+          lines.push(`- North Star (${periodYear}): ${northStar ? `${northStar}${subtitle ? ` — ${subtitle}` : ""}` : "(Not set yet)"}`);
+          if (focusIds.length) {
+            lines.push("- Focus Areas & Stated Resources:");
+            for (const aid of focusIds) {
+              const resTxt = String(areaResources[aid] || "").trim();
+              lines.push(`  - ★ ${areaDisp(aid)} — Stated Resources: ${resTxt || "(none listed)"}`);
+            }
+          } else {
+            lines.push("- Focus Areas: (Not selected yet for this year)");
+          }
+          if (am && am.basis) {
+            const basisLbl = am.basis === "minutes" ? "logged minutes" : "completed actions";
+            lines.push(`- Alignment Mirror (${basisLbl}): ★ Focus ${am.focus_pct || 0}% (${am.focus_minutes || 0}m / ${am.focus_actions || 0} actions) | 🛡️ Maintenance ${am.maintenance_pct || 0}% (${am.maintenance_minutes || 0}m / ${am.maintenance_actions || 0} actions) | ⚪ Unlinked ${am.unlinked_pct || 0}% (${am.unlinked_minutes || 0}m / ${am.unlinked_actions || 0} actions)`);
+            const zeroFa = (am.by_focus_area || []).filter((fa) => Number(fa.actions || 0) === 0);
+            if (zeroFa.length) {
+              lines.push(`- Focus Areas with 0 recorded actions this period: ${zeroFa.map((fa) => `${fa.icon || "🎯"} ${fa.name || fa.area_id}`).join(", ")}`);
+            }
+          }
+          if (prevFocus.length) {
+            lines.push("- Must-Win & Focus Outcomes carried into this period:");
+            for (const it of prevFocus.slice(0, 12)) {
+              lines.push(`  - ${it.completed ? "[x]" : "[ ]"}${it.tier === "must_win" ? " [Must-Win]" : ""} ${it.text || ""}`);
+            }
+          }
+          lines.push("");
+          lines.push("## 1. Execution & Mood Context");
+          lines.push(`- Tasks completed: ${bundle.execution_summary.tasks_completed}/${bundle.execution_summary.tasks_planned} (logged duration: ${bundle.execution_summary.total_duration_minutes || 0} min)`);
+          lines.push(`- Habit check-ins: ${bundle.execution_summary.habit_checkins}`);
+          lines.push(`- Diary notes: ${bundle.mood_summary.total_notes} across ${bundle.mood_summary.total_days} days`);
+          lines.push("");
+          lines.push("## 2. Key Highlights & Lessons from My Journal");
+          if (bundle.source_cards.length) {
+            for (const c of bundle.source_cards) {
+              lines.push(`- [${c.date}] ${c.title || ""}: ${c.lesson_text || c.content_md}`);
+            }
+          } else {
+            lines.push("- (No diary notes recorded yet.)");
+          }
+          if (curRev.highlights_md || curRev.improvements || curRev.lessons_md) {
+            lines.push("");
+            lines.push("## 3. My Current Draft Notes on This Review Sheet");
+            if (curRev.highlights_md) lines.push(`- Highlights draft: ${String(curRev.highlights_md).slice(0, 1000)}`);
+            if (curRev.improvements) lines.push(`- What I wish I had done differently: ${String(curRev.improvements).slice(0, 1200)}`);
+            if (curRev.lessons_md) lines.push(`- Lessons & insights draft: ${String(curRev.lessons_md).slice(0, 1000)}`);
+          }
+          lines.push("");
+          lines.push("Please return: (1) 2–4 concise highlights bullets, (2) 2–3 core lessons, (3) 1 non-judgmental Pattern & Resource Mirror paragraph recalling my Stated Resources where relevant, (4) a brief Mood Meter energy insight, and (5) up to 3 open-ended ICF coaching questions (What.../How...; no Yes/No or advice).");
+        } else {
+          lines.push(`# Yêu cầu Đồng hành Khai vấn (AI Co-Coach) — ${bundle.label_vi}`);
+          lines.push("Bạn là AI Co-Coach theo tinh thần Khai vấn chuẩn ICF: ấm áp, trung thực, không phán xét, tuyệt đối KHÔNG tự chấm điểm Bánh Xe Cuộc Sống thay tôi.");
+          lines.push("Hãy phản chiếu độ khớp giữa La bàn Bức Tranh Cuộc Đời (North Star, Lĩnh vực Trọng tâm, Nguồn lực hỗ trợ) với hành động, cảm xúc và điều ước làm khác đi; nhắc nhẹ Nguồn lực hỗ trợ tôi đã tự ghi nếu thấy lực cản.");
+          lines.push("");
+          lines.push("## La bàn Bức Tranh Cuộc Đời (Life Canvas Compass)");
+          lines.push(`- North Star (${periodYear}): ${northStar ? `${northStar}${subtitle ? ` — ${subtitle}` : ""}` : "(Chưa đặt)"}`);
+          if (focusIds.length) {
+            lines.push("- Lĩnh vực Trọng tâm (Focus Areas) & Nguồn lực hỗ trợ:");
+            for (const aid of focusIds) {
+              const resTxt = String(areaResources[aid] || "").trim();
+              lines.push(`  - ★ ${areaDisp(aid)} — Nguồn lực hỗ trợ: ${resTxt || "(chưa ghi)"}`);
+            }
+          } else {
+            lines.push("- Lĩnh vực Trọng tâm: (Chưa chọn cho năm này)");
+          }
+          if (am && am.basis) {
+            const basisLbl = am.basis === "minutes" ? "theo thời lượng phút" : "theo số lượng hành động";
+            lines.push(`- Gương soi Quỹ đạo (Alignment Mirror · ${basisLbl}): ★ Trọng tâm ${am.focus_pct || 0}% (${am.focus_minutes || 0}p / ${am.focus_actions || 0} hoạt động) | 🛡️ Duy trì ${am.maintenance_pct || 0}% (${am.maintenance_minutes || 0}p / ${am.maintenance_actions || 0} hoạt động) | ⚪ Vận hành khác ${am.unlinked_pct || 0}% (${am.unlinked_minutes || 0}p / ${am.unlinked_actions || 0} hoạt động)`);
+            const zeroFa = (am.by_focus_area || []).filter((fa) => Number(fa.actions || 0) === 0);
+            if (zeroFa.length) {
+              lines.push(`- Lĩnh vực Trọng tâm đang bằng 0 hoạt động trong kỳ: ${zeroFa.map((fa) => `${fa.icon || "🎯"} ${fa.name || fa.area_id}`).join(", ")}`);
+            }
+          }
+          if (prevFocus.length) {
+            lines.push("- Kết quả Must-Win & Trọng tâm đã đặt cho kỳ này:");
+            for (const it of prevFocus.slice(0, 12)) {
+              lines.push(`  - ${it.completed ? "[x]" : "[ ]"}${it.tier === "must_win" ? " [Must-Win]" : ""} ${it.text || ""}`);
+            }
+          }
+          lines.push("");
+          lines.push("## 1. Thực thi & Cảm xúc");
+          lines.push(`- Tác vụ hoàn thành: ${bundle.execution_summary.tasks_completed}/${bundle.execution_summary.tasks_planned} (tổng thời lượng: ${bundle.execution_summary.total_duration_minutes || 0} phút)`);
+          lines.push(`- Check-in thói quen: ${bundle.execution_summary.habit_checkins}`);
+          lines.push(`- Nhật ký: ${bundle.mood_summary.total_notes} ghi chú trong ${bundle.mood_summary.total_days} ngày`);
+          lines.push("");
+          lines.push("## 2. Những ghi chú & bài học nổi bật");
+          if (bundle.source_cards.length) {
+            for (const c of bundle.source_cards) {
+              lines.push(`- [${c.date}] ${c.title || ""}: ${c.lesson_text || c.content_md}`);
+            }
+          } else {
+            lines.push("- (Chưa có ghi chú ngày.)");
+          }
+          if (curRev.highlights_md || curRev.improvements || curRev.lessons_md) {
+            lines.push("");
+            lines.push("## 3. Ghi nhận nháp hiện tại trên tờ Tổng kết này");
+            if (curRev.highlights_md) lines.push(`- Điểm sáng đã ghi: ${String(curRev.highlights_md).slice(0, 1000)}`);
+            if (curRev.improvements) lines.push(`- Điều ước gì mình đã làm khác đi: ${String(curRev.improvements).slice(0, 1200)}`);
+            if (curRev.lessons_md) lines.push(`- Bài học & nhận thức đã ghi: ${String(curRev.lessons_md).slice(0, 1000)}`);
+          }
+          lines.push("");
+          lines.push("Hãy trả về: (1) 2–4 gạch đầu dòng Điểm sáng, (2) 2–3 Bài học cốt lõi, (3) 1 đoạn 'Phản chiếu quy luật & Nguồn lực' trung thực không phán xét nhắc nhẹ Nguồn lực hỗ trợ nếu phù hợp, (4) 1 nhận xét nhịp năng lượng Mood Meter, và (5) tối đa 3 câu hỏi mở chuẩn Khai vấn ICF (Điều gì.../Như thế nào.../Đâu là...).");
+        }
         return { status: 200, json: { prompt: lines.join("\n") } };
       }
 
@@ -2469,14 +3087,16 @@
             period_type: pt,
             period_key: pk,
             scores: body.scores !== undefined ? sanitizeScores(body.scores) : (cur.scores || {}),
-            wins: body.wins !== undefined ? String(body.wins || "") : (cur.wins || ""),
-            improvements: body.improvements !== undefined ? String(body.improvements || "") : (cur.improvements || ""),
-            lessons: body.lessons !== undefined ? String(body.lessons || "") : (cur.lessons || ""),
+            wins: body.wins !== undefined ? String(body.wins || "").slice(0, 4000) : (cur.wins || ""),
+            improvements: body.improvements !== undefined ? String(body.improvements || "").replace(/\r\n/g, "\n").slice(0, 20000) : (cur.improvements || ""),
+            lessons: body.lessons !== undefined ? String(body.lessons || "").slice(0, 4000) : (cur.lessons || ""),
             action_items: body.action_items !== undefined && Array.isArray(body.action_items) ? body.action_items : (cur.action_items || []),
-            highlights_md: body.highlights_md !== undefined ? String(body.highlights_md || "") : (cur.highlights_md || ""),
-            lessons_md: body.lessons_md !== undefined ? String(body.lessons_md || "") : (cur.lessons_md || ""),
+            highlights_md: body.highlights_md !== undefined ? String(body.highlights_md || "").slice(0, 40000) : (cur.highlights_md || ""),
+            lessons_md: body.lessons_md !== undefined ? String(body.lessons_md || "").slice(0, 20000) : (cur.lessons_md || ""),
             prev_focus_review: body.prev_focus_review !== undefined && Array.isArray(body.prev_focus_review) ? body.prev_focus_review : (cur.prev_focus_review || []),
-            next_focus: body.next_focus !== undefined && Array.isArray(body.next_focus) ? body.next_focus : (cur.next_focus || []),
+            next_focus: body.next_focus !== undefined && Array.isArray(body.next_focus)
+              ? (IDBMod ? IDBMod.sanitizeFocusItems(body.next_focus) : body.next_focus)
+              : (cur.next_focus || []),
             use_custom_scores: body.use_custom_scores !== undefined ? Boolean(body.use_custom_scores) : (cur.use_custom_scores !== undefined ? cur.use_custom_scores : true),
             ai_draft: cur.ai_draft || null,
             created_at: cur.created_at || ts,

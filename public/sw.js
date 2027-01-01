@@ -1,9 +1,11 @@
-const CACHE_NAME = "local-todo-v75";
+const CACHE_NAME = "local-todo-v83";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
   "./styles.css",
   "./diary.css",
+  "./life-canvas.css",
+  "./liquid-glass.css",
   "./static-config.js",
   "./static-idb.js",
   "./static-backend.js",
@@ -14,6 +16,7 @@ const STATIC_ASSETS = [
   "./app.js",
   "./diary.js",
   "./reviews.js",
+  "./life-canvas.js",
   "./tutorial.js",
   "./manifest.json",
   "./icon.svg",

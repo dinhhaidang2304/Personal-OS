@@ -38,6 +38,217 @@
   const ALLOWED_THEMES = new Set([
     "blue", "purple", "pink", "red", "green", "teal", "orange", "slate"
   ]);
+  const ALLOWED_GOAL_STATUSES = new Set(["active", "completed", "archived", "deferred"]);
+  const ALLOWED_FOCUS_TIERS = new Set(["must_win", "maintenance"]);
+  const LOOKBACK_TEXT_KEYS = ["moments", "gratitude", "lessons", "wins", "redo"];
+  const ALLOWED_COACHING_PROMPT_SCOPES = new Set([
+    "life_canvas_lookback",
+    "life_canvas_ahead",
+    "daily_close",
+    "daily_wrapup",
+    "weekly_review",
+    "weekly_plan"
+  ]);
+
+  function emptyLookback() {
+    return {
+      mode: "full_year",
+      moments: "",
+      gratitude: "",
+      lessons: "",
+      wins: "",
+      redo: "",
+      custom_answers: {}
+    };
+  }
+
+  function normalizeFocusAreas(raw) {
+    if (!Array.isArray(raw)) return [];
+    const out = [];
+    const seen = new Set();
+    for (const item of raw) {
+      if (item == null || typeof item === "object" || typeof item === "boolean") continue;
+      const aid = String(item).trim().slice(0, 80);
+      if (!aid || seen.has(aid)) continue;
+      seen.add(aid);
+      out.push(aid);
+      if (out.length >= 12) break;
+    }
+    return out;
+  }
+
+  function normalizeAreaResources(raw) {
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
+    const out = {};
+    for (const [k, v] of Object.entries(raw)) {
+      const aid = String(k || "").trim().slice(0, 80);
+      if (!aid || v == null) continue;
+      const txt = String(v).replace(/\r\n/g, "\n").trim().slice(0, 1000);
+      if (txt) out[aid] = txt;
+      if (Object.keys(out).length >= 32) break;
+    }
+    return out;
+  }
+
+  function normalizeLookback(raw, existing = null) {
+    const base = emptyLookback();
+    if (existing && typeof existing === "object") {
+      base.mode = existing.mode === "mid_year" ? "mid_year" : "full_year";
+      for (const k of LOOKBACK_TEXT_KEYS) {
+        base[k] = String(existing[k] || "").replace(/\r\n/g, "\n").slice(0, 4000);
+      }
+      if (existing.custom_answers && typeof existing.custom_answers === "object") {
+        for (const [ck, cv] of Object.entries(existing.custom_answers).slice(0, 30)) {
+          const cid = String(ck || "").trim().slice(0, 80);
+          if (cid && String(cv || "").trim()) {
+            base.custom_answers[cid] = String(cv).replace(/\r\n/g, "\n").slice(0, 4000);
+          }
+        }
+      }
+    }
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+      return raw === null ? emptyLookback() : base;
+    }
+    if (raw.mode !== undefined) {
+      base.mode = raw.mode === "mid_year" ? "mid_year" : "full_year";
+    }
+    for (const k of LOOKBACK_TEXT_KEYS) {
+      if (raw[k] !== undefined) {
+        base[k] = String(raw[k] || "").replace(/\r\n/g, "\n").slice(0, 4000);
+      }
+    }
+    if (raw.custom_answers !== undefined) {
+      if (!raw.custom_answers || typeof raw.custom_answers !== "object" || Array.isArray(raw.custom_answers)) {
+        base.custom_answers = {};
+      } else {
+        const cleanCa = {};
+        for (const [ck, cv] of Object.entries(raw.custom_answers).slice(0, 30)) {
+          const cid = String(ck || "").trim().slice(0, 80);
+          if (!cid) continue;
+          const txt = String(cv || "").replace(/\r\n/g, "\n").slice(0, 4000);
+          if (txt.trim()) cleanCa[cid] = txt;
+        }
+        base.custom_answers = cleanCa;
+      }
+    }
+    return base;
+  }
+
+  function yearVisionHasContent(ns, sub, focusAreas, areaResources, lookback) {
+    if (String(ns || "").trim() || String(sub || "").trim()) return true;
+    if (Array.isArray(focusAreas) && focusAreas.length > 0) return true;
+    if (areaResources && Object.values(areaResources).some((v) => String(v || "").trim())) return true;
+    if (lookback && typeof lookback === "object") {
+      if (LOOKBACK_TEXT_KEYS.some((k) => String(lookback[k] || "").trim())) return true;
+      if (
+        lookback.custom_answers &&
+        typeof lookback.custom_answers === "object" &&
+        Object.values(lookback.custom_answers).some((v) => String(v || "").trim())
+      ) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function formatYearVisionRecord(yr, raw) {
+    const ns = String((raw && raw.north_star) || "").slice(0, 300);
+    const sub = String((raw && raw.subtitle) || "").slice(0, 500);
+    const focusAreas = normalizeFocusAreas(raw && raw.focus_areas);
+    const areaResources = normalizeAreaResources(raw && raw.area_resources);
+    const lookback = normalizeLookback(raw && raw.lookback);
+    return {
+      year: Number(yr),
+      north_star: ns,
+      subtitle: sub,
+      focus_areas: focusAreas,
+      area_resources: areaResources,
+      lookback,
+      updated_at: String((raw && raw.updated_at) || ""),
+      exists: yearVisionHasContent(ns, sub, focusAreas, areaResources, lookback)
+    };
+  }
+
+  function isValidIsoDateStr(s) {
+    const m = String(s || "").trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!m) return false;
+    const d = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
+    return d.getUTCFullYear() === Number(m[1]) && d.getUTCMonth() === Number(m[2]) - 1 && d.getUTCDate() === Number(m[3]);
+  }
+
+  function sanitizeMitForImport(rawDate, rawRank) {
+    if (rawDate == null || rawDate === "" || rawRank == null || rawRank === "" || typeof rawRank === "boolean") {
+      return { mit_date: null, mit_rank: null };
+    }
+    const d = String(rawDate).trim();
+    const r = Number(rawRank);
+    if (!isValidIsoDateStr(d) || !Number.isInteger(r) || r < 1 || r > 3) {
+      return { mit_date: null, mit_rank: null };
+    }
+    return { mit_date: d, mit_rank: r };
+  }
+
+  function sanitizeFocusItems(rawList) {
+    if (!Array.isArray(rawList)) return [];
+    const out = [];
+    const seen = new Set();
+    for (let i = 0; i < Math.min(100, rawList.length); i++) {
+      const it = rawList[i];
+      if (!it || typeof it !== "object") continue;
+      const tid = it.task_id ? String(it.task_id).trim().slice(0, 80) : null;
+      const text = String(it.text || "").trim().slice(0, 300);
+      if (!text && !tid) continue;
+      const fid = String(it.id || (tid ? `tf-${tid}` : `nf-${uuid().slice(0, 8)}`)).trim().slice(0, 80);
+      if (seen.has(fid)) continue;
+      seen.add(fid);
+      const rawTier = String(it.tier || "").trim().toLowerCase();
+      const tier = ALLOWED_FOCUS_TIERS.has(rawTier) ? rawTier : null;
+      out.push({
+        id: fid,
+        text,
+        task_id: tid,
+        area_id: it.area_id ? String(it.area_id).trim().slice(0, 80) : null,
+        goal_id: it.goal_id ? String(it.goal_id).trim().slice(0, 80) : null,
+        tier,
+        completed: Boolean(it.completed)
+      });
+    }
+    return out;
+  }
+
+  function sanitizePromptTree(val, depth = 0) {
+    if (depth > 4) return null;
+    if (val === null || typeof val === "boolean" || typeof val === "number") return val;
+    if (typeof val === "string") return val.replace(/\r\n/g, "\n").slice(0, 1000);
+    if (Array.isArray(val)) {
+      return val.slice(0, 40).map((x) => sanitizePromptTree(x, depth + 1)).filter((x) => x !== null);
+    }
+    if (typeof val === "object") {
+      const out = {};
+      for (const [k, v] of Object.entries(val).slice(0, 40)) {
+        const key = String(k || "").trim().slice(0, 80);
+        if (key) out[key] = sanitizePromptTree(v, depth + 1);
+      }
+      return out;
+    }
+    return String(val).slice(0, 1000);
+  }
+
+  function sanitizeCoachingPromptsForImport(raw, existing = {}) {
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
+    const out = { ...(existing && typeof existing === "object" ? existing : {}) };
+    for (const [sc, cfg] of Object.entries(raw)) {
+      if (!ALLOWED_COACHING_PROMPT_SCOPES.has(sc)) continue;
+      if (cfg === null) {
+        delete out[sc];
+      } else if (cfg && typeof cfg === "object") {
+        const cleaned = sanitizePromptTree(cfg, 1);
+        if (cleaned && Object.keys(cleaned).length > 0) out[sc] = cleaned;
+        else delete out[sc];
+      }
+    }
+    return out;
+  }
 
   function nowIso() {
     return new Date().toISOString();
@@ -390,13 +601,14 @@
     }
 
     // -----------------------------------------------------------------------
-    // Backup Export / Import (100% compatible with SQLite & Cloud v11 schema)
+    // Backup Export / Import (100% compatible with SQLite & Cloud v12 schema)
     // -----------------------------------------------------------------------
     async exportBackup(bootstrapData) {
-      const [diaryDays, diaryNotes, customEmotions] = await Promise.all([
+      const [diaryDays, diaryNotes, customEmotions, coachingPrompts] = await Promise.all([
         this.getAll("diary_days"),
         this.getAll("diary_notes"),
-        this.getKV("diary_custom_emotions", [])
+        this.getKV("diary_custom_emotions", []),
+        this.getKV("coaching_prompts", {})
       ]);
       diaryDays.sort((a, b) => String(a.date).localeCompare(String(b.date)));
       diaryNotes.sort((a, b) => {
@@ -405,17 +617,18 @@
         return (a.sort_order || 0) - (b.sort_order || 0);
       });
       return {
-        version: 11,
+        version: 12,
         exported_at: nowIso(),
         folders: bootstrapData.folders || [],
         lists: bootstrapData.lists || [],
         tasks: bootstrapData.tasks || [],
         goals: bootstrapData.goals || [],
-        year_visions: bootstrapData.year_visions || [],
+        year_visions: bootstrapData.year_visions || {},
         life_areas: bootstrapData.life_areas || [],
         wheel_reviews: bootstrapData.wheel_reviews || [],
         view_prefs: bootstrapData.view_prefs || {},
         view_settings: bootstrapData.view_settings || {},
+        coaching_prompts: bootstrapData.coaching_prompts || sanitizeCoachingPromptsForImport(coachingPrompts),
         diary_days: diaryDays,
         diary_notes: diaryNotes,
         diary_custom_emotions: Array.isArray(customEmotions) ? customEmotions : []
@@ -516,7 +729,7 @@
             icon: String(g.icon || "🎯").slice(0, 8),
             color: ALLOWED_THEMES.has(g.color) ? g.color : "blue",
             cover_image: g.cover_image || null,
-            status: ["active", "completed", "archived"].includes(g.status) ? g.status : "active",
+            status: ALLOWED_GOAL_STATUSES.has(g.status) ? g.status : "active",
             position: Number.isFinite(Number(g.position)) ? Number(g.position) : gIdx,
             created_at: String(g.created_at || ts),
             updated_at: String(g.updated_at || ts)
@@ -548,13 +761,21 @@
       await this.putMany("goals", goals);
       await this.putMany("sub_goals", subGoals);
 
-      if (Array.isArray(yearVisionsIn)) {
-        const yvs = yearVisionsIn
+      const yvList = Array.isArray(yearVisionsIn)
+        ? yearVisionsIn
+        : (yearVisionsIn && typeof yearVisionsIn === "object"
+          ? Object.entries(yearVisionsIn).map(([yr, obj]) => ({ ...(obj && typeof obj === "object" ? obj : {}), year: obj && obj.year ? obj.year : Number(yr) }))
+          : []);
+      if (yvList.length) {
+        const yvs = yvList
           .filter((v) => v && typeof v === "object" && Number.isFinite(Number(v.year)))
           .map((v) => ({
             year: Number(v.year),
-            north_star: String(v.north_star || ""),
-            subtitle: String(v.subtitle || ""),
+            north_star: String(v.north_star || "").slice(0, 300),
+            subtitle: String(v.subtitle || "").slice(0, 500),
+            focus_areas: normalizeFocusAreas(v.focus_areas),
+            area_resources: normalizeAreaResources(v.area_resources),
+            lookback: normalizeLookback(v.lookback),
             updated_at: String(v.updated_at || ts)
           }));
         await this.putMany("year_visions", yvs);
@@ -569,13 +790,13 @@
             period_key: String(wr.period_key),
             scores: wr.scores && typeof wr.scores === "object" ? wr.scores : {},
             wins: String(wr.wins || ""),
-            improvements: String(wr.improvements || ""),
+            improvements: String(wr.improvements || "").slice(0, 20000),
             lessons: String(wr.lessons || ""),
             action_items: Array.isArray(wr.action_items) ? wr.action_items : [],
             highlights_md: String(wr.highlights_md || ""),
             lessons_md: String(wr.lessons_md || ""),
             prev_focus_review: Array.isArray(wr.prev_focus_review) ? wr.prev_focus_review : [],
-            next_focus: Array.isArray(wr.next_focus) ? wr.next_focus : [],
+            next_focus: sanitizeFocusItems(wr.next_focus),
             use_custom_scores: wr.use_custom_scores !== undefined ? Boolean(wr.use_custom_scores) : true,
             ai_draft: wr.ai_draft && typeof wr.ai_draft === "object" ? wr.ai_draft : null,
             created_at: String(wr.created_at || ts),
@@ -584,6 +805,14 @@
         await this.putMany("wheel_reviews", wrs);
       }
 
+      const seenMitSlots = new Set();
+      if (mode === "merge") {
+        const curTasks = await this.getAll("tasks");
+        for (const ct of curTasks) {
+          const sm = sanitizeMitForImport(ct.mit_date, ct.mit_rank);
+          if (sm.mit_date && sm.mit_rank) seenMitSlots.add(`${sm.mit_date}:${sm.mit_rank}`);
+        }
+      }
       const tasks = tasksIn
         .filter((t) => t && typeof t === "object" && String(t.title || "").trim())
         .map((t, idx) => {
@@ -603,6 +832,16 @@
             : [];
           const completed = Boolean(t.completed) || t.status === "done";
           const status = completed ? "done" : (t.status === "in_progress" ? "in_progress" : "todo");
+          let { mit_date, mit_rank } = sanitizeMitForImport(t.mit_date, t.mit_rank);
+          if (mit_date && mit_rank) {
+            const slotKey = `${mit_date}:${mit_rank}`;
+            if (seenMitSlots.has(slotKey)) {
+              mit_date = null;
+              mit_rank = null;
+            } else {
+              seenMitSlots.add(slotKey);
+            }
+          }
           return {
             id: tid,
             list_id: t.list_id ? String(t.list_id) : null,
@@ -624,6 +863,8 @@
             duration_minutes: t.duration_minutes != null ? Number(t.duration_minutes) : null,
             scheduled_time: t.scheduled_time || null,
             recurrence: t.recurrence && typeof t.recurrence === "object" ? t.recurrence : null,
+            mit_date,
+            mit_rank,
             note: String(t.note || ""),
             position: Number.isFinite(Number(t.position)) ? Number(t.position) : idx,
             created_at: String(t.created_at || ts),
@@ -632,6 +873,13 @@
           };
         });
       await this.putMany("tasks", tasks);
+
+      if (payload.coaching_prompts && typeof payload.coaching_prompts === "object" && !Array.isArray(payload.coaching_prompts)) {
+        const curCp = mode === "merge" ? (await this.getKV("coaching_prompts", {})) : {};
+        await this.setKV("coaching_prompts", sanitizeCoachingPromptsForImport(payload.coaching_prompts, curCp));
+      } else if (mode === "replace") {
+        await this.setKV("coaching_prompts", {});
+      }
 
       if (viewPrefsIn && typeof viewPrefsIn === "object") {
         const cur = mode === "merge" ? (await this.getKV("view_prefs", {})) : {};
@@ -672,11 +920,24 @@
     DB_VERSION,
     DEFAULT_LIFE_AREAS,
     ALLOWED_THEMES,
+    ALLOWED_GOAL_STATUSES,
+    ALLOWED_FOCUS_TIERS,
+    ALLOWED_COACHING_PROMPT_SCOPES,
     StaticIDBStore,
     nowIso,
     uuid,
     dataUrlToBlob,
-    extForMime
+    extForMime,
+    emptyLookback,
+    normalizeFocusAreas,
+    normalizeAreaResources,
+    normalizeLookback,
+    yearVisionHasContent,
+    formatYearVisionRecord,
+    sanitizeMitForImport,
+    sanitizeFocusItems,
+    sanitizePromptTree,
+    sanitizeCoachingPromptsForImport
   };
 
   if (typeof window !== "undefined") {

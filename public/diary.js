@@ -254,9 +254,19 @@
     sparkle: `<svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.5l1.6 4.4L16 8.5l-4.4 1.6L10 14.5l-1.6-4.4L4 8.5l4.4-1.6z"/><path d="M15.5 13l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg>`,
     copy: `<svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="9.5" height="9.5" rx="1.8"/><path d="M13 7V5.2A1.7 1.7 0 0011.3 3.5H5.2A1.7 1.7 0 003.5 5.2v6.1A1.7 1.7 0 005.2 13H7"/></svg>`,
     wheel: `<svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M10 3v14M3 10h14M5 5l10 10M15 5L5 15"/></svg>`,
+    edit: `<svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13.8 3.5a1.8 1.8 0 012.5 2.5L7 15.3l-3.5.9.9-3.5 9.4-9.2z"/></svg>`,
     heart: `<svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 16.2s-6-3.7-6-8a3.4 3.4 0 016-2.2 3.4 3.4 0 016 2.2c0 4.3-6 8-6 8z"/></svg>`,
     compass: `<svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><polygon points="12.8,7.2 11.2,11.2 7.2,12.8 8.8,8.8"/></svg>`,
-    close: `<svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg>`
+    close: `<svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg>`,
+    target: `<svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><circle cx="10" cy="10" r="4"/><circle cx="10" cy="10" r="1.4" fill="currentColor" stroke="none"/></svg>`,
+    trophy: `<svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h8v4.2a4 4 0 01-8 0V3.5z"/><path d="M6 5H3.5v1.6a2.5 2.5 0 002.5 2.5M14 5h2.5v1.6a2.5 2.5 0 01-2.5 2.5"/><path d="M10 11.7v3.8M7.2 15.5h5.6"/></svg>`,
+    sliders: `<svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 6h3.5M11 6h5.5M3.5 14h6.5M14 14h2.5"/><circle cx="9" cy="6" r="1.8"/><circle cx="12" cy="14" r="1.8"/></svg>`,
+    inbox: `<svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 11.5L5.2 4.5h9.6l2 7v4a1.4 1.4 0 01-1.4 1.4H4.6a1.4 1.4 0 01-1.4-1.4v-4z"/><path d="M3.2 11.5h4l1.3 2h3l1.3-2h4"/></svg>`,
+    mirror: `<svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="10" cy="9.2" rx="5.2" ry="6.2"/><path d="M8 6.8l2.6-2.4M7.6 10.2l4.4-4M7.2 17h5.6M10 15.4V17"/></svg>`,
+    shield: `<svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.8l5.8 2.4v4.4c0 3.7-2.4 6.4-5.8 7.6-3.4-1.2-5.8-3.9-5.8-7.6V5.2L10 2.8z"/></svg>`,
+    moon: `<svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15.8 12.6A6.5 6.5 0 017.4 4.2a6.6 6.6 0 108.4 8.4z"/></svg>`,
+    sprout: `<svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 16.8V9.2"/><path d="M10 9.6C10 6.2 7.2 4 3.8 4c0 3.4 2.2 5.6 6.2 5.6z"/><path d="M10 11.4c0-3 2.5-5.2 6.2-5.2 0 3.2-2.2 5.2-6.2 5.2z"/></svg>`,
+    pin: `<svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12.4 3.6l4 4-2.2 2.2.8 3.6-2.4-1.2-3.4 3.4-1.2-1.2 3.4-3.4-1.2-2.4 3.6.8z"/><path d="M6.8 13.2L3.5 16.5"/></svg>`
   };
 
   const TODAY = todayISO();
@@ -295,7 +305,9 @@
     dirtyDate: null,
     saveTimer: null,
     isSaving: false,
-    lastPaperColor: "cream"
+    lastPaperColor: "cream",
+    eveningWrapupOpen: false,
+    eveningPromptEditorOpen: false
   };
 
   // =========================================================================
@@ -1042,7 +1054,7 @@
   // =========================================================================
   // 1. SIDEBAR 2-MODE SWITCHER + EXECUTION MODE BRIDGES
   // =========================================================================
-  const NATIVE_HDR_IDS = ["goals-header-controls", "cal-header-controls", "view-mode-wrap", "sort-wrap", "bg-picker-wrap", "list-options-wrap", "btn-suggestions", "mobile-more-wrap"];
+  const NATIVE_HDR_IDS = ["goals-header-controls", "cal-header-controls", "header-tools-capsule", "view-mode-wrap", "sort-wrap", "bg-picker-wrap", "list-options-wrap", "btn-suggestions", "mobile-more-wrap"];
 
   function syncSettingsMigrateLabels() {
     const tEl = document.getElementById("diary-migrate-sec-title");
@@ -1178,6 +1190,9 @@
     state.mode = mode;
     if (targetReflectView) state.reflectView = targetReflectView;
     document.body.classList.toggle("reflection-mode", mode === "reflect");
+    if (mode !== "reflect") {
+      document.body.classList.remove("allow-detail-panel");
+    }
     clearReflectionSearch(true);
     syncSearchPlaceholder();
 
@@ -1208,6 +1223,11 @@
       setTimeout(() => { syncMyDayReflectChip(); syncWeeklyFocusInSuggestions(); }, 40);
     } else {
       document.getElementById("btn-myday-reflect-chip")?.remove();
+      const strayWrap = document.getElementById("btn-myday-wrapup-chip");
+      if (strayWrap) {
+        strayWrap.classList.add("hidden");
+        strayWrap.remove();
+      }
       document.getElementById("add-task-section")?.classList.add("hidden");
       document.getElementById("detail-panel")?.classList.add("hidden");
       document.getElementById("suggestions-drawer")?.classList.add("hidden");
@@ -1227,27 +1247,43 @@
   }
 
   function syncMyDayReflectChip() {
-    if (state.mode !== "work") return;
+    // Always remove legacy standalone Reflect chip on My Day header (Sidebar already has Tasks|Reflect switcher; Alt+J remains)
+    document.getElementById("btn-myday-reflect-chip")?.remove();
+
     const actionsEl = document.querySelector(".header-actions");
-    if (!actionsEl) return;
     const isMyDay = Boolean(document.querySelector('#smart-lists .nav-item[data-view="my-day"].active'));
-    let chip = document.getElementById("btn-myday-reflect-chip");
-    if (!isMyDay) { if (chip) chip.remove(); return; }
-    if (!chip) {
-      chip = document.createElement("button");
-      chip.type = "button";
-      chip.id = "btn-myday-reflect-chip";
-      chip.className = "myday-reflect-chip";
-      chip.title = "Alt + J";
-      chip.addEventListener("click", () => setWorkspaceMode("reflect", "daily"));
-      actionsEl.insertBefore(chip, actionsEl.firstChild);
+    let wrapChip = document.getElementById("btn-myday-wrapup-chip");
+
+    if (state.mode !== "work" || !isMyDay || !actionsEl) {
+      if (wrapChip) {
+        wrapChip.classList.add("hidden");
+        wrapChip.remove();
+      }
+      return;
     }
-    const q = state.todayQuadrant;
-    const lbl = I18n ? I18n.t("diaryReflectChip") : L("Viết phản tư", "Reflect");
-    const chipKey = `${q}:${lbl}`;
-    if (chip.dataset.renderKey !== chipKey) {
-      chip.dataset.renderKey = chipKey;
-      chip.innerHTML = `${q ? `<span class="mm-dot" data-q="${esc(q)}"></span>` : ""}${SVGS.journal}<span>${esc(lbl)}</span>`;
+
+    if (!wrapChip) {
+      wrapChip = document.createElement("button");
+      wrapChip.type = "button";
+      wrapChip.id = "btn-myday-wrapup-chip";
+      wrapChip.className = "myday-wrapup-chip";
+      wrapChip.title = "Alt + E";
+      wrapChip.addEventListener("click", () => openEveningWrapup(TODAY));
+    }
+    const compassWrap = document.getElementById("life-compass-wrap");
+    if (compassWrap && compassWrap.parentElement === actionsEl) {
+      if (compassWrap.nextElementSibling !== wrapChip) {
+        compassWrap.insertAdjacentElement("afterend", wrapChip);
+      }
+    } else if (wrapChip.parentElement !== actionsEl) {
+      actionsEl.insertBefore(wrapChip, actionsEl.firstChild);
+    }
+
+    wrapChip.classList.remove("hidden");
+    const wrapLbl = I18n ? I18n.t("eveningWrapupBtn") : L("Khép ngày", "Wrap Up");
+    if (wrapChip.dataset.renderKey !== wrapLbl) {
+      wrapChip.dataset.renderKey = wrapLbl;
+      wrapChip.innerHTML = `<span class="wrapup-moon-ic" aria-hidden="true">${SVGS.moon}</span><span>${esc(wrapLbl)}</span>`;
     }
   }
 
@@ -1366,6 +1402,7 @@
       images: prefill.images || [],
       linked_task_id: prefill.linked_task_id || null,
       linked_goal_id: prefill.linked_goal_id || null,
+      source_ref: prefill.source_ref || null,
       _goalPrompt: Boolean(prefill._goalPrompt)
     };
     state.dayBundle.notes.unshift(note);
@@ -1392,6 +1429,12 @@
 
     document.getElementById("diary-hdr-custom-left")?.remove();
     document.getElementById("diary-hdr-custom-right")?.remove();
+    document.getElementById("btn-myday-reflect-chip")?.remove();
+    const strayWrapHdr = document.getElementById("btn-myday-wrapup-chip");
+    if (strayWrapHdr) {
+      strayWrapHdr.classList.add("hidden");
+      strayWrapHdr.remove();
+    }
 
     const rv = state.reflectView;
     document.body.dataset.accent = (rv === "daily" || rv === "pixels") ? "teal" : rv === "lessons" ? "orange" : "purple";
@@ -1414,10 +1457,17 @@
       hdrLeft.appendChild(leftWrap);
 
       const doneTodayCnt = (state.dayBundle?.day_context?.completed_tasks || []).length;
+      const wrapHasDone = hasDayWrapupProgress(state.currentDate);
+      const wrapBtnLbl = I18n ? I18n.t("eveningWrapupBtn") : L("Khép ngày", "Wrap Up");
       const rightWrap = document.createElement("div");
       rightWrap.id = "diary-hdr-custom-right";
       rightWrap.className = "diary-hdr-daily-actions";
       rightWrap.innerHTML = `
+        <button type="button" class="diary-btn diary-wrapup-hdr-btn ${state.eveningWrapupOpen ? "active" : ""}" id="btn-d-evening-wrapup" title="Alt + E">
+          <span aria-hidden="true">${SVGS.moon}</span>
+          <span>${esc(wrapBtnLbl)}</span>
+          ${wrapHasDone ? `<span class="diary-wrapup-done-tick" title="${esc(L("Đã có Khép ngày / MITs ngày mai", "Wrap-up or tomorrow's MITs ready"))}">✓</span>` : ""}
+        </button>
         <button type="button" class="diary-btn primary" id="btn-d-new-note" title="Alt + Q">${SVGS.plus} <span>${esc(I18n ? I18n.t("diaryNewNoteBtn") : L("Tờ ghi chú mới", "New Note"))}</span></button>
         <button type="button" class="diary-hdr-drawer-btn ${state.drawerOpen ? "active" : ""}" id="btn-d-open-drawer" aria-label="${esc(I18n ? I18n.t("diaryContextBtn") : L("Dò lại hôm nay", "Today's Context"))}" title="${esc(I18n ? I18n.t("diaryContextBtn") : L("Dò lại hôm nay", "Today's Context"))}">
           ${SVGS.checkBox}
@@ -1450,6 +1500,11 @@
         openMiniCalPopover(e.currentTarget);
       });
 
+      rightWrap.querySelector("#btn-d-evening-wrapup").addEventListener("click", () => {
+        state.eveningWrapupOpen = !state.eveningWrapupOpen;
+        if (!state.eveningWrapupOpen) state.eveningPromptEditorOpen = false;
+        renderReflectionUI();
+      });
       rightWrap.querySelector("#btn-d-new-note").addEventListener("click", () => {
         const n = createDraftStickyNote(state.currentDate);
         if (!n) return;
@@ -1734,12 +1789,20 @@
     if (!ws) return;
     ws.innerHTML = "";
 
+    const rv = state.reflectView;
+    if (state.searchQuery.trim() || rv !== "week") {
+      ws.classList.remove("is-weekly-planning-mode");
+      if (document.body.classList.contains("allow-detail-panel")) {
+        document.body.classList.remove("allow-detail-panel");
+        bridge()?.closeDetailPanel?.();
+      }
+    }
+
     if (state.searchQuery.trim()) {
       renderDiarySearchResults(ws);
       return;
     }
 
-    const rv = state.reflectView;
     if (rv === "daily") renderDailyDesk(ws);
     else if (rv === "lessons") renderLessonsShelf(ws);
     else if (rv === "pixels") renderPixelsShelf(ws);
@@ -1917,6 +1980,765 @@
   });
 
   // =========================================================================
+  // 4A. EVENING WRAP-UP & TOMORROW'S 3 MITs (5-15m Closing Ritual)
+  // =========================================================================
+  const DEFAULT_DAILY_WRAPUP_PROMPTS = [
+    {
+      id: "highlight",
+      vi: "1. Hôm nay có sự kiện nổi bật nào bạn nhớ nhất? (Vì sao? Cảm xúc, suy nghĩ, hành động của bạn là gì? Có nhu cầu hay thông điệp gì ở phía dưới sự kiện đó?)",
+      en: "1. What standout moment from today stays with you most? (Why? What were your feelings, thoughts, and actions? What underlying need or message sat beneath it?)"
+    },
+    {
+      id: "different",
+      vi: "2. Có bất kỳ điều gì bạn đã có thể làm khác đi trong ngày hôm nay?",
+      en: "2. Is there anything you could have done differently today?"
+    },
+    {
+      id: "lesson",
+      isLesson: true,
+      vi: "3. Có bài học hay nhận thức nào bạn muốn neo lại từ hôm nay?",
+      en: "3. What lesson or insight do you want to anchor from today?"
+    }
+  ];
+
+  function getWrapupSourceRef(dateStr) {
+    return `daily-wrapup:${dateStr}`;
+  }
+
+  function findWrapupNote(dateStr) {
+    if (!state.dayBundle || state.dayBundle.date !== dateStr) return null;
+    const sr = getWrapupSourceRef(dateStr);
+    return (state.dayBundle.notes || []).find((n) => n && n.source_ref === sr) || null;
+  }
+
+  function ensureWrapupNote(dateStr) {
+    const existing = findWrapupNote(dateStr);
+    if (existing) return existing;
+    return createDraftStickyNote(dateStr, {
+      source_ref: getWrapupSourceRef(dateStr),
+      paper_color: "lavender",
+      title: L("🌙 Khép ngày", "🌙 Evening Wrap-up"),
+      time_label: new Date().toTimeString().slice(0, 5)
+    });
+  }
+
+  function getMitSlotsSafe(dateStr) {
+    const appState = bridge()?.getState?.();
+    if (!appState || !window.MyDay) {
+      return [{ rank: 1, task: null }, { rank: 2, task: null }, { rank: 3, task: null }];
+    }
+    const archivedIds = bridge()?.getArchivedListIdsSet?.() || new Set();
+    return window.MyDay.getMitSlotsForDate(appState.tasks || [], dateStr, archivedIds);
+  }
+
+  function hasDayWrapupProgress(dateStr) {
+    const wn = findWrapupNote(dateStr);
+    if (wn && isNoteMeaningful(wn)) return true;
+    const tomorrow = addDays(dateStr, 1);
+    const tSlots = getMitSlotsSafe(tomorrow);
+    return tSlots.some((s) => Boolean(s.task));
+  }
+
+  function getDailyWrapupPromptConfig() {
+    const cp = (bridge()?.getState?.()?.coachingPrompts || {}).daily_wrapup || {};
+    const overrides = (cp.overrides && typeof cp.overrides === "object") ? cp.overrides : {};
+    const hidden = new Set(Array.isArray(cp.hidden) ? cp.hidden.map(String) : []);
+    const custom = Array.isArray(cp.custom)
+      ? cp.custom.filter((c) => c && typeof c === "object" && c.id && String(c.label || "").trim())
+      : [];
+    return { overrides, hidden, custom };
+  }
+
+  function getResolvedDailyWrapupPrompts(includeHidden = false) {
+    const { overrides, hidden, custom } = getDailyWrapupPromptConfig();
+    const lang = isEn() ? "en" : "vi";
+    const items = [];
+    for (const def of DEFAULT_DAILY_WRAPUP_PROMPTS) {
+      const isHidden = hidden.has(def.id);
+      if (!includeHidden && isHidden) continue;
+      items.push({
+        id: def.id,
+        label: String(overrides[def.id] || def[lang] || def.vi),
+        isLesson: Boolean(def.isLesson),
+        isCustom: false,
+        hidden: isHidden
+      });
+    }
+    for (const c of custom) {
+      const isHidden = hidden.has(c.id);
+      if (!includeHidden && isHidden) continue;
+      items.push({
+        id: String(c.id),
+        label: String(c.label || ""),
+        isLesson: false,
+        isCustom: true,
+        hidden: isHidden
+      });
+    }
+    return items;
+  }
+
+  async function saveDailyWrapupPromptConfig(nextCfg) {
+    if (!bridge()?.saveCoachingPrompts) return;
+    try {
+      await bridge().saveCoachingPrompts({ daily_wrapup: nextCfg });
+      showToast(L("✓ Đã lưu câu hỏi Khép ngày", "✓ Saved evening wrap-up prompts"));
+      renderReflectionUI();
+    } catch (err) {
+      showToast(err.message, true);
+    }
+  }
+
+  async function openEveningWrapup(dateStr = TODAY) {
+    await flushDaySave();
+    state.currentDate = dateStr || TODAY;
+    state.eveningWrapupOpen = true;
+    await setWorkspaceMode("reflect", "daily");
+    renderReflectionUI();
+    setTimeout(() => {
+      document.querySelector(".evening-wrapup-card")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 60);
+  }
+
+  function openMoodMeterPortalForNote(anchorEl, note, onChanged) {
+    let activeQ = (note.emotions && note.emotions[0]?.quadrant) || "green";
+    let activeTier = "all";
+    let searchQ = "";
+    let hoveredWord = null;
+
+    const tierMeta = [
+      { id: "mild",     vi: "Nhẹ",        en: "Mild" },
+      { id: "moderate", vi: "Rõ nét",     en: "Moderate" },
+      { id: "intense",  vi: "Sâu / Mạnh", en: "Intense" }
+    ];
+    const quadObj = (qId) => MOOD_QUADRANTS.find((q) => q.id === qId) || MOOD_QUADRANTS[3];
+
+    const updateDefBar = (box, word) => {
+      const defEl = box.querySelector("#mm-def-bar");
+      if (!defEl) return;
+      if (word && emoHint(word)) {
+        defEl.innerHTML = `<span class="mm-dot" data-q="${esc(word.quadrant || "green")}"></span><span><strong>${esc(emoLabel(word))}:</strong> ${esc(emoHint(word))}</span>`;
+      } else {
+        defEl.innerHTML = `<span style="color:var(--text-muted)">${L("Chạm hoặc di chuột lên một từ cảm xúc để xem giải nghĩa nhanh.", "Hover or tap any emotion word to see its brief nuance.")}</span>`;
+      }
+    };
+
+    const renderMoodPop = (box, reposition) => {
+      const wordsPool = allMoodWords();
+      const selIds = new Set((note.emotions || []).map((em) => em.id));
+      const qNorm = normSearch(searchQ);
+      const isSearching = qNorm.length > 0;
+
+      let listHtml = "";
+      if (isSearching) {
+        const matches = wordsPool.filter((w) =>
+          normSearch(w.label_vi).includes(qNorm) ||
+          normSearch(w.label_en).includes(qNorm) ||
+          normSearch(w.hint_vi).includes(qNorm) ||
+          normSearch(w.hint_en).includes(qNorm)
+        );
+        const hasExact = wordsPool.some((w) => normSearch(w.label_vi) === qNorm || normSearch(w.label_en) === qNorm);
+        if (matches.length) {
+          listHtml = `<div class="emo-pop-wrap">${matches.map((w) => `
+            <button type="button" class="mm-word-chip ${selIds.has(w.id) ? "selected" : ""}" data-q="${esc(w.quadrant)}" data-toggle-mm="${esc(w.id)}">
+              <span class="mm-dot" data-q="${esc(w.quadrant)}"></span>
+              <span>${esc(emoLabel(w))}</span>
+            </button>
+          `).join("")}</div>`;
+        } else {
+          listHtml = `<div style="font-size:12px;color:var(--text-muted);padding:6px 2px">${L("Không thấy từ khớp trong bộ 144 cảm xúc.", "No matching word in the 144 preset list.")}</div>`;
+        }
+        if (!hasExact) {
+          const qName = isEn() ? quadObj(activeQ).en : quadObj(activeQ).vi;
+          listHtml += `<button type="button" class="mm-add-custom-btn" id="mm-add-custom-btn"><span class="mm-dot" data-q="${esc(activeQ)}"></span> ${esc(L(`+ Thêm "${searchQ.trim()}" vào ${qName}`, `+ Add "${searchQ.trim()}" to ${qName}`))}</button>`;
+        }
+      } else {
+        const quadWords = wordsPool.filter((w) => w.quadrant === activeQ);
+        const tiersToShow = activeTier === "all" ? tierMeta : tierMeta.filter((t) => t.id === activeTier);
+        listHtml = tiersToShow.map((t) => {
+          const tw = quadWords.filter((w) => (w.tier || "moderate") === t.id);
+          if (!tw.length) return "";
+          return `
+            <div>
+              <div class="mm-tier-lbl">${esc(isEn() ? t.en : t.vi)} · ${tw.length}</div>
+              <div class="emo-pop-wrap">
+                ${tw.map((w) => `
+                  <button type="button" class="mm-word-chip ${selIds.has(w.id) ? "selected" : ""}" data-q="${esc(w.quadrant)}" data-toggle-mm="${esc(w.id)}">
+                    <span class="mm-dot" data-q="${esc(w.quadrant)}"></span>
+                    <span>${esc(emoLabel(w))}</span>
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      const qTotal = wordsPool.filter((w) => w.quadrant === activeQ).length;
+      const tierLbl = (tid) => {
+        if (tid === "all") return L(`Tất cả (${qTotal})`, `All (${qTotal})`);
+        if (tid === "mild") return L("Nhẹ", "Mild");
+        if (tid === "moderate") return L("Rõ", "Mod");
+        return L("Mạnh", "Deep");
+      };
+
+      box.innerHTML = `
+        <div class="mm-search-wrap">
+          <input type="text" class="mm-quick-input" id="mm-search-add-inp" placeholder="${L("Tìm trong 144 cảm xúc (không dấu VI/EN)...", "Search 144 emotions (VI/EN)...")}" value="${esc(searchQ)}" />
+          ${isSearching ? `<button type="button" class="note-icon-btn" id="mm-clear-search" title="${L("Xóa tìm kiếm", "Clear")}">${SVGS.close}</button>` : ""}
+        </div>
+        ${isSearching ? "" : `
+          <div class="mm-matrix">
+            ${MOOD_QUADRANTS.map((q) => `
+              <button type="button" class="mm-quad-btn ${activeQ === q.id ? "active" : ""}" data-q="${q.id}" data-pick-q="${q.id}">
+                <span class="mm-quad-title"><span class="mm-dot" data-q="${q.id}"></span>${esc(isEn() ? q.en : q.vi)}</span>
+                <span class="mm-quad-sub">${esc(isEn() ? q.subEn : q.subVi)}</span>
+              </button>
+            `).join("")}
+          </div>
+          <div class="mm-tier-filter" role="tablist">
+            ${["all", "mild", "moderate", "intense"].map((tid) => `
+              <button type="button" class="mm-tier-btn ${activeTier === tid ? "active" : ""}" data-pick-tier="${tid}">${esc(tierLbl(tid))}</button>
+            `).join("")}
+          </div>
+        `}
+        <div class="mm-words-scroll">${listHtml}</div>
+        <div class="mm-def-bar" id="mm-def-bar"></div>
+      `;
+      updateDefBar(box, hoveredWord);
+
+      box.querySelectorAll("[data-pick-q]").forEach((btn) => btn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        activeQ = btn.dataset.pickQ;
+        activeTier = "all";
+        hoveredWord = null;
+        renderMoodPop(box, reposition);
+      }));
+      box.querySelectorAll("[data-pick-tier]").forEach((btn) => btn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        activeTier = btn.dataset.pickTier;
+        renderMoodPop(box, reposition);
+      }));
+      box.querySelectorAll("[data-toggle-mm]").forEach((btn) => {
+        const wid = btn.dataset.toggleMm;
+        const wordObj = allMoodWords().find((x) => x.id === wid);
+        btn.addEventListener("mouseenter", () => { hoveredWord = wordObj; updateDefBar(box, wordObj); });
+        btn.addEventListener("focus", () => { hoveredWord = wordObj; updateDefBar(box, wordObj); });
+        btn.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          hoveredWord = wordObj;
+          note.emotions = note.emotions || [];
+          const idx = note.emotions.findIndex((x) => x.id === wid);
+          if (idx >= 0) note.emotions.splice(idx, 1);
+          else if (wordObj) {
+            note.emotions.push({
+              id: wordObj.id,
+              label: wordObj.label_vi,
+              label_vi: wordObj.label_vi,
+              label_en: wordObj.label_en,
+              quadrant: wordObj.quadrant
+            });
+          }
+          renderMoodPop(box, reposition);
+          if (typeof onChanged === "function") onChanged();
+        });
+      });
+
+      const inp = box.querySelector("#mm-search-add-inp");
+      inp?.addEventListener("input", () => {
+        searchQ = inp.value;
+        hoveredWord = null;
+        renderMoodPop(box, reposition);
+        const ni = box.querySelector("#mm-search-add-inp");
+        if (ni) { ni.focus(); ni.setSelectionRange(ni.value.length, ni.value.length); }
+      });
+      box.querySelector("#mm-clear-search")?.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        searchQ = "";
+        renderMoodPop(box, reposition);
+        box.querySelector("#mm-search-add-inp")?.focus();
+      });
+      box.querySelector("#mm-add-custom-btn")?.addEventListener("click", async (ev) => {
+        ev.stopPropagation();
+        const txt = searchQ.trim();
+        if (!txt) return;
+        try {
+          const created = await diaryApi("/api/diary/custom-emotions", {
+            method: "POST",
+            body: JSON.stringify({ label: txt, quadrant: activeQ, tier: "moderate" })
+          });
+          state.customEmotions.push(created);
+          note.emotions = note.emotions || [];
+          note.emotions.push({
+            id: created.id,
+            label: created.label_vi,
+            label_vi: created.label_vi,
+            label_en: created.label_en,
+            quadrant: created.quadrant
+          });
+          searchQ = "";
+          hoveredWord = created;
+          renderMoodPop(box, reposition);
+          if (typeof onChanged === "function") onChanged();
+        } catch (err) {
+          showToast(err.message, true);
+        }
+      });
+
+      if (typeof reposition === "function") requestAnimationFrame(reposition);
+    };
+    openPortal(anchorEl, renderMoodPop, { isMoodPopover: true });
+  }
+
+  function openAreaPortalForNote(anchorEl, note, onChanged) {
+    const renderAreaPop = (box) => {
+      const curAreas = getLifeAreas();
+      box.innerHTML = `<div class="emo-pop-lbl">${L("Gắn lĩnh vực", "Tag Life Areas")}</div><div class="emo-pop-wrap">${curAreas.map((a) => {
+        const sel = (note.area_ids || []).includes(a.id);
+        return `<button type="button" class="emo-pop-pill ${sel ? "selected" : ""}" data-pa="${esc(a.id)}">${esc(a.icon)} ${esc(a.name)}</button>`;
+      }).join("")}</div><div class="emo-pop-footer"><button type="button" class="emo-pop-manage-btn" data-manage-areas>${SVGS.sliders} ${L("Quản lý lĩnh vực...", "Manage areas...")}</button></div>`;
+      box.querySelectorAll("[data-pa]").forEach((b) => b.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        const id = b.dataset.pa;
+        note.area_ids = note.area_ids || [];
+        const i = note.area_ids.indexOf(id);
+        if (i >= 0) note.area_ids.splice(i, 1); else note.area_ids.push(id);
+        renderAreaPop(box);
+        if (typeof onChanged === "function") onChanged();
+      }));
+      box.querySelector("[data-manage-areas]")?.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        closePortal();
+        bridge()?.openLifeAreasModal?.();
+      });
+    };
+    openPortal(anchorEl, renderAreaPop);
+  }
+
+  function buildEveningWrapupTomorrowMitsBlock(dateStr) {
+    const tomorrow = addDays(dateStr, 1);
+    const todaySlots = getMitSlotsSafe(dateStr);
+    const tomorrowSlots = getMitSlotsSafe(tomorrow);
+    const unfinishedTodayMits = todaySlots
+      .map((s) => s.task)
+      .filter((tk) => tk && !tk.completed);
+    const goals = bridge()?.getState?.()?.goals || [];
+    const goalById = new Map(goals.map((g) => [g.id, g]));
+
+    const sec = document.createElement("div");
+    sec.className = "ew-mits-block";
+    sec.dataset.tomorrowDate = tomorrow;
+
+    const hdr = document.createElement("div");
+    hdr.className = "ew-mits-hdr";
+    const tLabel = formatDateHeading(tomorrow);
+    hdr.innerHTML = `
+      <div class="ew-mits-title">${SVGS.target} ${esc(L("4. Ngày mai, 3 MITs của bạn là gì?", "4. What are your 3 MITs for tomorrow?"))}</div>
+      <span class="ew-mits-date-pill">${esc(tLabel)}</span>
+    `;
+    sec.appendChild(hdr);
+
+    if (unfinishedTodayMits.length > 0) {
+      const carryRow = document.createElement("div");
+      carryRow.className = "ew-carryover-row";
+      const carryLbl = document.createElement("span");
+      carryLbl.className = "ew-carryover-lbl";
+      carryLbl.textContent = L("MIT hôm nay chưa xong:", "Unfinished MITs today:");
+      carryRow.appendChild(carryLbl);
+
+      for (const tk of unfinishedTodayMits) {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "ew-carryover-chip";
+        chip.textContent = `↪ ${L("Chuyển tiếp", "Carry over")}: ${tk.title}`;
+        chip.title = L("Chuyển tiếp sang MIT ngày mai", "Move to tomorrow's MIT");
+        chip.addEventListener("click", (e) => {
+          e.stopPropagation();
+          bridge()?.openMitReplaceOrAssign?.(tk, chip, tomorrow, {
+            onDone: () => refreshEveningWrapupMitsOnly()
+          });
+        });
+        carryRow.appendChild(chip);
+      }
+      sec.appendChild(carryRow);
+    }
+
+    const slotsWrap = document.createElement("div");
+    slotsWrap.className = "ew-mits-slots";
+
+    for (const slot of tomorrowSlots) {
+      const card = document.createElement("div");
+      if (!slot.task) {
+        card.className = "ew-mit-slot is-empty";
+        card.setAttribute("role", "button");
+        card.tabIndex = 0;
+        card.innerHTML = `
+          <span class="ew-mit-rank is-empty">${slot.rank}</span>
+          <span class="ew-mit-empty-txt">+ ${esc(L(`Chọn hoặc gõ nhanh MIT #${slot.rank} cho ngày mai`, `Pick or quick-add MIT #${slot.rank} for tomorrow`))}</span>
+        `;
+        const openPick = (e) => {
+          e.stopPropagation();
+          bridge()?.openMitPickerPopover?.(card, {
+            dateIso: tomorrow,
+            rank: slot.rank,
+            onDone: () => refreshEveningWrapupMitsOnly()
+          });
+        };
+        card.addEventListener("click", openPick);
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openPick(e);
+          }
+        });
+      } else {
+        const tk = slot.task;
+        const gObj = tk.goal_id ? goalById.get(tk.goal_id) : null;
+        card.className = "ew-mit-slot is-filled";
+        card.innerHTML = `
+          <span class="ew-mit-rank">${slot.rank}</span>
+          <div class="ew-mit-info">
+            <div class="ew-mit-title">${esc(tk.title)}</div>
+            ${(gObj || tk.scheduled_time) ? `<div class="ew-mit-meta">${gObj ? `<span>🎯 ${esc(gObj.title)}</span>` : ""}${tk.scheduled_time ? `<span>🕒 ${esc(tk.scheduled_time)}</span>` : ""}</div>` : ""}
+          </div>
+          <div class="ew-mit-acts">
+            <button type="button" class="ew-mit-act-btn btn-ew-swap" title="${esc(L("Đổi vị trí 1 · 2 · 3", "Switch slot 1 · 2 · 3"))}">⇅</button>
+            <button type="button" class="ew-mit-act-btn danger btn-ew-rm" title="${esc(L("Gỡ khỏi MIT ngày mai", "Remove from tomorrow's MIT"))}">×</button>
+          </div>
+        `;
+        card.querySelector(".btn-ew-swap").addEventListener("click", (e) => {
+          e.stopPropagation();
+          bridge()?.openMitSlotSwitchPopover?.(tk, e.currentTarget, tomorrow, () => refreshEveningWrapupMitsOnly());
+        });
+        card.querySelector(".btn-ew-rm").addEventListener("click", async (e) => {
+          e.stopPropagation();
+          await bridge()?.removeTaskFromMit?.(tk.id, tomorrow, {
+            keepInMyDay: false,
+            onDone: () => refreshEveningWrapupMitsOnly()
+          });
+        });
+      }
+      slotsWrap.appendChild(card);
+    }
+
+    sec.appendChild(slotsWrap);
+    return sec;
+  }
+
+  function refreshEveningWrapupMitsOnly() {
+    const existingBlock = document.querySelector(".evening-wrapup-card .ew-mits-block");
+    if (existingBlock && state.eveningWrapupOpen) {
+      const fresh = buildEveningWrapupTomorrowMitsBlock(state.currentDate);
+      existingBlock.replaceWith(fresh);
+    }
+    const hdrBtn = document.getElementById("btn-d-evening-wrapup");
+    if (hdrBtn && state.reflectView === "daily") {
+      const hasTick = hdrBtn.querySelector(".diary-wrapup-done-tick");
+      const done = hasDayWrapupProgress(state.currentDate);
+      if (done && !hasTick) {
+        const sp = document.createElement("span");
+        sp.className = "diary-wrapup-done-tick";
+        sp.textContent = "✓";
+        hdrBtn.appendChild(sp);
+      } else if (!done && hasTick) {
+        hasTick.remove();
+      }
+    }
+  }
+
+  function renderEveningWrapupPromptEditor(host) {
+    const cfg = getDailyWrapupPromptConfig();
+    const resolved = getResolvedDailyWrapupPrompts(true);
+    const box = document.createElement("div");
+    box.className = "ew-prompt-editor";
+    box.innerHTML = `
+      <div class="ew-pe-hdr">
+        <strong>✎ ${esc(L("Tùy chỉnh câu hỏi Khép ngày", "Customize Evening Wrap-up Questions"))}</strong>
+        <button type="button" class="diary-btn" id="btn-ew-pe-reset" style="font-size:11.5px;padding:3px 9px">${esc(L("Khôi phục mặc định", "Reset defaults"))}</button>
+      </div>
+      <div class="ew-pe-list">
+        ${resolved.map((p) => `
+          <div class="ew-pe-row" data-pe-id="${esc(p.id)}">
+            <label class="ew-pe-vis" title="${esc(L("Hiện / Ẩn câu hỏi", "Show / Hide question"))}">
+              <input type="checkbox" class="ew-pe-show-cb" ${p.hidden ? "" : "checked"} />
+            </label>
+            <input type="text" class="ew-pe-input" value="${esc(p.label)}" maxlength="280" />
+            ${p.isCustom ? `<button type="button" class="note-icon-btn danger ew-pe-del" title="${esc(L("Xóa câu hỏi", "Delete question"))}">${SVGS.trash}</button>` : ""}
+          </div>
+        `).join("")}
+      </div>
+      <div class="ew-pe-add-row">
+        <input type="text" class="ew-pe-add-input" id="inp-ew-pe-new" placeholder="${esc(L("+ Thêm câu hỏi riêng của bạn...", "+ Add your own closing question..."))}" maxlength="280" />
+        <button type="button" class="diary-btn" id="btn-ew-pe-add">${esc(L("Thêm", "Add"))}</button>
+      </div>
+      <div class="ew-pe-foot">
+        <button type="button" class="diary-btn" id="btn-ew-pe-cancel">${esc(L("Đóng", "Close"))}</button>
+        <button type="button" class="diary-btn primary" id="btn-ew-pe-save">${esc(L("Lưu câu hỏi", "Save Questions"))}</button>
+      </div>
+    `;
+
+    const workingCustom = cfg.custom.map((c) => ({ ...c }));
+
+    box.querySelectorAll(".ew-pe-del").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const row = btn.closest(".ew-pe-row");
+        const id = row?.dataset.peId;
+        const idx = workingCustom.findIndex((c) => c.id === id);
+        if (idx >= 0) workingCustom.splice(idx, 1);
+        row?.remove();
+      });
+    });
+
+    const addCustomPromptRow = () => {
+      const inp = box.querySelector("#inp-ew-pe-new");
+      const val = (inp?.value || "").trim();
+      if (!val) return;
+      const newId = `ew_${Date.now().toString(36)}`;
+      workingCustom.push({ id: newId, label: val });
+      const row = document.createElement("div");
+      row.className = "ew-pe-row";
+      row.dataset.peId = newId;
+      row.innerHTML = `
+        <label class="ew-pe-vis"><input type="checkbox" class="ew-pe-show-cb" checked /></label>
+        <input type="text" class="ew-pe-input" value="${esc(val)}" maxlength="280" />
+        <button type="button" class="note-icon-btn danger ew-pe-del" title="${esc(L("Xóa câu hỏi", "Delete question"))}">${SVGS.trash}</button>
+      `;
+      row.querySelector(".ew-pe-del").addEventListener("click", () => {
+        const idx = workingCustom.findIndex((c) => c.id === newId);
+        if (idx >= 0) workingCustom.splice(idx, 1);
+        row.remove();
+      });
+      box.querySelector(".ew-pe-list").appendChild(row);
+      inp.value = "";
+    };
+
+    box.querySelector("#btn-ew-pe-add").addEventListener("click", addCustomPromptRow);
+    box.querySelector("#inp-ew-pe-new").addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.isComposing) {
+        e.preventDefault();
+        addCustomPromptRow();
+      }
+    });
+
+    box.querySelector("#btn-ew-pe-reset").addEventListener("click", async () => {
+      state.eveningPromptEditorOpen = false;
+      await saveDailyWrapupPromptConfig(null);
+    });
+    box.querySelector("#btn-ew-pe-cancel").addEventListener("click", () => {
+      state.eveningPromptEditorOpen = false;
+      renderReflectionUI();
+    });
+    box.querySelector("#btn-ew-pe-save").addEventListener("click", async () => {
+      const overrides = {};
+      const hidden = [];
+      const customOut = [];
+      const defIds = new Set(DEFAULT_DAILY_WRAPUP_PROMPTS.map((d) => d.id));
+      const lang = isEn() ? "en" : "vi";
+
+      box.querySelectorAll(".ew-pe-row").forEach((row) => {
+        const id = row.dataset.peId;
+        const visible = row.querySelector(".ew-pe-show-cb")?.checked;
+        const text = (row.querySelector(".ew-pe-input")?.value || "").trim();
+        if (!visible) hidden.push(id);
+        if (defIds.has(id)) {
+          const def = DEFAULT_DAILY_WRAPUP_PROMPTS.find((d) => d.id === id);
+          if (text && def && text !== def[lang]) overrides[id] = text;
+        } else if (text) {
+          customOut.push({ id, label: text });
+        }
+      });
+
+      state.eveningPromptEditorOpen = false;
+      await saveDailyWrapupPromptConfig({ overrides, hidden, custom: customOut });
+    });
+
+    host.appendChild(box);
+  }
+
+  function renderEveningWrapupCard(root) {
+    const dateStr = state.currentDate;
+    const existingNote = findWrapupNote(dateStr);
+    const todaySlots = getMitSlotsSafe(dateStr);
+    const mitDoneCnt = todaySlots.filter((s) => s.task && s.task.completed).length;
+    const ctx = state.dayBundle?.day_context || { completed_tasks: [], habits: [] };
+    const tasksDoneCnt = (ctx.completed_tasks || []).length;
+    const habitsDoneCnt = (ctx.habits || []).length;
+
+    const prompts = getResolvedDailyWrapupPrompts(false);
+    const bodyPrompts = prompts.filter((p) => !p.isLesson);
+    const lessonPrompt = prompts.find((p) => p.isLesson) || null;
+    const areas = getLifeAreas();
+
+    const card = document.createElement("section");
+    card.className = "evening-wrapup-card";
+
+    card.innerHTML = `
+      <div class="ew-header">
+        <div class="ew-header-left">
+          <h3 class="ew-title">${SVGS.moon} ${esc(L("Khép ngày & Chốt 3 MITs ngày mai", "Evening Wrap-up & Tomorrow's 3 MITs"))}</h3>
+          <span class="ew-sub">${esc(L("Nghi thức 5–15 phút · Tự động lưu thành tờ ghi chú ngày này", "5–15 min closing ritual · Auto-saved as today's wrap-up note"))}</span>
+        </div>
+        <div class="ew-header-actions">
+          <button type="button" class="diary-btn ew-edit-prompts-btn" id="btn-ew-edit-prompts">✎ ${esc(L("Tùy chỉnh câu hỏi", "Customize questions"))}</button>
+          <button type="button" class="note-icon-btn" id="btn-ew-close" title="${esc(L("Thu gọn khung Khép ngày", "Collapse wrap-up"))}">${SVGS.close}</button>
+        </div>
+      </div>
+
+      <div class="ew-summary-strip">
+        <span>${SVGS.target} ${esc(L(`MITs hôm nay: ${mitDoneCnt}/3 hoàn thành`, `Today's MITs: ${mitDoneCnt}/3 done`))}</span>
+        <span class="ew-dot">·</span>
+        <span>✓ ${esc(L(`Việc đã xong: ${tasksDoneCnt}`, `Tasks done: ${tasksDoneCnt}`))}</span>
+        <span class="ew-dot">·</span>
+        <span>🔥 ${esc(L(`Thói quen: ${habitsDoneCnt}`, `Habits: ${habitsDoneCnt}`))}</span>
+      </div>
+
+      <div id="ew-prompt-editor-host"></div>
+
+      <div class="ew-reflection-block">
+        ${bodyPrompts.length ? `
+          <div class="ew-guiding-prompts">
+            <div class="ew-gp-hdr">
+              <span class="ew-gp-lbl">${esc(L("Câu hỏi gợi mở (chạm để chèn vào bài viết)", "Guiding prompts (tap to insert)"))}</span>
+              <button type="button" class="ew-insert-all-btn" id="btn-ew-insert-all">+ ${esc(L("Chèn khung câu hỏi", "Insert prompt outline"))}</button>
+            </div>
+            <div class="ew-gp-chips">
+              ${bodyPrompts.map((p) => `<button type="button" class="ew-gp-chip" data-ew-prompt="${esc(p.label)}">${esc(p.label)}</button>`).join("")}
+            </div>
+          </div>
+        ` : ""}
+
+        <textarea class="ew-body-textarea" placeholder="${esc(L("Ghi lại sự kiện nổi bật, tầng cảm xúc / nhu cầu bên dưới và điều bạn có thể làm khác đi... (Hỗ trợ Lite Markdown)", "Capture today's standout moment, feelings/needs beneath it, and what you could do differently... (Lite Markdown supported)"))}">${esc(existingNote?.content_md || "")}</textarea>
+
+        ${lessonPrompt ? `
+          <div class="ew-lesson-box">
+            <div class="ew-lesson-lbl">⭐ ${esc(lessonPrompt.label)}</div>
+            <textarea class="ew-lesson-textarea" placeholder="${esc(L("Ghi 1–2 câu bài học / nhận thức đắt giá → tự ghim vào Kho bài học...", "Capture 1–2 lines to auto-pin into your Lessons Vault..."))}">${esc(existingNote?.lesson_text || "")}</textarea>
+          </div>
+        ` : ""}
+
+        <div class="ew-meta-bar">
+          <div class="ew-attached-pills"></div>
+          <div class="ew-meta-actions">
+            <button type="button" class="note-chip-btn" id="btn-ew-emo">${SVGS.heart} ${esc(L("+ Cảm xúc", "+ Emotion"))}</button>
+            <button type="button" class="note-chip-btn" id="btn-ew-area">${SVGS.compass} ${esc(L("+ Lĩnh vực", "+ Area"))}</button>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const peHost = card.querySelector("#ew-prompt-editor-host");
+    if (state.eveningPromptEditorOpen && peHost) {
+      renderEveningWrapupPromptEditor(peHost);
+    }
+
+    card.querySelector("#btn-ew-edit-prompts").addEventListener("click", () => {
+      state.eveningPromptEditorOpen = !state.eveningPromptEditorOpen;
+      renderReflectionUI();
+    });
+    card.querySelector("#btn-ew-close").addEventListener("click", async () => {
+      await flushDaySave();
+      state.eveningWrapupOpen = false;
+      state.eveningPromptEditorOpen = false;
+      renderReflectionUI();
+    });
+
+    const pillsHost = card.querySelector(".ew-attached-pills");
+    const renderWrapupPills = () => {
+      const wn = findWrapupNote(dateStr);
+      if (!pillsHost) return;
+      if (!wn) {
+        pillsHost.innerHTML = "";
+        return;
+      }
+      pillsHost.innerHTML =
+        (wn.emotions || []).map((em) => `<span class="note-meta-pill" data-q="${esc(em.quadrant || "green")}"><span class="mm-dot" data-q="${esc(em.quadrant || "green")}"></span>${esc(emoLabel(em))}</span>`).join("") +
+        (wn.area_ids || []).map((id) => {
+          const a = areas.find((x) => x.id === id);
+          return a ? `<span class="note-meta-pill">${esc(a.icon)} ${esc(a.name)}</span>` : "";
+        }).join("");
+    };
+    renderWrapupPills();
+
+    const bodyTa = card.querySelector(".ew-body-textarea");
+    const bodyEditor = attachLiteMarkdownEditor(bodyTa, {
+      variant: "body",
+      onChange: (val) => {
+        const wn = ensureWrapupNote(dateStr);
+        if (!wn) return;
+        wn.content_md = val;
+        scheduleDaySave();
+      }
+    });
+
+    const insertPromptHeading = (promptText) => {
+      const cur = bodyEditor.getValue() || "";
+      const snippet = `${cur.trim() ? "\n\n" : ""}**${promptText}**\n`;
+      bodyEditor.insert(snippet);
+      const wn = ensureWrapupNote(dateStr);
+      if (wn) {
+        wn.content_md = bodyEditor.getValue();
+        scheduleDaySave();
+      }
+    };
+
+    card.querySelectorAll("[data-ew-prompt]").forEach((btn) => {
+      btn.addEventListener("click", () => insertPromptHeading(btn.dataset.ewPrompt));
+    });
+
+    card.querySelector("#btn-ew-insert-all")?.addEventListener("click", () => {
+      const cur = bodyEditor.getValue() || "";
+      const outline = bodyPrompts.map((p) => `**${p.label}**\n`).join("\n");
+      const next = cur.trim() ? `${cur.trimEnd()}\n\n${outline}` : outline;
+      bodyEditor.setValue(next);
+      bodyEditor.focus();
+      const wn = ensureWrapupNote(dateStr);
+      if (wn) {
+        wn.content_md = next;
+        scheduleDaySave();
+      }
+    });
+
+    const lessonTa = card.querySelector(".ew-lesson-textarea");
+    if (lessonTa) {
+      attachLiteMarkdownEditor(lessonTa, {
+        variant: "lesson",
+        onChange: (val) => {
+          const wn = ensureWrapupNote(dateStr);
+          if (!wn) return;
+          wn.lesson_text = val;
+          wn.is_starred = Boolean(val.trim()) || wn.is_starred;
+          scheduleDaySave();
+        }
+      });
+    }
+
+    card.querySelector("#btn-ew-emo").addEventListener("click", (e) => {
+      e.stopPropagation();
+      const wn = ensureWrapupNote(dateStr);
+      if (!wn) return;
+      openMoodMeterPortalForNote(e.currentTarget, wn, () => {
+        renderWrapupPills();
+        scheduleDaySave();
+      });
+    });
+
+    card.querySelector("#btn-ew-area").addEventListener("click", (e) => {
+      e.stopPropagation();
+      const wn = ensureWrapupNote(dateStr);
+      if (!wn) return;
+      openAreaPortalForNote(e.currentTarget, wn, () => {
+        renderWrapupPills();
+        scheduleDaySave();
+      });
+    });
+
+    // Closing section: 4. Tomorrow's 3 MITs
+    card.appendChild(buildEveningWrapupTomorrowMitsBlock(dateStr));
+
+    root.appendChild(card);
+  }
+
+  // =========================================================================
   // 4. DAILY STICKY NOTES DESK & SHARED NOTE COMPONENT
   // =========================================================================
   function renderDailyDesk(root) {
@@ -1926,7 +2748,7 @@
       banner.className = "diary-migrate-banner";
       banner.innerHTML = `
         <div class="diary-migrate-banner-info">
-          <strong>📔 ${L("Phát hiện dữ liệu từ Nhật Ký Cảm Xúc (15. Diary)", "Found Existing Data from Emotion Diary (15. Diary)")}</strong>
+          <strong>${SVGS.journal} ${L("Phát hiện dữ liệu từ Nhật Ký Cảm Xúc (15. Diary)", "Found Existing Data from Emotion Diary (15. Diary)")}</strong>
           <span>${L(`Có ${mig.daily_days_count} ngày nhật ký (${mig.daily_notes_count} ghi chú) và ${mig.goals_candidates.length} mục tiêu năm sẵn sàng gộp an toàn.`, `${mig.daily_days_count} diary days (${mig.daily_notes_count} notes) and ${mig.goals_candidates.length} yearly goals ready for safe merge.`)}</span>
         </div>
         <div style="display:flex;gap:8px;align-items:center">
@@ -1942,15 +2764,28 @@
       root.appendChild(banner);
     }
 
-    const notes = state.dayBundle?.notes || [];
+    if (state.eveningWrapupOpen) {
+      renderEveningWrapupCard(root);
+    }
+
+    const wrapRef = getWrapupSourceRef(state.currentDate);
+    const allNotes = state.dayBundle?.notes || [];
+    const notes = state.eveningWrapupOpen
+      ? allNotes.filter((n) => n && n.source_ref !== wrapRef)
+      : allNotes;
+
     if (!notes.length) {
+      if (state.eveningWrapupOpen) return;
       const empty = document.createElement("div");
       empty.className = "notes-desk single-note";
       empty.innerHTML = `
         <div class="sticky-note" data-paper="cream" style="text-align:center;padding:42px 24px;align-items:center">
           <div style="font-size:17px;font-weight:700;margin-bottom:6px">${L("Trang giấy ngày này đang trống", "A fresh blank desk for this day")}</div>
           <p style="font-size:13.5px;color:var(--paper-ink-soft);max-width:420px;margin:0 0 16px">${L("Viết tự do bất kỳ điều gì đang trong đầu — không biểu mẫu, không áp lực.", "Write freely whatever is on your mind — no rigid forms, zero friction.")}<span class="kbd-hint"> ${L("(Bấm Alt + Q bất cứ lúc nào)", "(Press Alt + Q anytime)")}</span></p>
-          <button type="button" class="diary-btn primary" id="btn-empty-new-note">${SVGS.plus} ${L("Mở tờ giấy đầu tiên", "Start First Note")}</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
+            <button type="button" class="diary-btn primary" id="btn-empty-new-note">${SVGS.plus} ${L("Mở tờ giấy đầu tiên", "Start First Note")}</button>
+            <button type="button" class="diary-btn" id="btn-empty-wrapup">${SVGS.moon} ${L("Khép ngày & Chốt 3 MITs ngày mai", "Evening Wrap-up & Tomorrow's MITs")}</button>
+          </div>
         </div>
       `;
       empty.querySelector("#btn-empty-new-note").addEventListener("click", () => {
@@ -1958,6 +2793,10 @@
         if (!n) return;
         renderReflectionUI();
         setTimeout(() => focusLiteEditor(`[data-note-id="${n.id}"] .note-body-textarea`), 40);
+      });
+      empty.querySelector("#btn-empty-wrapup").addEventListener("click", () => {
+        state.eveningWrapupOpen = true;
+        renderReflectionUI();
       });
       root.appendChild(empty);
       return;
@@ -2025,9 +2864,10 @@
       <textarea class="note-body-textarea" placeholder="${note._goalPrompt || note.linked_goal_id ? L("Ghi lại cảm xúc, trở ngại hoặc bước tiến của bạn với mục tiêu này...", "Capture your feelings, obstacles, or progress on this goal...") : L("Viết tự do dòng suy nghĩ, cảm xúc hay điều đáng nhớ... (Dán ảnh Ctrl+V)", "Write freely about what happened, how you feel, or what matters... (Paste images Ctrl+V)")}">${esc(note.content_md || "")}</textarea>
 
       <div class="note-soft-prompts" aria-label="Soft writing prompts">
-        <button type="button" class="soft-prompt-chip" data-sp="\n\n**Cảm xúc & Suy nghĩ:** ">+ ${L("Cảm xúc & Suy nghĩ", "Feelings & Thoughts")}</button>
-        <button type="button" class="soft-prompt-chip" data-sp="\n\n**Nhu cầu / Giá trị bên dưới:** ">+ ${L("Nhu cầu / Giá trị bên dưới", "Underlying Need / Value")}</button>
-        <button type="button" class="soft-prompt-chip" data-sp="\n\n**Hành động nhỏ tiếp theo:** ">+ ${L("Hành động", "Next Action")}</button>
+        <button type="button" class="soft-prompt-chip" data-sp="\n\n**${esc(L("Cảm xúc & Suy nghĩ", "Feelings & Thoughts"))}:** ">+ ${L("Cảm xúc & Suy nghĩ", "Feelings & Thoughts")}</button>
+        <button type="button" class="soft-prompt-chip" data-sp="\n\n**${esc(L("Nhu cầu & Thông điệp bên dưới", "Underlying Need & Message"))}:** ">+ ${L("Nhu cầu & Thông điệp bên dưới", "Underlying Need & Message")}</button>
+        <button type="button" class="soft-prompt-chip" data-sp="\n\n**${esc(L("Điều có thể làm khác", "What I Could Do Differently"))}:** ">+ ${L("Điều có thể làm khác", "What I Could Do Differently")}</button>
+        <button type="button" class="soft-prompt-chip" data-sp="\n\n**${esc(L("Hành động tiếp theo", "Next Action"))}:** ">+ ${L("Hành động tiếp theo", "Next Action")}</button>
       </div>
 
       <div class="note-photo-strip ${note.images && note.images.length ? "" : "hidden"}">
@@ -2064,7 +2904,7 @@
         <div class="note-actions-row">
           <button type="button" class="note-chip-btn btn-pop-emo">${SVGS.heart} ${L("+ Cảm xúc", "+ Emotion")}</button>
           <button type="button" class="note-chip-btn btn-pop-area">${SVGS.compass} ${L("+ Lĩnh vực", "+ Area")}</button>
-          <button type="button" class="note-chip-btn btn-pop-goal">🎯 ${L("Mục tiêu", "Goal")}</button>
+          <button type="button" class="note-chip-btn btn-pop-goal">${SVGS.target} ${L("Mục tiêu", "Goal")}</button>
           <button type="button" class="note-chip-btn btn-toggle-lesson ${hasLessonBox ? "starred" : ""}">${hasLessonBox ? SVGS.starFill : SVGS.star} ${L("Bài học", "Lesson")}</button>
           <button type="button" class="note-chip-btn btn-open-taskbar">${SVGS.arrowUpRight} ${L("Tạo Task", "Task")}</button>
         </div>
@@ -2210,223 +3050,19 @@
     // 144-Word Mood Meter Popover
     card.querySelector(".btn-pop-emo").addEventListener("click", (e) => {
       e.stopPropagation();
-      let activeQ = (note.emotions && note.emotions[0]?.quadrant) || "green";
-      let activeTier = "all";
-      let searchQ = "";
-      let hoveredWord = null;
-
-      const tierMeta = [
-        { id: "mild",     vi: "Nhẹ",        en: "Mild" },
-        { id: "moderate", vi: "Rõ nét",     en: "Moderate" },
-        { id: "intense",  vi: "Sâu / Mạnh", en: "Intense" }
-      ];
-      const quadObj = (qId) => MOOD_QUADRANTS.find((q) => q.id === qId) || MOOD_QUADRANTS[3];
-
-      const updateDefBar = (box, word) => {
-        const defEl = box.querySelector("#mm-def-bar");
-        if (!defEl) return;
-        if (word && emoHint(word)) {
-          defEl.innerHTML = `<span class="mm-dot" data-q="${esc(word.quadrant || "green")}"></span><span><strong>${esc(emoLabel(word))}:</strong> ${esc(emoHint(word))}</span>`;
-        } else {
-          defEl.innerHTML = `<span style="color:var(--text-muted)">${L("Chạm hoặc di chuột lên một từ cảm xúc để xem giải nghĩa nhanh.", "Hover or tap any emotion word to see its brief nuance.")}</span>`;
-        }
-      };
-
-      const renderMoodPop = (box, reposition) => {
-        const wordsPool = allMoodWords();
-        const selIds = new Set((note.emotions || []).map((em) => em.id));
-        const qNorm = normSearch(searchQ);
-        const isSearching = qNorm.length > 0;
-
-        let listHtml = "";
-        if (isSearching) {
-          const matches = wordsPool.filter((w) =>
-            normSearch(w.label_vi).includes(qNorm) ||
-            normSearch(w.label_en).includes(qNorm) ||
-            normSearch(w.hint_vi).includes(qNorm) ||
-            normSearch(w.hint_en).includes(qNorm)
-          );
-          const hasExact = wordsPool.some((w) => normSearch(w.label_vi) === qNorm || normSearch(w.label_en) === qNorm);
-          if (matches.length) {
-            listHtml = `<div class="emo-pop-wrap">${matches.map((w) => `
-              <button type="button" class="mm-word-chip ${selIds.has(w.id) ? "selected" : ""}" data-q="${esc(w.quadrant)}" data-toggle-mm="${esc(w.id)}">
-                <span class="mm-dot" data-q="${esc(w.quadrant)}"></span>
-                <span>${esc(emoLabel(w))}</span>
-              </button>
-            `).join("")}</div>`;
-          } else {
-            listHtml = `<div style="font-size:12px;color:var(--text-muted);padding:6px 2px">${L("Không thấy từ khớp trong bộ 144 cảm xúc.", "No matching word in the 144 preset list.")}</div>`;
-          }
-          if (!hasExact) {
-            const qName = isEn() ? quadObj(activeQ).en : quadObj(activeQ).vi;
-            listHtml += `<button type="button" class="mm-add-custom-btn" id="mm-add-custom-btn"><span class="mm-dot" data-q="${esc(activeQ)}"></span> ${esc(L(`+ Thêm "${searchQ.trim()}" vào ${qName}`, `+ Add "${searchQ.trim()}" to ${qName}`))}</button>`;
-          }
-        } else {
-          const quadWords = wordsPool.filter((w) => w.quadrant === activeQ);
-          const tiersToShow = activeTier === "all" ? tierMeta : tierMeta.filter((t) => t.id === activeTier);
-          listHtml = tiersToShow.map((t) => {
-            const tw = quadWords.filter((w) => (w.tier || "moderate") === t.id);
-            if (!tw.length) return "";
-            return `
-              <div>
-                <div class="mm-tier-lbl">${esc(isEn() ? t.en : t.vi)} · ${tw.length}</div>
-                <div class="emo-pop-wrap">
-                  ${tw.map((w) => `
-                    <button type="button" class="mm-word-chip ${selIds.has(w.id) ? "selected" : ""}" data-q="${esc(w.quadrant)}" data-toggle-mm="${esc(w.id)}">
-                      <span class="mm-dot" data-q="${esc(w.quadrant)}"></span>
-                      <span>${esc(emoLabel(w))}</span>
-                    </button>
-                  `).join("")}
-                </div>
-              </div>
-            `;
-          }).join("");
-        }
-
-        const qTotal = wordsPool.filter((w) => w.quadrant === activeQ).length;
-        const tierLbl = (tid) => {
-          if (tid === "all") return L(`Tất cả (${qTotal})`, `All (${qTotal})`);
-          if (tid === "mild") return L("Nhẹ", "Mild");
-          if (tid === "moderate") return L("Rõ", "Mod");
-          return L("Mạnh", "Deep");
-        };
-
-        box.innerHTML = `
-          <div class="mm-search-wrap">
-            <input type="text" class="mm-quick-input" id="mm-search-add-inp" placeholder="${L("Tìm trong 144 cảm xúc (không dấu VI/EN)...", "Search 144 emotions (VI/EN)...")}" value="${esc(searchQ)}" />
-            ${isSearching ? `<button type="button" class="note-icon-btn" id="mm-clear-search" title="${L("Xóa tìm kiếm", "Clear")}">${SVGS.close}</button>` : ""}
-          </div>
-          ${isSearching ? "" : `
-            <div class="mm-matrix">
-              ${MOOD_QUADRANTS.map((q) => `
-                <button type="button" class="mm-quad-btn ${activeQ === q.id ? "active" : ""}" data-q="${q.id}" data-pick-q="${q.id}">
-                  <span class="mm-quad-title"><span class="mm-dot" data-q="${q.id}"></span>${esc(isEn() ? q.en : q.vi)}</span>
-                  <span class="mm-quad-sub">${esc(isEn() ? q.subEn : q.subVi)}</span>
-                </button>
-              `).join("")}
-            </div>
-            <div class="mm-tier-filter" role="tablist">
-              ${["all", "mild", "moderate", "intense"].map((tid) => `
-                <button type="button" class="mm-tier-btn ${activeTier === tid ? "active" : ""}" data-pick-tier="${tid}">${esc(tierLbl(tid))}</button>
-              `).join("")}
-            </div>
-          `}
-          <div class="mm-words-scroll">${listHtml}</div>
-          <div class="mm-def-bar" id="mm-def-bar"></div>
-        `;
-        updateDefBar(box, hoveredWord);
-
-        box.querySelectorAll("[data-pick-q]").forEach((btn) => btn.addEventListener("click", (ev) => {
-          ev.stopPropagation();
-          activeQ = btn.dataset.pickQ;
-          activeTier = "all";
-          hoveredWord = null;
-          renderMoodPop(box, reposition);
-        }));
-        box.querySelectorAll("[data-pick-tier]").forEach((btn) => btn.addEventListener("click", (ev) => {
-          ev.stopPropagation();
-          activeTier = btn.dataset.pickTier;
-          renderMoodPop(box, reposition);
-        }));
-        box.querySelectorAll("[data-toggle-mm]").forEach((btn) => {
-          const wid = btn.dataset.toggleMm;
-          const wordObj = allMoodWords().find((x) => x.id === wid);
-          btn.addEventListener("mouseenter", () => { hoveredWord = wordObj; updateDefBar(box, wordObj); });
-          btn.addEventListener("focus", () => { hoveredWord = wordObj; updateDefBar(box, wordObj); });
-          btn.addEventListener("click", (ev) => {
-            ev.stopPropagation();
-            hoveredWord = wordObj;
-            note.emotions = note.emotions || [];
-            const idx = note.emotions.findIndex((x) => x.id === wid);
-            if (idx >= 0) note.emotions.splice(idx, 1);
-            else if (wordObj) {
-              note.emotions.push({
-                id: wordObj.id,
-                label: wordObj.label_vi,
-                label_vi: wordObj.label_vi,
-                label_en: wordObj.label_en,
-                quadrant: wordObj.quadrant
-              });
-            }
-            renderMoodPop(box, reposition);
-            refreshCardFooterOnly(card, note);
-            persistChange();
-          });
-        });
-
-        const inp = box.querySelector("#mm-search-add-inp");
-        inp?.addEventListener("input", () => {
-          searchQ = inp.value;
-          hoveredWord = null;
-          renderMoodPop(box, reposition);
-          const ni = box.querySelector("#mm-search-add-inp");
-          if (ni) { ni.focus(); ni.setSelectionRange(ni.value.length, ni.value.length); }
-        });
-        box.querySelector("#mm-clear-search")?.addEventListener("click", (ev) => {
-          ev.stopPropagation();
-          searchQ = "";
-          renderMoodPop(box, reposition);
-          box.querySelector("#mm-search-add-inp")?.focus();
-        });
-        box.querySelector("#mm-add-custom-btn")?.addEventListener("click", async (ev) => {
-          ev.stopPropagation();
-          const txt = searchQ.trim();
-          if (!txt) return;
-          try {
-            const created = await diaryApi("/api/diary/custom-emotions", {
-              method: "POST",
-              body: JSON.stringify({ label: txt, quadrant: activeQ, tier: "moderate" })
-            });
-            state.customEmotions.push(created);
-            note.emotions = note.emotions || [];
-            note.emotions.push({
-              id: created.id,
-              label: created.label_vi,
-              label_vi: created.label_vi,
-              label_en: created.label_en,
-              quadrant: created.quadrant
-            });
-            searchQ = "";
-            hoveredWord = created;
-            renderMoodPop(box, reposition);
-            refreshCardFooterOnly(card, note);
-            persistChange();
-          } catch (err) {
-            showToast(err.message, true);
-          }
-        });
-
-        if (typeof reposition === "function") requestAnimationFrame(reposition);
-      };
-      openPortal(e.currentTarget, renderMoodPop, { isMoodPopover: true });
+      openMoodMeterPortalForNote(e.currentTarget, note, () => {
+        refreshCardFooterOnly(card, note);
+        persistChange();
+      });
     });
 
     // Life Area Picker Popover
     card.querySelector(".btn-pop-area").addEventListener("click", (e) => {
       e.stopPropagation();
-      const renderAreaPop = (box) => {
-        const curAreas = getLifeAreas();
-        box.innerHTML = `<div class="emo-pop-lbl">${L("Gắn lĩnh vực", "Tag Life Areas")}</div><div class="emo-pop-wrap">${curAreas.map((a) => {
-          const sel = (note.area_ids || []).includes(a.id);
-          return `<button type="button" class="emo-pop-pill ${sel ? "selected" : ""}" data-pa="${esc(a.id)}">${esc(a.icon)} ${esc(a.name)}</button>`;
-        }).join("")}</div><div class="emo-pop-footer"><button type="button" class="emo-pop-manage-btn" data-manage-areas>⚙ ${L("Quản lý lĩnh vực...", "Manage areas...")}</button></div>`;
-        box.querySelectorAll("[data-pa]").forEach((b) => b.addEventListener("click", (ev) => {
-          ev.stopPropagation();
-          const id = b.dataset.pa;
-          note.area_ids = note.area_ids || [];
-          const i = note.area_ids.indexOf(id);
-          if (i >= 0) note.area_ids.splice(i, 1); else note.area_ids.push(id);
-          renderAreaPop(box);
-          refreshCardFooterOnly(card, note);
-          persistChange();
-        }));
-        box.querySelector("[data-manage-areas]")?.addEventListener("click", (ev) => {
-          ev.stopPropagation();
-          closePortal();
-          bridge()?.openLifeAreasModal?.();
-        });
-      };
-      openPortal(e.currentTarget, renderAreaPop);
+      openAreaPortalForNote(e.currentTarget, note, () => {
+        refreshCardFooterOnly(card, note);
+        persistChange();
+      });
     });
 
     // Goal Picker Popover + Linked Goal Pill interactions
@@ -2922,6 +3558,11 @@
           setTimeout(() => focusLiteEditor(`[data-note-id="${n.id}"] .note-body-textarea`), 50);
         }
         showToast(L("⌨ Alt + Q → Tờ ghi chú mới", "⌨ Alt + Q → New Sticky Note"));
+      } else if (k === "e") {
+        e.preventDefault();
+        const targetDate = state.mode === "reflect" && state.reflectView === "daily" ? state.currentDate : TODAY;
+        await openEveningWrapup(targetDate);
+        showToast(L("⌨ Alt + E → Khép ngày & Chốt 3 MITs ngày mai", "⌨ Alt + E → Evening Wrap-up & Tomorrow's MITs"));
       }
     }
   });
@@ -2949,6 +3590,7 @@
         if (!t || typeof t.closest !== "function") return false;
         return Boolean(
           t.closest("#btn-myday-reflect-chip") ||
+          t.closest("#btn-myday-wrapup-chip") ||
           t.closest("#sidebar-mode-switcher") ||
           t.closest("#weekly-focus-sug-block")
         );
@@ -3005,6 +3647,12 @@
 
   window.addEventListener("personalos:auth-changed", () => {
     syncSettingsMigrateLabels();
+  });
+
+  window.addEventListener("localtodo:mits-changed", () => {
+    if (state.mode === "reflect" && state.reflectView === "daily") {
+      refreshEveningWrapupMitsOnly();
+    }
   });
 
   window.DiaryShared = {
@@ -3066,6 +3714,8 @@
       state.currentDate = dateStr || TODAY;
       await setWorkspaceMode("reflect", "daily");
     },
+    openEveningWrapup,
+    isEditingDiary: () => Boolean(state.saveTimer || state.dirtyDate || state.isSaving),
     switchToGoalsVisionYear: async (year) => {
       await setWorkspaceMode("work", null, { skipAutoNav: true });
       bridge()?.openGoalsVisionYear?.(year);

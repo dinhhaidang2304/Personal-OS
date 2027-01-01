@@ -65,7 +65,17 @@
     panelList: `<svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="14" height="13" rx="2"/><path d="M7 7.5h6M7 10.5h6M7 13.5h4"/></svg>`,
     calSmall: `<svg class="ui-svg tg-svg-mini" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.2" y="3.2" width="11.6" height="10.4" rx="1.8"/><path d="M2.2 6.5h11.6M5.4 1.8v2.4M10.6 1.8v2.4"/></svg>`,
     checkMark: `<svg class="ui-svg tg-check-svg" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.3L5.7 10l5.3-5.8"/></svg>`,
-    tagFilter: `<svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h3v7h-3M15.5 6.5h-3v7h3M3.5 16.5L16.5 3.5"/></svg>`
+    tagFilter: `<svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h3v7h-3M15.5 6.5h-3v7h3M3.5 16.5L16.5 3.5"/></svg>`,
+    trophy: `<svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h8v4.2a4 4 0 01-8 0V3.5z"/><path d="M6 5H3.5v1.6a2.5 2.5 0 002.5 2.5M14 5h2.5v1.6a2.5 2.5 0 01-2.5 2.5"/><path d="M10 11.7v3.8M7.2 15.5h5.6"/></svg>`,
+    sliders: `<svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 6h3.5M11 6h5.5M3.5 14h6.5M14 14h2.5"/><circle cx="9" cy="6" r="1.8"/><circle cx="12" cy="14" r="1.8"/></svg>`,
+    inbox: `<svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 11.5L5.2 4.5h9.6l2 7v4a1.4 1.4 0 01-1.4 1.4H4.6a1.4 1.4 0 01-1.4-1.4v-4z"/><path d="M3.2 11.5h4l1.3 2h3l1.3-2h4"/></svg>`,
+    mirror: `<svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="10" cy="9.2" rx="5.2" ry="6.2"/><path d="M8 6.8l2.6-2.4M7.6 10.2l4.4-4M7.2 17h5.6M10 15.4V17"/></svg>`,
+    compass: `<svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><polygon points="12.8,7.2 11.2,11.2 7.2,12.8 8.8,8.8"/></svg>`,
+    shield: `<svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.8l5.8 2.4v4.4c0 3.7-2.4 6.4-5.8 7.6-3.4-1.2-5.8-3.9-5.8-7.6V5.2L10 2.8z"/></svg>`,
+    moon: `<svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15.8 12.6A6.5 6.5 0 017.4 4.2a6.6 6.6 0 108.4 8.4z"/></svg>`,
+    sprout: `<svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 16.8V9.2"/><path d="M10 9.6C10 6.2 7.2 4 3.8 4c0 3.4 2.2 5.6 6.2 5.6z"/><path d="M10 11.4c0-3 2.5-5.2 6.2-5.2 0 3.2-2.2 5.2-6.2 5.2z"/></svg>`,
+    journal: `<svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 3.2h9.6a1.4 1.4 0 011.4 1.4v10.8a1.4 1.4 0 01-1.4 1.4H5.2a1.4 1.4 0 01-1.4-1.4V4.6a1.4 1.4 0 011.4-1.4z"/><path d="M7.2 3.2v13.6M9.8 7.2h3.8M9.8 10.4h3.8"/></svg>`,
+    pin: `<svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12.4 3.6l4 4-2.2 2.2.8 3.6-2.4-1.2-3.4 3.4-1.2-1.2 3.4-3.4-1.2-2.4 3.6.8z"/><path d="M6.8 13.2L3.5 16.5"/></svg>`
   };
 
   const GOAL_ICONS = ["🎯", "🚀", "🏃", "💪", "💰", "📚", "🧠", "💼", "🌱", "🧘", "🎨", "✈️", "🏡", "⭐", "🔥", "🏆"];
@@ -74,6 +84,21 @@
   function setTrustedSvg(el, iconKey) {
     if (!el) return;
     el.innerHTML = ICONS[iconKey] || "";
+  }
+
+  function setIconLabel(el, iconKey, text) {
+    if (!el) return;
+    el.textContent = "";
+    if (iconKey && ICONS[iconKey]) {
+      const wrap = document.createElement("span");
+      wrap.className = "ui-inline-ic";
+      wrap.setAttribute("aria-hidden", "true");
+      wrap.innerHTML = ICONS[iconKey];
+      el.appendChild(wrap);
+    }
+    if (text) {
+      el.appendChild(document.createTextNode(text));
+    }
   }
 
   const BACKGROUND_PRESETS = [
@@ -223,6 +248,8 @@
     calSideRailScrollTop: 0,
     mobileCalFilterOpen: false,
     calSideRailCollapsed: localStorage.getItem("localTodo.calSideRailCollapsed") === "true",
+    mitFocusMode: localStorage.getItem("personalOS.mitFocusMode") === "1",
+    triageOpen: false,
     calHideListPrefix: localStorage.getItem("localTodo.calHideListPrefix") === "true",
     externalCalendars: [],
     externalEvents: [],
@@ -434,6 +461,9 @@
     detailMyDayBtn: $("detail-myday-btn"),
     detailMyDayLabel: $("detail-myday-label"),
     detailMyDayRemove: $("detail-myday-remove"),
+    detailMitBtn: $("detail-mit-btn"),
+    detailMitLabel: $("detail-mit-label"),
+    detailMitRemove: $("detail-mit-remove"),
 
     detailStartLabel: $("detail-start-label"),
     detailStartBtn: $("detail-start-btn"),
@@ -525,6 +555,7 @@
     settingsStyleDesc: $("settings-style-desc"),
     segStyleFluent: $("seg-style-fluent"),
     segStyleMaterial: $("seg-style-material"),
+    segStyleGlass: $("seg-style-glass"),
     settingsThemeLabel: $("settings-theme-label"),
     segThemeLight: $("seg-theme-light"),
     segThemeDark: $("seg-theme-dark"),
@@ -989,14 +1020,21 @@
       ? window.MyDay.getMyDayMembership(task, today, hiddenSet)
       : { bucket: task.my_day_date === today ? "today" : null };
 
-    if (membership.bucket === "today") {
+    if (membership.bucket === "today" || membership.bucket === "mit") {
       const wasAutoScheduled = Boolean(window.MyDay && window.MyDay.isAutoScheduledToday(task, today));
       const hadMyDayDate = task.my_day_date === today;
+      const wasMit = task.mit_date === today;
       if (wasAutoScheduled) {
         addMyDayHidden(task.id, today);
       }
-      if (hadMyDayDate) {
-        await updateTask(task.id, { my_day_date: null });
+      if (hadMyDayDate || wasMit) {
+        const patch = {};
+        if (hadMyDayDate) patch.my_day_date = null;
+        if (wasMit) {
+          patch.mit_date = null;
+          patch.mit_rank = null;
+        }
+        await updateTask(task.id, patch);
       } else {
         renderAll();
       }
@@ -1844,7 +1882,56 @@
     return state.tasks.find((tItem) => tItem.id === id) || null;
   }
 
+  function getArchivedListIdsSet() {
+    const out = new Set();
+    for (const l of state.lists || []) {
+      if (l && l.archived) out.add(l.id);
+    }
+    return out;
+  }
+
+  function getTriagedTaskIdsSet() {
+    try {
+      const raw = localStorage.getItem("personalOS.triagedTaskIds");
+      const arr = raw ? JSON.parse(raw) : [];
+      return new Set(Array.isArray(arr) ? arr.map(String) : []);
+    } catch (_) {
+      return new Set();
+    }
+  }
+
+  function addTriagedTaskId(taskId) {
+    if (!taskId) return;
+    const set = getTriagedTaskIdsSet();
+    set.add(String(taskId));
+    try {
+      localStorage.setItem("personalOS.triagedTaskIds", JSON.stringify(Array.from(set).slice(-500)));
+    } catch (_) {}
+  }
+
+  function getYearVisionForDate(dateIso) {
+    const yr = String(dateIso || todayISO()).slice(0, 4);
+    return (state.yearVisions && state.yearVisions[yr]) || null;
+  }
+
+  function syncLocalMitSlotConflict(updated) {
+    if (!updated || !updated.mit_date || !updated.mit_rank) return;
+    for (const tItem of state.tasks) {
+      if (
+        tItem &&
+        tItem.id !== updated.id &&
+        tItem.mit_date === updated.mit_date &&
+        Number(tItem.mit_rank) === Number(updated.mit_rank)
+      ) {
+        tItem.mit_date = null;
+        tItem.mit_rank = null;
+      }
+    }
+  }
+
   function upsertTaskInState(updated) {
+    if (!updated) return;
+    syncLocalMitSlotConflict(updated);
     const idx = state.tasks.findIndex((tItem) => tItem.id === updated.id);
     if (idx === -1) state.tasks.unshift(updated);
     else state.tasks[idx] = updated;
@@ -1871,6 +1958,13 @@
     els.navLabelTasks.textContent = t("smartTasks");
     if (els.navLabelWeeklyReport) els.navLabelWeeklyReport.textContent = t("smartWeeklyReport");
     if (els.navLabelGoals) els.navLabelGoals.textContent = t("smartGoals");
+    const compassBtn = $("btn-life-compass");
+    const compassLbl = $("life-compass-btn-lbl");
+    if (compassBtn) {
+      compassBtn.title = t("lcCompassBtnTitle");
+      compassBtn.setAttribute("aria-label", t("lcCompassBtnTitle"));
+    }
+    if (compassLbl) compassLbl.textContent = t("lcCompassBtnLabel");
     els.newListInput.placeholder = t("newListPlaceholder");
     els.newFolderInput.placeholder = t("newFolderPlaceholder");
     els.btnNewFolder.title = t("newFolderTitle");
@@ -1932,7 +2026,7 @@
     if ($("filter-due-no_date")) $("filter-due-no_date").textContent = t("filterDueNoDate");
     if ($("filter-flag-important")) $("filter-flag-important").textContent = t("filterFlagImportant");
     if ($("filter-flag-recurring")) $("filter-flag-recurring").textContent = t("filterFlagRecurring");
-    if ($("filter-flag-has_deadline")) $("filter-flag-has_deadline").textContent = t("filterFlagDeadline");
+    if ($("filter-flag-has_deadline")) setIconLabel($("filter-flag-has_deadline"), "target", t("filterFlagDeadline"));
 
     if ($("group-opt-none")) $("group-opt-none").textContent = t("groupNone");
     if ($("group-opt-priority")) $("group-opt-priority").textContent = t("groupPriority");
@@ -2030,6 +2124,9 @@
     if ($("ext-cal-tb-step-3")) $("ext-cal-tb-step-3").innerHTML = t("extCalTbGuideStep3");
     if ($("static-tour-btn-label")) $("static-tour-btn-label").textContent = t("staticTourBtn");
     if ($("btn-static-tour")) $("btn-static-tour").title = t("staticTourBtn");
+    if ($("settings-guide-title")) $("settings-guide-title").textContent = t("settingsLifeOsGuideTitle");
+    if ($("settings-guide-desc")) $("settings-guide-desc").textContent = t("settingsLifeOsGuideDesc");
+    if ($("btn-settings-life-os-guide")) setIconLabel($("btn-settings-life-os-guide"), "compass", t("settingsLifeOsGuideBtn"));
 
     els.detailDurationLabel.textContent = t("durationLabel");
     els.durOptM.textContent = t("unitMin");
@@ -2070,6 +2167,7 @@
     if (els.settingsStyleDesc) els.settingsStyleDesc.textContent = t("designStyleDesc");
     if (els.segStyleFluent) els.segStyleFluent.textContent = t("designStyleFluent");
     if (els.segStyleMaterial) els.segStyleMaterial.textContent = t("designStyleMaterial");
+    if (els.segStyleGlass) els.segStyleGlass.textContent = t("designStyleGlass");
     els.settingsThemeLabel.textContent = t("themeLabel");
     els.segThemeLightText.textContent = t("themeLight");
     els.segThemeDarkText.textContent = t("themeDark");
@@ -2140,6 +2238,7 @@
   function renderSettingsControls() {
     if (els.segStyleFluent) els.segStyleFluent.classList.toggle("active", state.designStyle === "fluent");
     if (els.segStyleMaterial) els.segStyleMaterial.classList.toggle("active", state.designStyle === "material");
+    if (els.segStyleGlass) els.segStyleGlass.classList.toggle("active", state.designStyle === "glass");
     els.segThemeLight.classList.toggle("active", state.theme === "light");
     els.segThemeDark.classList.toggle("active", state.theme === "dark");
     if (els.segThemeAuto) els.segThemeAuto.classList.toggle("active", state.theme === "auto");
@@ -2244,13 +2343,15 @@
     const metaTheme = document.getElementById("meta-theme-color") || document.querySelector('meta[name="theme-color"]');
     if (!metaTheme) return;
     const isDarkTheme = document.body.dataset.theme === "dark";
-    const isMaterial = document.body.dataset.style === "material";
+    const styleName = document.body.dataset.style || "material";
+    const isMaterial = styleName === "material";
+    const isGlass = styleName === "glass";
     const isReflect = document.body.classList.contains("reflection-mode");
     const hasCustomBg = Boolean(els.mainArea && els.mainArea.classList.contains("has-custom-bg"));
     let color = isDarkTheme
-      ? (isMaterial ? "#111318" : "#1d1d1f")
-      : (isMaterial ? "#f7f9fc" : "#f3f3f3");
-    if (hasCustomBg && !isReflect) {
+      ? (isGlass ? "#0d1320" : isMaterial ? "#111318" : "#1d1d1f")
+      : (isGlass ? "#eef3fa" : isMaterial ? "#f7f9fc" : "#f3f3f3");
+    if (hasCustomBg && (!isReflect || isGlass)) {
       const bgId = getCurrentBackgroundId();
       if (bgId && PRESET_THEME_COLORS[bgId]) {
         color = PRESET_THEME_COLORS[bgId];
@@ -2267,10 +2368,13 @@
     if (css) {
       els.mainArea.classList.add("has-custom-bg");
       els.mainArea.style.backgroundImage = css;
+      document.body.style.setProperty("--app-ambient-bg", css);
     } else {
       els.mainArea.classList.remove("has-custom-bg");
       els.mainArea.style.backgroundImage = "";
+      document.body.style.removeProperty("--app-ambient-bg");
     }
+    document.body.classList.toggle("has-ambient-wallpaper", Boolean(css));
     updateMobileThemeColor();
   }
 
@@ -3608,7 +3712,7 @@
         ? new Date().toLocaleDateString(state.lang === "vi" ? "vi-VN" : "en-US", { weekday: "short", day: "numeric", month: "numeric" })
         : I18n.formatHeaderToday(state.lang)];
       if (window.MyDay) {
-        const summary = window.MyDay.computeMyDaySummary(state.tasks, today, getMyDayHiddenSet(today));
+        const summary = window.MyDay.computeMyDaySummary(state.tasks, today, getMyDayHiddenSet(today), getArchivedListIdsSet());
         if (summary.activeCount > 0) subParts.push(t("myDayTasksCount", summary.activeCount));
         if (!isMobile && summary.totalMinutes > 0) subParts.push(`~${I18n.formatDuration(summary.totalMinutes, state.lang)}`);
       }
@@ -4039,7 +4143,21 @@
       toggleTaskImportant(task);
     });
 
-    row.append(checkBtn, content, starBtn);
+    if (state.activeView === "my-day" && !task.completed && task.mit_date !== todayISO()) {
+      const mitQuickBtn = document.createElement("button");
+      mitQuickBtn.type = "button";
+      mitQuickBtn.className = "task-row-mit-btn";
+      setTrustedSvg(mitQuickBtn, "target");
+      mitQuickBtn.title = t("mitSetBtn");
+      mitQuickBtn.setAttribute("aria-label", t("mitSetBtn"));
+      mitQuickBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openMitReplaceOrAssign(task, mitQuickBtn, todayISO());
+      });
+      row.append(checkBtn, content, mitQuickBtn, starBtn);
+    } else {
+      row.append(checkBtn, content, starBtn);
+    }
     row.addEventListener("click", () => selectTask(task.id));
     row.addEventListener("contextmenu", (e) => {
       e.preventDefault();
@@ -4322,6 +4440,20 @@
   }
 
   function renderListView(filtered, unfilteredCount = filtered.length) {
+    const groupBy = getGroupBy();
+    const filterStatus = getFilterBy().status || "all";
+    const isMyDayTwoTier =
+      state.activeView === "my-day" &&
+      !state.searchQuery.trim() &&
+      groupBy === "none" &&
+      !hasActiveFilter() &&
+      Boolean(window.MyDay);
+
+    if (isMyDayTwoTier) {
+      renderMyDayTwoTierView(filtered);
+      return;
+    }
+
     const incomplete = sortTasks(filtered.filter((task) => !task.completed));
     const completed = sortTasks(filtered.filter((task) => task.completed));
 
@@ -4333,9 +4465,6 @@
       }
       return;
     }
-
-    const groupBy = getGroupBy();
-    const filterStatus = getFilterBy().status || "all";
 
     if (groupBy !== "none") {
       const groupAll = groupBy === "status" || filterStatus === "completed";
@@ -4515,6 +4644,841 @@
           }
         )
       );
+    }
+  }
+
+  // -------------------------------------------------------------------------
+  // 2-Tier My Day View: Tier 1 (3 MITs) + Triage Strip + Tier 2 (Operations)
+  // -------------------------------------------------------------------------
+  let mitPopoverEl = null;
+
+  function closeMitPopover() {
+    if (mitPopoverEl) {
+      mitPopoverEl.remove();
+      mitPopoverEl = null;
+    }
+  }
+
+  function mountFloatingMitPopover(anchorEl, className = "mit-picker-popover") {
+    closeMitPopover();
+    const pop = document.createElement("div");
+    pop.className = `popover ${className}`;
+    pop.setAttribute("role", "dialog");
+    pop.addEventListener("click", (e) => e.stopPropagation());
+    document.body.appendChild(pop);
+    mitPopoverEl = pop;
+
+    const positionNow = () => {
+      if (!mitPopoverEl) return;
+      const rect = anchorEl ? anchorEl.getBoundingClientRect() : { left: window.innerWidth / 2 - 160, bottom: 120, top: 120, right: window.innerWidth / 2 + 160 };
+      const mRect = pop.getBoundingClientRect();
+      const pad = 10;
+      let left = Math.max(pad, Math.min(rect.left, window.innerWidth - mRect.width - pad));
+      let top = rect.bottom + 6;
+      if (top + mRect.height > window.innerHeight - pad) {
+        const above = rect.top - mRect.height - 6;
+        top = above >= pad ? above : Math.max(pad, window.innerHeight - mRect.height - pad);
+      }
+      pop.style.left = `${left}px`;
+      pop.style.top = `${top}px`;
+    };
+
+    return { pop, positionNow };
+  }
+
+  async function assignTaskToMitSlot(taskId, dateIso, rank, opts = {}) {
+    const task = getTaskById(taskId);
+    if (!task) return null;
+    const targetRank = Number(rank);
+    if (![1, 2, 3].includes(targetRank)) return null;
+    const slots = window.MyDay.getMitSlotsForDate(state.tasks, dateIso, getArchivedListIdsSet());
+    const displaced = slots[targetRank - 1]?.task || null;
+    const prevSameDayRank = task.mit_date === dateIso ? Number(task.mit_rank) : null;
+
+    removeMyDayHidden(task.id, dateIso);
+    removeSuggestionDismissed(task.id, dateIso);
+
+    const updated = await updateTask(task.id, {
+      mit_date: dateIso,
+      mit_rank: targetRank,
+      my_day_date: dateIso
+    });
+    if (!updated) return null;
+
+    if (displaced && displaced.id !== task.id) {
+      if (opts.swap && prevSameDayRank && prevSameDayRank !== targetRank) {
+        await updateTask(displaced.id, {
+          mit_date: dateIso,
+          mit_rank: prevSameDayRank,
+          my_day_date: dateIso
+        });
+      } else if (displaced.my_day_date !== dateIso) {
+        await updateTask(displaced.id, {
+          mit_date: null,
+          mit_rank: null,
+          my_day_date: dateIso
+        });
+      }
+    }
+
+    if (typeof opts.onDone === "function") opts.onDone(updated);
+    window.dispatchEvent(new CustomEvent("localtodo:mits-changed", { detail: { dateIso } }));
+    return updated;
+  }
+
+  async function removeTaskFromMit(taskId, dateIso = todayISO(), opts = {}) {
+    const task = getTaskById(taskId);
+    if (!task) return null;
+    const patch = { mit_date: null, mit_rank: null };
+    if (opts.keepInMyDay !== false && dateIso) {
+      patch.my_day_date = dateIso;
+    }
+    const updated = await updateTask(task.id, patch);
+    if (updated) {
+      if (typeof opts.onDone === "function") opts.onDone(updated);
+      window.dispatchEvent(new CustomEvent("localtodo:mits-changed", { detail: { dateIso } }));
+    }
+    return updated;
+  }
+
+  function openMitSlotSwitchPopover(task, anchorEl, dateIso, onDone) {
+    closeAllPopovers();
+    const { pop, positionNow } = mountFloatingMitPopover(anchorEl, "mit-slot-switch-popover");
+    const slots = window.MyDay.getMitSlotsForDate(state.tasks, dateIso, getArchivedListIdsSet());
+
+    const hdr = document.createElement("div");
+    hdr.className = "ctx-section-label";
+    hdr.textContent = t("mitSwitchSlotTitle");
+    pop.appendChild(hdr);
+
+    for (const s of slots) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      const isCur = s.task && s.task.id === task.id;
+      btn.className = "popover-item mit-slot-opt-btn" + (isCur ? " active" : "");
+      const badge = document.createElement("span");
+      badge.className = "mit-rank-pill";
+      badge.textContent = String(s.rank);
+      const lbl = document.createElement("span");
+      lbl.className = "mit-slot-opt-text";
+      lbl.textContent = isCur
+        ? t("mitCurrentSlotLabel", s.rank)
+        : s.task
+          ? t("mitSwapWithLabel", s.rank, s.task.title)
+          : t("mitMoveToSlotLabel", s.rank);
+      btn.append(badge, lbl);
+      btn.disabled = isCur;
+      btn.addEventListener("click", async (e) => {
+        e.stopPropagation();
+        closeMitPopover();
+        await assignTaskToMitSlot(task.id, dateIso, s.rank, { swap: true, onDone });
+      });
+      pop.appendChild(btn);
+    }
+
+    const div = document.createElement("div");
+    div.className = "popover-divider";
+    pop.appendChild(div);
+
+    const rmBtn = document.createElement("button");
+    rmBtn.type = "button";
+    rmBtn.className = "popover-item danger";
+    rmBtn.textContent = `× ${t("mitRemoveBtn")}`;
+    rmBtn.addEventListener("click", async (e) => {
+      e.stopPropagation();
+      closeMitPopover();
+      await removeTaskFromMit(task.id, dateIso, { onDone });
+      showToast(t("mitRemovedToast"));
+    });
+    pop.appendChild(rmBtn);
+    positionNow();
+  }
+
+  function openMitReplaceOrAssign(task, anchorEl, dateIso = todayISO(), opts = {}) {
+    if (!task || !window.MyDay) return;
+    if (task.mit_date === dateIso) {
+      openMitSlotSwitchPopover(task, anchorEl, dateIso, opts.onDone);
+      return;
+    }
+    const slots = window.MyDay.getMitSlotsForDate(state.tasks, dateIso, getArchivedListIdsSet());
+    const emptySlot = slots.find((s) => !s.task);
+    if (emptySlot) {
+      assignTaskToMitSlot(task.id, dateIso, emptySlot.rank, { onDone: opts.onDone }).then((res) => {
+        if (res) showToast(t("mitPinnedToast", emptySlot.rank));
+      });
+      return;
+    }
+
+    closeAllPopovers();
+    const { pop, positionNow } = mountFloatingMitPopover(anchorEl, "mit-replace-popover");
+
+    const hdr = document.createElement("div");
+    hdr.className = "ctx-section-label";
+    hdr.textContent = t("mitReplacePrompt");
+    pop.appendChild(hdr);
+
+    for (const s of slots) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "popover-item mit-slot-opt-btn";
+      const badge = document.createElement("span");
+      badge.className = "mit-rank-pill";
+      badge.textContent = String(s.rank);
+      const lbl = document.createElement("span");
+      lbl.className = "mit-slot-opt-text";
+      lbl.textContent = s.task ? `${t("mitReplaceSlotPrefix", s.rank)}: ${s.task.title}` : `MIT #${s.rank}`;
+      btn.append(badge, lbl);
+      btn.addEventListener("click", async (e) => {
+        e.stopPropagation();
+        closeMitPopover();
+        const res = await assignTaskToMitSlot(task.id, dateIso, s.rank, { onDone: opts.onDone });
+        if (res) showToast(t("mitPinnedToast", s.rank));
+      });
+      pop.appendChild(btn);
+    }
+    positionNow();
+  }
+
+  function openMitPickerPopover(anchorEl, { dateIso = todayISO(), rank = 1, onDone = null } = {}) {
+    if (!window.MyDay) return;
+    closeAllPopovers();
+    const { pop, positionNow } = mountFloatingMitPopover(anchorEl, "mit-picker-popover");
+
+    const header = document.createElement("div");
+    header.className = "mit-picker-header";
+    header.textContent = t("mitPickerHeader", rank);
+    pop.appendChild(header);
+
+    const inputRow = document.createElement("div");
+    inputRow.className = "mit-picker-input-row";
+    const inp = document.createElement("input");
+    inp.type = "text";
+    inp.className = "mit-picker-input";
+    inp.placeholder = t("mitPickerInputPlaceholder", rank);
+    inp.setAttribute("aria-label", t("mitPickerInputPlaceholder", rank));
+
+    const addBtn = document.createElement("button");
+    addBtn.type = "button";
+    addBtn.className = "mit-picker-create-btn";
+    addBtn.textContent = t("mitPickerCreateBtn");
+
+    inputRow.append(inp, addBtn);
+    pop.appendChild(inputRow);
+
+    const listHost = document.createElement("div");
+    listHost.className = "mit-picker-list";
+    pop.appendChild(listHost);
+
+    const candData = window.MyDay.buildMitCandidates({
+      tasks: state.tasks,
+      goals: state.goals,
+      yearVision: getYearVisionForDate(dateIso),
+      wheelReviews: state.wheelReviews,
+      targetDate: dateIso,
+      today: todayISO(),
+      archivedListIds: getArchivedListIdsSet()
+    });
+
+    const goalById = new Map((state.goals || []).map((g) => [g.id, g]));
+
+    const reasonLabel = (reason) => {
+      if (reason === "must_win") return `🔥 ${t("mitReasonMustWin")}`;
+      if (reason === "weekly_focus") return `🎯 ${t("mitReasonWeeklyFocus")}`;
+      if (reason === "focus_area") return `★ ${t("mitReasonFocusArea")}`;
+      if (reason === "scheduled") return `📅 ${t("mitReasonScheduled")}`;
+      if (reason === "overdue") return `⏰ ${t("overdue")}`;
+      if (reason === "urgent") return `⚡ ${t("mitReasonUrgent")}`;
+      return "";
+    };
+
+    const submitNewMit = async () => {
+      const raw = inp.value.trim();
+      if (!raw) return;
+      addBtn.disabled = true;
+      closeMitPopover();
+      const created = await createTaskWithSmartDefaults(raw, {
+        mit_date: dateIso,
+        mit_rank: rank,
+        my_day_date: dateIso
+      });
+      if (created) {
+        showToast(t("mitPinnedToast", rank));
+        if (typeof onDone === "function") onDone(created);
+        window.dispatchEvent(new CustomEvent("localtodo:mits-changed", { detail: { dateIso } }));
+      }
+    };
+
+    addBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      submitNewMit();
+    });
+
+    inp.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.isComposing) {
+        e.preventDefault();
+        submitNewMit();
+      } else if (e.key === "Escape") {
+        e.stopPropagation();
+        closeMitPopover();
+      }
+    });
+
+    const renderList = (queryStr = "") => {
+      listHost.textContent = "";
+      const q = queryStr.trim().toLowerCase();
+      const matchFn = (tk) => !q || (tk.title || "").toLowerCase().includes(q);
+
+      const renderGroup = (titleText, items, cap = 12) => {
+        const matched = items.filter(matchFn).slice(0, cap);
+        if (!matched.length) return 0;
+        const gLbl = document.createElement("div");
+        gLbl.className = "mit-picker-group-lbl";
+        gLbl.textContent = titleText;
+        listHost.appendChild(gLbl);
+
+        for (const tk of matched) {
+          const itemBtn = document.createElement("button");
+          itemBtn.type = "button";
+          itemBtn.className = "mit-picker-item";
+
+          const titleSpan = document.createElement("span");
+          titleSpan.className = "mit-picker-item-title";
+          titleSpan.textContent = tk.title;
+
+          const metaSpan = document.createElement("span");
+          metaSpan.className = "mit-picker-item-meta";
+          const rLbl = reasonLabel(candData.reasonsById[tk.id]);
+          const gObj = tk.goal_id ? goalById.get(tk.goal_id) : null;
+          const metaParts = [];
+          if (rLbl) metaParts.push(rLbl);
+          if (gObj) metaParts.push(`🎯 ${gObj.title}`);
+          if (tk.scheduled_time) metaParts.push(`🕒 ${tk.scheduled_time}`);
+          metaSpan.textContent = metaParts.join(" · ");
+
+          itemBtn.append(titleSpan);
+          if (metaParts.length) itemBtn.append(metaSpan);
+
+          itemBtn.addEventListener("click", async (e) => {
+            e.stopPropagation();
+            closeMitPopover();
+            const res = await assignTaskToMitSlot(tk.id, dateIso, rank, { onDone });
+            if (res) showToast(t("mitPinnedToast", rank));
+          });
+          listHost.appendChild(itemBtn);
+        }
+        return matched.length;
+      };
+
+      let shown = 0;
+      shown += renderGroup(t("mitGroupMustWin"), candData.mustWinFocus, q ? 20 : 8);
+      shown += renderGroup(t("mitGroupScheduledUrgent"), candData.scheduledOrUrgent, q ? 20 : 8);
+      if (q || shown < 5) {
+        shown += renderGroup(t("mitGroupOther"), candData.otherTasks, q ? 20 : Math.max(4, 8 - shown));
+      }
+
+      if (shown === 0) {
+        const empty = document.createElement("div");
+        empty.className = "mit-picker-empty";
+        empty.textContent = q ? t("mitPickerNoMatchEnter", queryStr.trim()) : t("mitPickerEmpty");
+        listHost.appendChild(empty);
+      }
+      positionNow();
+    };
+
+    inp.addEventListener("input", () => renderList(inp.value));
+    renderList("");
+    requestAnimationFrame(() => {
+      positionNow();
+      inp.focus();
+    });
+  }
+
+  function openTriageFocusPopover(task, anchorEl, today) {
+    closeAllPopovers();
+    const { pop, positionNow } = mountFloatingMitPopover(anchorEl, "triage-action-popover");
+    const slots = window.MyDay.getMitSlotsForDate(state.tasks, today, getArchivedListIdsSet());
+    const emptySlot = slots.find((s) => !s.task);
+
+    const mitHdr = document.createElement("div");
+    mitHdr.className = "ctx-section-label";
+    mitHdr.textContent = t("triageFocusMitSection");
+    pop.appendChild(mitHdr);
+
+    if (emptySlot) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "popover-item";
+      btn.textContent = `🎯 ${t("triagePinToMitSlot", emptySlot.rank)}`;
+      btn.addEventListener("click", async (e) => {
+        e.stopPropagation();
+        closeMitPopover();
+        const res = await assignTaskToMitSlot(task.id, today, emptySlot.rank);
+        if (res) showToast(t("mitPinnedToast", emptySlot.rank));
+      });
+      pop.appendChild(btn);
+    } else {
+      for (const s of slots) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "popover-item";
+        btn.textContent = `🎯 ${t("mitReplaceSlotPrefix", s.rank)}: ${s.task ? s.task.title : ""}`;
+        btn.addEventListener("click", async (e) => {
+          e.stopPropagation();
+          closeMitPopover();
+          const res = await assignTaskToMitSlot(task.id, today, s.rank);
+          if (res) showToast(t("mitPinnedToast", s.rank));
+        });
+        pop.appendChild(btn);
+      }
+    }
+
+    const activeGoals = (state.goals || []).filter((g) => g && g.status !== "archived" && g.status !== "deferred");
+    if (activeGoals.length > 0) {
+      const div = document.createElement("div");
+      div.className = "popover-divider";
+      pop.appendChild(div);
+
+      const gHdr = document.createElement("div");
+      gHdr.className = "ctx-section-label";
+      gHdr.textContent = t("triageFocusGoalSection");
+      pop.appendChild(gHdr);
+
+      const gWrap = document.createElement("div");
+      gWrap.className = "triage-goal-scroll";
+      for (const g of activeGoals.slice(0, 12)) {
+        const gb = document.createElement("button");
+        gb.type = "button";
+        gb.className = "popover-item";
+        gb.textContent = `${g.icon || "🎯"} ${g.title}`;
+        gb.addEventListener("click", async (e) => {
+          e.stopPropagation();
+          closeMitPopover();
+          await updateTask(task.id, { goal_id: g.id });
+          showToast(t("triageLinkedGoalToast", g.title));
+        });
+        gWrap.appendChild(gb);
+      }
+      pop.appendChild(gWrap);
+    }
+
+    positionNow();
+  }
+
+  function openTriageOpsPopover(task, anchorEl, today) {
+    closeAllPopovers();
+    const { pop, positionNow } = mountFloatingMitPopover(anchorEl, "triage-action-popover");
+
+    const addTodayBtn = document.createElement("button");
+    addTodayBtn.type = "button";
+    addTodayBtn.className = "popover-item";
+    addTodayBtn.textContent = `☀️ ${t("triageAddToOpsToday")}`;
+    addTodayBtn.addEventListener("click", async (e) => {
+      e.stopPropagation();
+      closeMitPopover();
+      await updateTask(task.id, { my_day_date: today });
+      showToast(t("triageMovedOpsToast"));
+    });
+
+    const dismissBtn = document.createElement("button");
+    dismissBtn.type = "button";
+    dismissBtn.className = "popover-item";
+    dismissBtn.textContent = `✓ ${t("triageMarkHandledLater")}`;
+    dismissBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      closeMitPopover();
+      addTriagedTaskId(task.id);
+      renderTasks();
+      showToast(t("triageDismissedToast"));
+    });
+
+    pop.append(addTodayBtn, dismissBtn);
+    positionNow();
+  }
+
+  function openTriageNoPopover(task, anchorEl, today) {
+    closeAllPopovers();
+    const { pop, positionNow } = mountFloatingMitPopover(anchorEl, "triage-action-popover");
+    const nextMonday = addDaysISO(getMondayOfWeekISO(today), 7);
+
+    const deferBtn = document.createElement("button");
+    deferBtn.type = "button";
+    deferBtn.className = "popover-item";
+    deferBtn.textContent = `📅 ${t("triageDeferNextMonday")} (${formatCompactWeekdayDate(nextMonday)})`;
+    deferBtn.addEventListener("click", async (e) => {
+      e.stopPropagation();
+      closeMitPopover();
+      await updateTask(task.id, { start_date: nextMonday });
+      showToast(t("triageDeferredToast", formatCompactWeekdayDate(nextMonday)));
+    });
+
+    const delBtn = document.createElement("button");
+    delBtn.type = "button";
+    delBtn.className = "popover-item danger";
+    delBtn.textContent = `🗑 ${t("triageDeleteTask")}`;
+    delBtn.addEventListener("click", async (e) => {
+      e.stopPropagation();
+      closeMitPopover();
+      await deleteTask(task.id);
+    });
+
+    pop.append(deferBtn, delBtn);
+    positionNow();
+  }
+
+  function createMitSlotCard(slot, today, goalById) {
+    const card = document.createElement("div");
+    const task = slot.task;
+
+    if (!task) {
+      card.className = "mit-slot-card is-empty";
+      card.setAttribute("role", "button");
+      card.tabIndex = 0;
+
+      const rankBadge = document.createElement("span");
+      rankBadge.className = "mit-rank-badge is-empty";
+      rankBadge.textContent = String(slot.rank);
+
+      const promptSpan = document.createElement("span");
+      promptSpan.className = "mit-empty-prompt";
+      promptSpan.textContent = t("mitEmptySlotPrompt", slot.rank);
+
+      card.append(rankBadge, promptSpan);
+      const triggerPick = (e) => {
+        e.stopPropagation();
+        openMitPickerPopover(card, { dateIso: today, rank: slot.rank });
+      };
+      card.addEventListener("click", triggerPick);
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          triggerPick(e);
+        }
+      });
+      return card;
+    }
+
+    card.className =
+      "mit-slot-card is-filled" +
+      (task.completed ? " is-completed" : "") +
+      (state.selectedTaskId === task.id ? " selected" : "");
+    card.dataset.taskId = task.id;
+
+    const rankBadge = document.createElement("span");
+    rankBadge.className = "mit-rank-badge" + (task.completed ? " is-done" : "");
+    rankBadge.textContent = String(slot.rank);
+
+    const checkBtn = document.createElement("button");
+    checkBtn.type = "button";
+    checkBtn.className = "task-checkbox mit-checkbox" + (task.completed ? " checked" : "");
+    checkBtn.setAttribute("aria-label", task.completed ? t("markIncompleteLabel") : t("markCompleteLabel"));
+    checkBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggleTaskCompleted(task, checkBtn);
+    });
+
+    const body = document.createElement("div");
+    body.className = "mit-card-body";
+
+    const titleEl = document.createElement("div");
+    titleEl.className = "mit-card-title";
+    titleEl.textContent = task.title;
+    body.appendChild(titleEl);
+
+    const pills = [];
+    const goalObj = task.goal_id ? goalById.get(task.goal_id) : null;
+    if (goalObj) {
+      pills.push({ text: `🎯 ${goalObj.title}`, cls: "is-goal" });
+      if (goalObj.area) {
+        const aLbl = getGoalAreaLabel(goalObj.area);
+        if (aLbl) pills.push({ text: `★ ${aLbl}`, cls: "is-area" });
+      }
+    }
+    if (task.scheduled_time || task.duration_minutes) {
+      const parts = [];
+      if (task.scheduled_time) parts.push(task.scheduled_time);
+      if (task.duration_minutes) parts.push(I18n.formatDuration(task.duration_minutes, state.lang));
+      pills.push({ text: `🕒 ${parts.join(" · ")}`, cls: "is-time" });
+    }
+    if (Array.isArray(task.steps) && task.steps.length > 0) {
+      const doneSteps = task.steps.filter((s) => s.completed).length;
+      pills.push({ text: `${doneSteps}/${task.steps.length} ${t("stepsUnitShort")}`, cls: "is-steps" });
+    }
+    if (pills.length > 0) {
+      const pillRow = document.createElement("div");
+      pillRow.className = "mit-card-pills";
+      for (const p of pills) {
+        const sp = document.createElement("span");
+        sp.className = `mit-pill ${p.cls}`;
+        sp.textContent = p.text;
+        pillRow.appendChild(sp);
+      }
+      body.appendChild(pillRow);
+    }
+
+    const actions = document.createElement("div");
+    actions.className = "mit-card-actions";
+
+    const switchBtn = document.createElement("button");
+    switchBtn.type = "button";
+    switchBtn.className = "mit-act-btn";
+    switchBtn.textContent = "⇅";
+    switchBtn.title = t("mitSwitchSlotTitle");
+    switchBtn.setAttribute("aria-label", t("mitSwitchSlotTitle"));
+    switchBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      openMitSlotSwitchPopover(task, switchBtn, today);
+    });
+
+    const removeBtn = document.createElement("button");
+    removeBtn.type = "button";
+    removeBtn.className = "mit-act-btn danger";
+    removeBtn.textContent = "×";
+    removeBtn.title = t("mitRemoveBtn");
+    removeBtn.setAttribute("aria-label", t("mitRemoveBtn"));
+    removeBtn.addEventListener("click", async (e) => {
+      e.stopPropagation();
+      await removeTaskFromMit(task.id, today);
+      showToast(t("mitRemovedToast"));
+    });
+
+    actions.append(switchBtn, removeBtn);
+
+    card.append(rankBadge, checkBtn, body, actions);
+    card.addEventListener("click", () => selectTask(task.id));
+    card.addEventListener("contextmenu", (e) => {
+      e.preventDefault();
+      openContextMenu(e.clientX, e.clientY, task);
+    });
+
+    return card;
+  }
+
+  function renderMyDayTwoTierView() {
+    const today = todayISO();
+    const hiddenSet = getMyDayHiddenSet(today);
+    const archivedIds = getArchivedListIdsSet();
+    const summary = window.MyDay.computeMyDaySummary(state.tasks, today, hiddenSet, archivedIds);
+    const goalById = new Map((state.goals || []).map((g) => [g.id, g]));
+
+    const overdueItems = sortTasks(summary.overdueTasks);
+    const todayItems = sortTasks(summary.todayTasks);
+    const completedOps = sortTasks(summary.completedTasks);
+    const triageTasks = window.MyDay.getTriageTasks(
+      state.tasks,
+      today,
+      getTriagedTaskIdsSet(),
+      archivedIds
+    );
+
+    const allThreeDone = summary.mitTotalCount === 3 && summary.mitCompletedCount === 3;
+    // Tier 1: 3 MITs Section
+    const mitsSec = document.createElement("section");
+    mitsSec.className = "myday-mits-section" + (state.mitFocusMode ? " is-focus-mode" : "") + (allThreeDone ? " is-all-done" : "");
+
+    const mitsHeader = document.createElement("div");
+    mitsHeader.className = "myday-mits-header";
+
+    const headerLeft = document.createElement("div");
+    headerLeft.className = "myday-mits-title-wrap";
+
+    const titleH = document.createElement("h2");
+    titleH.className = "myday-mits-title";
+    setIconLabel(titleH, "target", t("mitSectionTitle"));
+
+    const progBadge = document.createElement("span");
+    progBadge.className = "myday-mits-badge" + (allThreeDone ? " is-all-done is-full" : (summary.mitTotalCount === 3 ? " is-full" : ""));
+    progBadge.textContent = `${summary.mitCompletedCount}/3`;
+
+    headerLeft.append(titleH, progBadge);
+
+    const focusToggle = document.createElement("button");
+    focusToggle.type = "button";
+    focusToggle.className = "mit-focus-toggle-btn" + (state.mitFocusMode ? " active" : "");
+    focusToggle.setAttribute("aria-pressed", String(state.mitFocusMode));
+    focusToggle.textContent = t("mitFocusToggleBtn");
+    focusToggle.title = t("mitFocusToggleTitle");
+    focusToggle.addEventListener("click", () => {
+      state.mitFocusMode = !state.mitFocusMode;
+      localStorage.setItem("personalOS.mitFocusMode", state.mitFocusMode ? "1" : "0");
+      renderTasks();
+    });
+
+    mitsHeader.append(headerLeft, focusToggle);
+    mitsSec.appendChild(mitsHeader);
+
+    const slotsGrid = document.createElement("div");
+    slotsGrid.className = "myday-mits-slots";
+    for (const slot of summary.mitSlots) {
+      slotsGrid.appendChild(createMitSlotCard(slot, today, goalById));
+    }
+    mitsSec.appendChild(slotsGrid);
+    els.tasksContainer.appendChild(mitsSec);
+
+    const hiddenOpsCount = overdueItems.length + todayItems.length + triageTasks.length;
+    if (state.mitFocusMode) {
+      const banner = document.createElement("div");
+      banner.className = "mit-focus-banner";
+      const txt = document.createElement("span");
+      txt.textContent = t("mitFocusHiddenBanner", hiddenOpsCount);
+      const showBtn = document.createElement("button");
+      showBtn.type = "button";
+      showBtn.className = "mit-focus-restore-btn";
+      showBtn.textContent = t("mitFocusRestoreBtn");
+      showBtn.addEventListener("click", () => {
+        state.mitFocusMode = false;
+        localStorage.setItem("personalOS.mitFocusMode", "0");
+        renderTasks();
+      });
+      banner.append(txt, showBtn);
+      els.tasksContainer.appendChild(banner);
+      return;
+    }
+
+    // Tier 2A: Triage Yes/No Strip
+    if (triageTasks.length > 0) {
+      const det = document.createElement("details");
+      det.className = "myday-triage-strip";
+      if (state.triageOpen) det.open = true;
+      det.addEventListener("toggle", () => {
+        state.triageOpen = det.open;
+      });
+
+      const sumEl = document.createElement("summary");
+      sumEl.className = "myday-triage-summary";
+
+      const sumLeft = document.createElement("span");
+      sumLeft.className = "myday-triage-summary-text";
+      setIconLabel(sumLeft, "inbox", t("triageSummaryLabel", triageTasks.length));
+
+      const compassQuickBtn = document.createElement("button");
+      compassQuickBtn.type = "button";
+      compassQuickBtn.className = "myday-triage-compass-btn";
+      setIconLabel(compassQuickBtn, "compass", t("lcCompassBtnLabel"));
+      compassQuickBtn.title = t("lcCompassBtnTitle");
+      compassQuickBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        $("btn-life-compass")?.click();
+      });
+
+      sumEl.append(sumLeft, compassQuickBtn);
+      det.appendChild(sumEl);
+
+      const triageList = document.createElement("div");
+      triageList.className = "myday-triage-list";
+      for (const tTask of triageTasks) {
+        const row = document.createElement("div");
+        row.className = "myday-triage-row";
+
+        const titleBtn = document.createElement("button");
+        titleBtn.type = "button";
+        titleBtn.className = "myday-triage-task-title";
+        titleBtn.textContent = tTask.title;
+        titleBtn.addEventListener("click", () => selectTask(tTask.id));
+
+        const actWrap = document.createElement("div");
+        actWrap.className = "myday-triage-actions";
+
+        const btnFocus = document.createElement("button");
+        btnFocus.type = "button";
+        btnFocus.className = "triage-dec-btn is-focus";
+        setIconLabel(btnFocus, "target", t("triageBtnFocus"));
+        btnFocus.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openTriageFocusPopover(tTask, btnFocus, today);
+        });
+
+        const btnOps = document.createElement("button");
+        btnOps.type = "button";
+        btnOps.className = "triage-dec-btn is-ops";
+        setIconLabel(btnOps, "sliders", t("triageBtnOps"));
+        btnOps.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openTriageOpsPopover(tTask, btnOps, today);
+        });
+
+        const btnNo = document.createElement("button");
+        btnNo.type = "button";
+        btnNo.className = "triage-dec-btn is-no";
+        btnNo.textContent = `✕ ${t("triageBtnNo")}`;
+        btnNo.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openTriageNoPopover(tTask, btnNo, today);
+        });
+
+        actWrap.append(btnFocus, btnOps, btnNo);
+        row.append(titleBtn, actWrap);
+        triageList.appendChild(row);
+      }
+
+      det.appendChild(triageList);
+      els.tasksContainer.appendChild(det);
+    }
+
+    // Tier 2B: Operations Section (Overdue + Today Ops + Completed non-MIT)
+    const opsSec = document.createElement("section");
+    opsSec.className = "myday-ops-section";
+
+    if (overdueItems.length > 0) {
+      const reschedBtn = document.createElement("button");
+      reschedBtn.type = "button";
+      reschedBtn.className = "overdue-reschedule-btn";
+      reschedBtn.textContent = t("ctxRescheduleBtn");
+      reschedBtn.title = t("ctxRescheduleTitle");
+      reschedBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openReschedulePopover(reschedBtn, overdueItems);
+      });
+      opsSec.appendChild(
+        renderCollapsibleSection(
+          t("overdue"),
+          overdueItems,
+          state.collapsedMyDayOverdue,
+          () => {
+            state.collapsedMyDayOverdue = !state.collapsedMyDayOverdue;
+            renderTasks();
+          },
+          "overdue-header",
+          reschedBtn
+        )
+      );
+    }
+
+    if (todayItems.length > 0) {
+      const opsLbl = document.createElement("div");
+      opsLbl.className = "my-day-section-label myday-ops-label";
+      setIconLabel(opsLbl, "sliders", `${t("myDayOpsSection")} (${todayItems.length})`);
+      opsSec.appendChild(opsLbl);
+
+      const activeGroup = document.createElement("div");
+      activeGroup.className = "task-group-list myday-ops-list";
+      for (const task of todayItems) {
+        activeGroup.appendChild(createTaskRowElement(task));
+      }
+      opsSec.appendChild(activeGroup);
+    } else if (overdueItems.length === 0 && summary.mitTotalCount === 0 && completedOps.length === 0) {
+      const hint = document.createElement("div");
+      hint.className = "myday-ops-calm-hint";
+      hint.textContent = t("myDayOpsCalmHint");
+      opsSec.appendChild(hint);
+    }
+
+    if (completedOps.length > 0) {
+      opsSec.appendChild(
+        renderCollapsibleSection(
+          t("completedSection"),
+          completedOps,
+          state.completedCollapsed,
+          () => {
+            state.completedCollapsed = !state.completedCollapsed;
+            renderTasks();
+          }
+        )
+      );
+    }
+
+    if (opsSec.childNodes.length > 0) {
+      els.tasksContainer.appendChild(opsSec);
     }
   }
 
@@ -4797,27 +5761,40 @@
     } catch (_) {}
   }
 
+  let externalEventsReqSeq = 0;
+
   async function loadExternalEventsForRange(startISO, endISO, force = false) {
     const enabledCount = (state.externalCalendars || []).filter((c) => c.enabled).length;
     if (enabledCount === 0) {
+      externalEventsReqSeq++;
       state.externalEvents = [];
       state.externalEventsRange = "";
+      state.externalEventsLoadingRange = "";
+      state.externalEventsLoading = false;
       return;
     }
     const rangeKey = `${startISO}|${endISO}`;
     if (!force && state.externalEventsRange === rangeKey) return;
-    if (state.externalEventsLoading) return;
+    if (!force && state.externalEventsLoadingRange === rangeKey) return;
+    const reqId = ++externalEventsReqSeq;
+    state.externalEventsLoadingRange = rangeKey;
     state.externalEventsLoading = true;
     try {
       const res = await apiRequest(`/api/calendar-events?start=${encodeURIComponent(startISO)}&end=${encodeURIComponent(endISO)}`);
+      if (reqId !== externalEventsReqSeq) return;
       state.externalEvents = res.events || [];
       state.externalEventsRange = rangeKey;
+      state.externalEventsLoadingRange = "";
       state.externalEventsLoading = false;
       if (getViewMode() === "calendar") {
         renderTasks();
       }
+      window.dispatchEvent(new CustomEvent("localtodo:external-events-loaded", { detail: { rangeKey, startISO, endISO } }));
     } catch (_) {
-      state.externalEventsLoading = false;
+      if (reqId === externalEventsReqSeq) {
+        state.externalEventsLoadingRange = "";
+        state.externalEventsLoading = false;
+      }
     }
   }
 
@@ -5624,11 +6601,21 @@
     else block.classList.add("tg-block-xl");
   }
 
-  function renderTimeGridCalendarView(days, calFiltered, unscheduledTasks) {
+  function renderTimeGridCalendarView(days, calFiltered, unscheduledTasks, opts = {}) {
     const HOUR_PX = 56;
     const GRID_TOP_PAD = 12;
     const today = todayISO();
     const isDay = days.length === 1;
+    const isEmbedded = Boolean(opts && opts.containerEl);
+    const targetContainer = isEmbedded ? opts.containerEl : els.tasksContainer;
+    const hideSideRail = Boolean(opts && opts.hideSideRail);
+    const mustWinSet = opts && opts.mustWinTaskIds instanceof Set ? opts.mustWinTaskIds : null;
+    const onAfterMutate = opts && typeof opts.onAfterMutate === "function" ? opts.onAfterMutate : null;
+    const notifyEmbeddedMutate = () => {
+      if (onAfterMutate) {
+        try { onAfterMutate(); } catch (_) {}
+      }
+    };
     const customList = getActiveCustomList();
     const isArchivedCustom = Boolean(customList && customList.archived);
 
@@ -5668,7 +6655,9 @@
     );
 
     const layout = document.createElement("div");
-    layout.className = "tg-layout" + (isDay ? " day-mode" : " week-mode") + (state.calSideRailCollapsed ? " rail-collapsed" : "");
+    layout.className = "tg-layout"
+      + (isDay ? " day-mode" : " week-mode")
+      + (hideSideRail ? " is-embedded-plan-grid" : (state.calSideRailCollapsed ? " rail-collapsed" : ""));
 
     const mainWrap = document.createElement("div");
     mainWrap.className = "tg-main" + (isDay ? " is-day-grid" : " is-week-grid");
@@ -5706,6 +6695,7 @@
       numEl.textContent = String(dt.getDate());
       dh.append(wdEl, numEl);
       dh.addEventListener("click", () => {
+        if (isEmbedded) return;
         state.calendarCursor = dayISO;
         if (!isDay) {
           state.calendarMode = "day";
@@ -5747,6 +6737,7 @@
         const task = getTaskById(data.id);
         if (!task) return;
         await updateTask(task.id, { start_date: dayISO, end_date: dayISO, scheduled_time: null });
+        notifyEmbeddedMutate();
       });
 
       // External all-day events
@@ -5874,6 +6865,7 @@
           scheduled_time: hhmm,
           duration_minutes: dur
         });
+        notifyEmbeddedMutate();
       });
 
       // Live current-time red line
@@ -6002,6 +6994,7 @@
               scheduled_time: startHHMM,
               duration_minutes: durationMinutes
             });
+            notifyEmbeddedMutate();
           });
 
           document.body.appendChild(pop);
@@ -6089,8 +7082,13 @@
         } else {
           const tk = item.task;
           const displayTitle = formatCalendarTaskTitle(tk);
+          const isMustWin = Boolean(mustWinSet && mustWinSet.has(tk.id));
           const block = document.createElement("div");
-          block.className = "tg-event-block task-block" + (item.cols > 1 ? " is-narrow" : "") + (tk.completed ? " completed" : "") + (state.selectedTaskId === tk.id ? " selected" : "");
+          block.className = "tg-event-block task-block"
+            + (isMustWin ? " is-must-win-block" : "")
+            + (item.cols > 1 ? " is-narrow" : "")
+            + (tk.completed ? " completed" : "")
+            + (state.selectedTaskId === tk.id ? " selected" : "");
           applyBlockDurationClasses(block, durMin);
           block.style.setProperty("--list-color", getListVisualColor(tk.list_id));
           block.style.top = `${topPx}px`;
@@ -6115,10 +7113,11 @@
           setTrustedSvg(checkBtn, "checkMark");
           checkBtn.addEventListener("pointerdown", (e) => e.stopPropagation());
           checkBtn.addEventListener("mousedown", (e) => e.stopPropagation());
-          checkBtn.addEventListener("click", (e) => {
+          checkBtn.addEventListener("click", async (e) => {
             e.stopPropagation();
             e.preventDefault();
-            toggleTaskCompleted(tk, checkBtn);
+            await toggleTaskCompleted(tk, checkBtn);
+            notifyEmbeddedMutate();
           });
 
           const tSpan = document.createElement("div");
@@ -6132,7 +7131,15 @@
 
           const head = document.createElement("div");
           head.className = "tg-block-head";
-          head.append(checkBtn, tSpan);
+          if (isMustWin) {
+            const mwBadge = document.createElement("span");
+            mwBadge.className = "tg-must-win-badge";
+            mwBadge.setAttribute("aria-hidden", "true");
+            setTrustedSvg(mwBadge, "trophy");
+            head.append(checkBtn, mwBadge, tSpan);
+          } else {
+            head.append(checkBtn, tSpan);
+          }
 
           block.append(head, tmSpan);
 
@@ -6159,6 +7166,7 @@
               block.draggable = true;
               if (liveDur !== origDur) {
                 await updateTask(tk.id, { duration_minutes: liveDur });
+                notifyEmbeddedMutate();
               }
             };
             document.addEventListener("pointermove", onMove);
@@ -6177,8 +7185,10 @@
     layout.appendChild(mainWrap);
 
     // Collapsible Side Task Rail for Drag-to-Timeblock
-    const rail = document.createElement("aside");
-    rail.className = "tg-side-rail" + (state.calSideRailCollapsed ? " is-collapsed" : "");
+    let rail = null;
+    if (!hideSideRail) {
+      rail = document.createElement("aside");
+      rail.className = "tg-side-rail" + (state.calSideRailCollapsed ? " is-collapsed" : "");
 
     if (state.calSideRailCollapsed) {
       const tabBtn = document.createElement("button");
@@ -6356,25 +7366,28 @@
     }
 
     layout.appendChild(rail);
-    els.tasksContainer.appendChild(layout);
+    }
+    if (isEmbedded) targetContainer.innerHTML = "";
+    targetContainer.appendChild(layout);
 
     // Preserve user's scroll position across re-renders (drag-drop, edit, toggle, sync).
     // Only auto-scroll to default target hour on initial entry or when clicking "Today".
     const defaultTargetHour = days.includes(today) ? Math.max(6, Math.min(nowDt.getHours() - 1, 18)) : 7;
-    const savedScrollTop = typeof state.calScrollTop === "number"
-      ? state.calScrollTop
+    const scrollProp = isEmbedded ? "embeddedPlanScrollTop" : "calScrollTop";
+    const savedScrollTop = typeof state[scrollProp] === "number"
+      ? state[scrollProp]
       : Math.max(0, defaultTargetHour * HOUR_PX);
-    state.calScrollTop = savedScrollTop;
+    state[scrollProp] = savedScrollTop;
 
     scrollEl.scrollTop = savedScrollTop;
     const savedSideTop = typeof state.calSideRailScrollTop === "number" ? state.calSideRailScrollTop : 0;
-    const sideListEl = rail.querySelector(".tg-side-list");
+    const sideListEl = rail ? rail.querySelector(".tg-side-list") : null;
     if (sideListEl) sideListEl.scrollTop = savedSideTop;
 
     requestAnimationFrame(() => {
       scrollEl.scrollTop = savedScrollTop;
       scrollEl.addEventListener("scroll", () => {
-        state.calScrollTop = scrollEl.scrollTop;
+        state[scrollProp] = scrollEl.scrollTop;
       }, { passive: true });
       if (sideListEl) {
         sideListEl.scrollTop = savedSideTop;
@@ -6382,6 +7395,39 @@
           state.calSideRailScrollTop = sideListEl.scrollTop;
         }, { passive: true });
       }
+    });
+  }
+
+  function mountWeeklyPlanTimeGrid(containerEl, opts = {}) {
+    if (!containerEl) return;
+    const weekStartIso = String(opts.weekStartIso || "").trim();
+    const startDt = parseISODate(weekStartIso);
+    if (!startDt || Number.isNaN(startDt.getTime())) return;
+    const days = [];
+    for (let i = 0; i < 7; i++) {
+      const d = new Date(startDt.getFullYear(), startDt.getMonth(), startDt.getDate() + i);
+      days.push(toISODate(d));
+    }
+    const startIso = days[0];
+    const endIso = days[6];
+    loadExternalEventsForRange(startIso, endIso);
+
+    const archivedIds = getArchivedListIdsSet();
+    const calFiltered = (state.tasks || []).filter((tk) => {
+      if (!tk) return false;
+      if (tk.list_id && archivedIds.has(tk.list_id)) return false;
+      const s = tk.start_date || getTaskEnd(tk);
+      const e = getTaskEnd(tk) || tk.start_date;
+      const inSpan = Boolean(s && e && s <= endIso && e >= startIso);
+      const inDeadline = Boolean(tk.deadline && tk.deadline >= startIso && tk.deadline <= endIso);
+      return inSpan || inDeadline;
+    });
+
+    renderTimeGridCalendarView(days, calFiltered, [], {
+      containerEl,
+      hideSideRail: true,
+      mustWinTaskIds: opts.mustWinTaskIds instanceof Set ? opts.mustWinTaskIds : null,
+      onAfterMutate: typeof opts.onAfterMutate === "function" ? opts.onAfterMutate : null
     });
   }
 
@@ -7974,7 +9020,7 @@
     aiBtn.type = "button";
     aiBtn.className = "ai-bar-btn";
     aiBtn.id = "wr-ai-summary-btn";
-    aiBtn.textContent = `✨ ${t("wrAiBtn")}`;
+    setIconLabel(aiBtn, "sparkles", t("wrAiBtn"));
     aiBtn.addEventListener("click", async () => {
       if (!state.aiConfig || !state.aiConfig.configured) {
         showToast(t("aiNoKeyToast"), true);
@@ -7984,7 +9030,7 @@
         return;
       }
       aiBtn.disabled = true;
-      aiBtn.textContent = `✨ ${t("wrAiLoading")}`;
+      setIconLabel(aiBtn, "sparkles", t("wrAiLoading"));
       try {
         const res = await apiRequest("/api/ai/weekly-summary", {
           method: "POST",
@@ -8018,7 +9064,7 @@
       } catch (err) {
         showToast(err.message, true);
         aiBtn.disabled = false;
-        aiBtn.textContent = `✨ ${t("wrAiBtn")}`;
+        setIconLabel(aiBtn, "sparkles", t("wrAiBtn"));
       }
     });
 
@@ -8035,7 +9081,7 @@
       aiHdr.className = "wr-card-header";
       const aiTitle = document.createElement("div");
       aiTitle.className = "wr-card-title";
-      aiTitle.textContent = `✨ ${t("wrAiTitle")}`;
+      setIconLabel(aiTitle, "sparkles", t("wrAiTitle"));
       const aiCopy = document.createElement("button");
       aiCopy.type = "button";
       aiCopy.className = "secondary-btn ts-copy-btn";
@@ -8596,7 +9642,7 @@
   function computeWeeklyGoalHighlights(weekStart, weekEnd) {
     const out = [];
     for (const g of (state.goals || [])) {
-      if (g.status === "archived") continue;
+      if (g.status === "archived" || g.status === "deferred") continue;
       const goalTasksDone = state.tasks.filter((task) => {
         if (task.goal_id !== g.id || !task.completed || !task.completed_at) return false;
         const dt = new Date(task.completed_at);
@@ -9334,10 +10380,61 @@
     }
   }
 
+  function syncGoalStatusSegUI() {
+    const cur = state.goalModalStatus || "active";
+    document.querySelectorAll("#goal-status-seg [data-goal-status]").forEach((btn) => {
+      const active = btn.dataset.goalStatus === cur;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-checked", String(active));
+    });
+  }
+
+  async function patchGoalQuick(goalId, patch, toastMsg = "") {
+    try {
+      const updated = await apiRequest(`/api/goals/${encodeURIComponent(goalId)}`, {
+        method: "PATCH",
+        body: JSON.stringify(patch)
+      });
+      upsertGoalInState(updated);
+      renderAll();
+      if (state.visionDetailGoalId === goalId) {
+        renderVisionDetailModal();
+      }
+      notifyGoalsChanged();
+      if (toastMsg) showToast(toastMsg);
+      return updated;
+    } catch (err) {
+      showToast(err.message, true);
+      return null;
+    }
+  }
+
+  async function saveCoachingPrompts(patchScopes) {
+    const res = await apiRequest("/api/settings", {
+      method: "PATCH",
+      body: JSON.stringify({ coaching_prompts: patchScopes })
+    });
+    state.coachingPrompts = (res && res.coaching_prompts) || {};
+    window.dispatchEvent(new CustomEvent("localtodo:coaching-prompts-changed", { detail: state.coachingPrompts }));
+    return state.coachingPrompts;
+  }
+
+  function yearVisionLookbackHasText(lb) {
+    if (!lb || typeof lb !== "object") return false;
+    for (const k of ["moments", "gratitude", "lessons", "wins", "redo"]) {
+      if (String(lb[k] || "").trim()) return true;
+    }
+    if (lb.custom_answers && typeof lb.custom_answers === "object") {
+      if (Object.values(lb.custom_answers).some((v) => String(v || "").trim())) return true;
+    }
+    return false;
+  }
+
   function openGoalModal(goal = null, opts = {}) {
     state.editingGoalId = goal ? goal.id : null;
     state.goalModalIcon = goal ? (goal.icon || "🎯") : "🎯";
     state.goalModalColor = goal ? (goal.color || "blue") : "blue";
+    state.goalModalStatus = goal ? (goal.status && goal.status !== "archived" ? goal.status : "active") : (opts.defaultStatus || "active");
     state.goalModalCoverImage = goal ? (goal.cover_image || null) : null;
     state.goalModalOnSaved = typeof opts.onSaved === "function" ? opts.onSaved : null;
 
@@ -9347,6 +10444,11 @@
     $("goal-lbl-year").textContent = t("goalLblYear");
     $("goal-lbl-area").textContent = t("goalLblArea");
     $("goal-lbl-icon").textContent = t("goalLblIcon");
+    if ($("goal-lbl-status")) $("goal-lbl-status").textContent = t("goalStatusLabel");
+    if ($("seg-goal-status-active")) setIconLabel($("seg-goal-status-active"), "target", t("goalStatusActive"));
+    if ($("seg-goal-status-completed")) $("seg-goal-status-completed").textContent = t("goalStatusCompleted");
+    if ($("seg-goal-status-deferred")) setIconLabel($("seg-goal-status-deferred"), "sprout", t("goalStatusDeferred"));
+    syncGoalStatusSegUI();
     if ($("goal-lbl-cover")) $("goal-lbl-cover").textContent = t("visionCoverLabel");
     if (els.goalCoverPickText) els.goalCoverPickText.textContent = t("visionCoverPickBtn");
     if (els.goalCoverPasteHint) els.goalCoverPasteHint.textContent = t("visionCoverPasteHint");
@@ -9410,8 +10512,8 @@
     els.subgoalModalTitle.textContent = sg ? t("subgoalEditTitle") : t("subgoalCreateTitle");
     $("subgoal-lbl-kind").textContent = t("subgoalLblKind");
     $("subgoal-lbl-title").textContent = t("subgoalLblTitle");
-    els.segSgProject.textContent = `🎯 ${t("goalProjectKind")}`;
-    els.segSgLifestyle.textContent = `🌱 ${t("goalLifestyleKind")}`;
+    setIconLabel(els.segSgProject, "target", t("goalProjectKind"));
+    setIconLabel(els.segSgLifestyle, "sprout", t("goalLifestyleKind"));
     els.subgoalInputTitle.placeholder = t("subgoalTitlePlaceholder");
     $("subgoal-lbl-horizon").textContent = t("subgoalLblHorizon");
     $("subgoal-lbl-quarter").textContent = t("subgoalLblQuarter");
@@ -9765,7 +10867,7 @@
     const horizon = state.goalHorizon || "year";
     const ctxYear = horizon === "week" ? Number(state.goalWeekStart.slice(0, 4)) : state.goalYear;
     const allYearGoals = (state.goals || []).filter((g) => {
-      if (g.status === "archived") return false;
+      if (g.status === "archived" || g.status === "deferred") return false;
       return horizon === "week" ? (g.year === ctxYear || g.year === state.goalYear) : g.year === ctxYear;
     });
     const yearGoals = allYearGoals.filter((g) => state.goalAreaFilter === "all" || g.area === state.goalAreaFilter);
@@ -9901,6 +11003,21 @@
       host.appendChild(toggleAllBtn);
     }
 
+    if (horizon === "year") {
+      const studioBtn = document.createElement("button");
+      studioBtn.type = "button";
+      studioBtn.id = "btn-life-canvas-studio";
+      studioBtn.className = "life-canvas-studio-trigger-btn";
+      setIconLabel(studioBtn, "sparkles", t("lcStudioBtn"));
+      studioBtn.addEventListener("click", async () => {
+        await flushNorthStarSave();
+        if (window.LifeCanvas && typeof window.LifeCanvas.openStudio === "function") {
+          window.LifeCanvas.openStudio(state.goalYear);
+        }
+      });
+      host.appendChild(studioBtn);
+    }
+
     const newGoalBtn = document.createElement("button");
     newGoalBtn.type = "button";
     newGoalBtn.id = "btn-new-goal";
@@ -9937,40 +11054,82 @@
     const wrap = document.createElement("div");
     wrap.className = "goals-view";
 
-    // Filter all active goals for the active year first (for area counts)
+    const yrVisionKey = String(ctx.year);
+    const curYearVision = (state.yearVisions && state.yearVisions[yrVisionKey]) || {
+      year: ctx.year,
+      north_star: "",
+      subtitle: "",
+      focus_areas: [],
+      area_resources: {},
+      lookback: {},
+      exists: false
+    };
+    const focusAreasList = Array.isArray(curYearVision.focus_areas) ? curYearVision.focus_areas : [];
+    const focusAreasOrder = new Map(focusAreasList.map((aid, idx) => [aid, idx]));
+    const areaResourcesMap = (curYearVision.area_resources && typeof curYearVision.area_resources === "object")
+      ? curYearVision.area_resources
+      : {};
+
+    // Separate deferred goals so they never bloat the active Vision Board or Q/M/W execution counters
+    const deferredYearGoals = (state.goals || []).filter((g) => g.status === "deferred" && g.year === ctx.year);
     const allYearGoals = (state.goals || []).filter((g) => {
-      if (g.status === "archived") return false;
+      if (g.status === "archived" || g.status === "deferred") return false;
       return horizon === "week" ? (g.year === ctx.year || g.year === state.goalYear) : g.year === ctx.year;
     });
-    const yearGoals = allYearGoals.filter((g) => {
-      if (state.goalAreaFilter !== "all" && g.area !== state.goalAreaFilter) return false;
-      return true;
-    });
+    const yearGoals = allYearGoals
+      .filter((g) => state.goalAreaFilter === "all" || g.area === state.goalAreaFilter)
+      .sort((a, b) => {
+        if (horizon === "year" && focusAreasOrder.size > 0) {
+          const af = focusAreasOrder.has(a.area) ? focusAreasOrder.get(a.area) : 999;
+          const bf = focusAreasOrder.has(b.area) ? focusAreasOrder.get(b.area) : 999;
+          if (af !== bf) return af - bf;
+        }
+        return (Number(a.position) || 0) - (Number(b.position) || 0);
+      });
 
-    // 1. Slim 1-Row Life Areas Filter Strip + Manage Areas aligned right
+    // 1. Slim 1-Row Life Areas Filter Strip (Focus Areas prioritized right after "All" with ★ & warm accent)
     const areaCounts = new Map();
     for (const g of allYearGoals) {
       const key = g.area || "";
       areaCounts.set(key, (areaCounts.get(key) || 0) + 1);
     }
 
+    const sortedLifeAreas = [...(state.lifeAreas || [])].sort((a, b) => {
+      const af = focusAreasOrder.has(a.id) ? focusAreasOrder.get(a.id) : 999;
+      const bf = focusAreasOrder.has(b.id) ? focusAreasOrder.get(b.id) : 999;
+      if (af !== bf) return af - bf;
+      return (Number(a.position) || 0) - (Number(b.position) || 0);
+    });
+
     const areaStrip = document.createElement("div");
     areaStrip.className = "goals-area-strip";
     const areaItems = [
-      { id: "all", label: t("goalAllAreas"), count: allYearGoals.length },
-      ...(state.lifeAreas || []).map((a) => ({
+      { id: "all", label: t("goalAllAreas"), count: allYearGoals.length, isFocus: false },
+      ...sortedLifeAreas.map((a) => ({
         id: a.id,
         label: `${a.icon || "🎯"} ${getGoalAreaLabel(a.id)}`,
-        count: areaCounts.get(a.id) || 0
+        count: areaCounts.get(a.id) || 0,
+        isFocus: focusAreasOrder.has(a.id)
       }))
     ];
     if (allYearGoals.some((g) => !g.area)) {
-      areaItems.push({ id: "", label: `○ ${t("goalAreaUncategorized")}`, count: areaCounts.get("") || 0 });
+      areaItems.push({ id: "", label: `○ ${t("goalAreaUncategorized")}`, count: areaCounts.get("") || 0, isFocus: false });
     }
     for (const a of areaItems) {
       const pill = document.createElement("button");
       pill.type = "button";
-      pill.className = "cal-legend-pill goals-area-filter-pill" + (state.goalAreaFilter === a.id ? " active" : "");
+      pill.className =
+        "cal-legend-pill goals-area-filter-pill" +
+        (state.goalAreaFilter === a.id ? " active" : "") +
+        (a.isFocus ? " is-focus-area" : "");
+      if (a.isFocus) {
+        pill.title = t("lcFocusBadgeTitle");
+        const star = document.createElement("span");
+        star.className = "focus-area-star";
+        star.setAttribute("aria-hidden", "true");
+        star.textContent = "★";
+        pill.appendChild(star);
+      }
       const lblSpan = document.createElement("span");
       lblSpan.textContent = a.label;
       pill.appendChild(lblSpan);
@@ -9990,7 +11149,7 @@
     manageAreasBtn.type = "button";
     manageAreasBtn.id = "btn-manage-life-areas";
     manageAreasBtn.className = "cal-legend-pill manage-areas-pill";
-    manageAreasBtn.textContent = `⚙ ${t("lifeAreaManageBtn")}`;
+    setIconLabel(manageAreasBtn, "sliders", t("lifeAreaManageBtn"));
     manageAreasBtn.addEventListener("click", openLifeAreasModal);
     areaStrip.appendChild(manageAreasBtn);
     wrap.appendChild(areaStrip);
@@ -10025,16 +11184,44 @@
     const avgProjPct = projCount > 0 ? Math.round(projPctSum / projCount) : null;
     const avgLifePct = lifeCount > 0 ? Math.round(lifePctSum / lifeCount) : null;
 
-    // 2.5 Editorial North Star Block (Year Vision Board mode ONLY)
+    // 2.5 Invite Banner + Editorial North Star Block + Focus Resources Strip (Year Vision Board mode ONLY)
     if (horizon === "year") {
       const yrKey = String(state.goalYear);
-      const curVision = (state.yearVisions && state.yearVisions[yrKey]) || {
-        year: state.goalYear,
-        north_star: "",
-        subtitle: "",
-        exists: false
-      };
+      const curVision = curYearVision;
       const hasVisionContent = Boolean((curVision.north_star || "").trim() || (curVision.subtitle || "").trim());
+      const hasFocusOrLookback = focusAreasList.length > 0 || yearVisionLookbackHasText(curVision.lookback);
+      if (!state.dismissedCanvasInviteYears) state.dismissedCanvasInviteYears = new Set();
+
+      if (!hasFocusOrLookback && !state.dismissedCanvasInviteYears.has(state.goalYear)) {
+        const invite = document.createElement("div");
+        invite.className = "life-canvas-invite-banner";
+        const invTxt = document.createElement("span");
+        invTxt.className = "life-canvas-invite-text";
+        invTxt.textContent = `${t("lcInviteBannerText", state.goalYear)} →`;
+        const invActions = document.createElement("div");
+        invActions.className = "life-canvas-invite-actions";
+        const invBtn = document.createElement("button");
+        invBtn.type = "button";
+        invBtn.className = "life-canvas-invite-cta";
+        setIconLabel(invBtn, "sparkles", t("lcInviteBannerCta"));
+        invBtn.addEventListener("click", async () => {
+          await flushNorthStarSave();
+          window.LifeCanvas?.openStudio?.(state.goalYear);
+        });
+        const invDismiss = document.createElement("button");
+        invDismiss.type = "button";
+        invDismiss.className = "icon-btn life-canvas-invite-close";
+        invDismiss.title = t("lcInviteDismissTitle");
+        invDismiss.setAttribute("aria-label", t("lcInviteDismissTitle"));
+        invDismiss.textContent = "✕";
+        invDismiss.addEventListener("click", () => {
+          state.dismissedCanvasInviteYears.add(state.goalYear);
+          invite.remove();
+        });
+        invActions.append(invBtn, invDismiss);
+        invite.append(invTxt, invActions);
+        wrap.appendChild(invite);
+      }
 
       const nsBlock = document.createElement("section");
       nsBlock.className = "north-star-block";
@@ -10074,13 +11261,19 @@
         const targetYear = state.goalYear;
         const nsVal = nsTitleInp.value;
         const subVal = nsSubInp.value;
-        // Optimistic immediate local state update so re-renders (sidebar/theme toggle) NEVER wipe input
+        const prevYv = state.yearVisions[String(targetYear)] || {};
+        // Optimistic immediate local state update preserving focus_areas, area_resources & lookback
         state.yearVisions[String(targetYear)] = {
-          ...(state.yearVisions[String(targetYear)] || {}),
+          ...prevYv,
           year: targetYear,
           north_star: nsVal,
           subtitle: subVal,
-          exists: Boolean(nsVal.trim() || subVal.trim())
+          exists: Boolean(
+            nsVal.trim() ||
+            subVal.trim() ||
+            (Array.isArray(prevYv.focus_areas) && prevYv.focus_areas.length > 0) ||
+            yearVisionLookbackHasText(prevYv.lookback)
+          )
         };
         state.pendingNorthStarSave = { year: targetYear, north_star: nsVal, subtitle: subVal };
         nsSaveStatus.textContent = t("visionSaving");
@@ -10098,6 +11291,71 @@
 
       nsBlock.append(nsTop, nsTitleInp, nsSubInp);
       wrap.appendChild(nsBlock);
+
+      if (focusAreasList.length > 0) {
+        const resStrip = document.createElement("section");
+        resStrip.className = "focus-resources-strip";
+
+        const pillsWrap = document.createElement("div");
+        pillsWrap.className = "focus-resources-pills";
+
+        for (const aid of focusAreasList) {
+          const areaObj = getLifeAreaById(aid);
+          const areaName = getGoalAreaLabel(aid);
+          const areaIcon = areaObj ? (areaObj.icon || "🎯") : getGoalAreaIcon(aid);
+          const resText = String(areaResourcesMap[aid] || "").trim();
+          const isFiltered = state.goalAreaFilter === aid;
+
+          const cardPill = document.createElement("div");
+          cardPill.className = "focus-resource-pill" + (isFiltered ? " is-active-filter" : "");
+          cardPill.style.setProperty("--focus-area-color", getGoalAreaColor(aid));
+
+          const mainBtn = document.createElement("button");
+          mainBtn.type = "button";
+          mainBtn.className = "focus-resource-pill-main";
+          mainBtn.addEventListener("click", () => {
+            state.goalAreaFilter = state.goalAreaFilter === aid ? "all" : aid;
+            renderTasks();
+          });
+
+          const headLine = document.createElement("span");
+          headLine.className = "focus-resource-pill-title";
+          headLine.textContent = `★ ${areaIcon} ${areaName}`;
+
+          const subLine = document.createElement("span");
+          subLine.className = "focus-resource-pill-sub" + (!resText ? " is-placeholder" : "");
+          subLine.textContent = resText || t("lcResourceEmptyHint");
+
+          mainBtn.append(headLine, subLine);
+
+          const editResBtn = document.createElement("button");
+          editResBtn.type = "button";
+          editResBtn.className = "focus-resource-edit-btn";
+          editResBtn.title = t("lcResourceEditTitle");
+          editResBtn.setAttribute("aria-label", `${t("lcResourceEditTitle")}: ${areaName}`);
+          editResBtn.textContent = "✎";
+          editResBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            if (window.LifeCanvas && typeof window.LifeCanvas.openQuickResourceEditor === "function") {
+              window.LifeCanvas.openQuickResourceEditor(e.currentTarget, state.goalYear, aid);
+            } else {
+              window.LifeCanvas?.openStudio?.(state.goalYear, { step: 2, focusAreaId: aid });
+            }
+          });
+
+          cardPill.append(mainBtn, editResBtn);
+          pillsWrap.appendChild(cardPill);
+        }
+
+        const capBadge = document.createElement("div");
+        const activeGoalTotal = allYearGoals.length;
+        capBadge.className = "recommended-goals-indicator" + (activeGoalTotal > 6 ? " is-amber" : "");
+        capBadge.title = t("lcRecommendedGoalsTip");
+        capBadge.textContent = t("lcRecommendedGoals", activeGoalTotal);
+
+        resStrip.append(pillsWrap, capBadge);
+        wrap.appendChild(resStrip);
+      }
     }
 
     if (horizon !== "year" && yearGoals.length > 0) {
@@ -10124,6 +11382,101 @@
       wrap.appendChild(summaryBar);
     }
 
+    const buildDeferredGoalsShelf = () => {
+      if (horizon !== "year" || deferredYearGoals.length === 0) return null;
+      const shelf = document.createElement("details");
+      shelf.className = "deferred-goals-shelf";
+      if (state.deferredShelfOpen !== false) shelf.open = true;
+      shelf.addEventListener("toggle", () => {
+        state.deferredShelfOpen = shelf.open;
+      });
+
+      const summary = document.createElement("summary");
+      summary.className = "deferred-goals-summary";
+      const sumLeft = document.createElement("span");
+      sumLeft.className = "deferred-goals-summary-title";
+      sumLeft.textContent = t("lcDeferredShelfTitle", deferredYearGoals.length);
+      const sumSub = document.createElement("span");
+      sumSub.className = "deferred-goals-summary-sub";
+      sumSub.textContent = t("lcDeferredShelfSub");
+      summary.append(sumLeft, sumSub);
+      shelf.appendChild(summary);
+
+      const listEl = document.createElement("div");
+      listEl.className = "deferred-goals-list";
+      const nextYr = ctx.year + 1;
+
+      for (const dg of deferredYearGoals) {
+        const row = document.createElement("div");
+        row.className = "deferred-goal-row";
+        row.dataset.deferredGoalId = dg.id;
+
+        const thumb = document.createElement("div");
+        thumb.className = "deferred-goal-thumb";
+        if (dg.cover_image) {
+          const img = document.createElement("img");
+          img.src = goalCoverUrl(dg.cover_image);
+          img.alt = "";
+          img.loading = "lazy";
+          thumb.appendChild(img);
+        } else {
+          thumb.style.background = getVisionAreaGradient(dg, 0);
+          thumb.textContent = dg.icon || getGoalAreaIcon(dg.area) || "🌱";
+        }
+
+        const info = document.createElement("div");
+        info.className = "deferred-goal-info";
+        const titleRow = document.createElement("div");
+        titleRow.className = "deferred-goal-title-row";
+        const ttl = document.createElement("strong");
+        ttl.className = "deferred-goal-title";
+        ttl.textContent = dg.title;
+        const areaTag = document.createElement("span");
+        areaTag.className = "deferred-goal-area-pill";
+        areaTag.textContent = `${getGoalAreaIcon(dg.area)} ${getGoalAreaLabel(dg.area)}`;
+        titleRow.append(ttl, areaTag);
+        info.appendChild(titleRow);
+        if ((dg.why || "").trim()) {
+          const whyP = document.createElement("p");
+          whyP.className = "deferred-goal-why";
+          whyP.textContent = dg.why.trim();
+          info.appendChild(whyP);
+        }
+
+        const actions = document.createElement("div");
+        actions.className = "deferred-goal-actions";
+
+        const btnActivate = document.createElement("button");
+        btnActivate.type = "button";
+        btnActivate.className = "secondary-btn goal-small-btn";
+        btnActivate.textContent = t("lcActivateThisYearBtn");
+        btnActivate.addEventListener("click", () => {
+          patchGoalQuick(dg.id, { status: "active" }, t("lcGoalActivatedToast"));
+        });
+
+        const btnNextYr = document.createElement("button");
+        btnNextYr.type = "button";
+        btnNextYr.className = "secondary-btn goal-small-btn";
+        btnNextYr.textContent = t("lcMoveToNextYearBtn", nextYr);
+        btnNextYr.addEventListener("click", () => {
+          patchGoalQuick(dg.id, { year: nextYr, status: "active" }, t("lcGoalMovedNextYearToast", nextYr));
+        });
+
+        const btnEdit = document.createElement("button");
+        btnEdit.type = "button";
+        btnEdit.className = "secondary-btn goal-small-btn";
+        btnEdit.textContent = t("lcEditShortBtn");
+        btnEdit.addEventListener("click", () => openGoalModal(dg));
+
+        actions.append(btnActivate, btnNextYr, btnEdit);
+        row.append(thumb, info, actions);
+        listEl.appendChild(row);
+      }
+
+      shelf.appendChild(listEl);
+      return shelf;
+    };
+
     // 4. Empty State or Vision Board / Execution Cards
     if (yearGoals.length === 0) {
       const empty = document.createElement("div");
@@ -10143,6 +11496,8 @@
       cta.addEventListener("click", () => openGoalModal(null));
       empty.append(ico, h3, p, cta);
       wrap.appendChild(empty);
+      const shelfEl = buildDeferredGoalsShelf();
+      if (shelfEl) wrap.appendChild(shelfEl);
       els.tasksContainer.appendChild(wrap);
       return;
     }
@@ -10171,7 +11526,10 @@
           );
 
         const card = document.createElement("article");
-        card.className = "vision-card" + (goal.cover_image ? " has-cover" : " no-cover");
+        card.className =
+          "vision-card" +
+          (goal.cover_image ? " has-cover" : " no-cover") +
+          (focusAreasOrder.has(areaKey) ? " is-focus-goal" : "");
         card.dataset.goalId = goal.id;
         card.style.setProperty("--goal-color", gColor);
 
@@ -10205,8 +11563,8 @@
         heroTop.className = "vision-card-top";
 
         const areaPill = document.createElement("span");
-        areaPill.className = "vision-area-pill";
-        areaPill.textContent = `${getGoalAreaIcon(goal.area)} ${getGoalAreaLabel(goal.area)}`;
+        areaPill.className = "vision-area-pill" + (focusAreasOrder.has(areaKey) ? " is-focus-pill" : "");
+        areaPill.textContent = `${focusAreasOrder.has(areaKey) ? "★ " : ""}${getGoalAreaIcon(goal.area)} ${getGoalAreaLabel(goal.area)}`;
 
         const heroTopRight = document.createElement("div");
         heroTopRight.className = "vision-card-top-right";
@@ -10306,7 +11664,7 @@
           const cntBtn = document.createElement("button");
           cntBtn.type = "button";
           cntBtn.className = "vision-notes-count-pill";
-          cntBtn.textContent = `📔 ${t("visionNotesCount", notesCount)}`;
+          setIconLabel(cntBtn, "journal", t("visionNotesCount", notesCount));
           cntBtn.addEventListener("click", (e) => {
             e.stopPropagation();
             openVisionDetailModal(goal.id, { scrollToNotes: true });
@@ -10317,7 +11675,7 @@
         const reflectBtn = document.createElement("button");
         reflectBtn.type = "button";
         reflectBtn.className = "vision-reflect-btn";
-        reflectBtn.textContent = `📔 ${t("visionReflectBtn")}`;
+        setIconLabel(reflectBtn, "journal", t("visionReflectBtn"));
         reflectBtn.addEventListener("click", (e) => {
           e.stopPropagation();
           if (window.DiaryShared && typeof window.DiaryShared.reflectOnGoal === "function") {
@@ -10337,6 +11695,8 @@
       }
 
       wrap.appendChild(grid);
+      const shelfEl = buildDeferredGoalsShelf();
+      if (shelfEl) wrap.appendChild(shelfEl);
       els.tasksContainer.appendChild(wrap);
       return;
     }
@@ -10427,7 +11787,7 @@
       const aiBtn = document.createElement("button");
       aiBtn.type = "button";
       aiBtn.className = "ai-spark-btn goal-ai-btn";
-      aiBtn.textContent = `✨ ${t("goalAiRoadmapBtn")}`;
+      setIconLabel(aiBtn, "sparkles", t("goalAiRoadmapBtn"));
       aiBtn.addEventListener("click", () => openGoalAiRoadmapModal(goal));
 
       const editBtn = document.createElement("button");
@@ -10523,7 +11883,7 @@
         const projHdr = document.createElement("div");
         projHdr.className = "goal-sub-section-header";
         const projTitle = document.createElement("span");
-        projTitle.textContent = `🎯 ${t("goalMilestonesSectionTitle")} (${sortedProjSgs.length})`;
+        setIconLabel(projTitle, "target", `${t("goalMilestonesSectionTitle")} (${sortedProjSgs.length})`);
         const projAddQuick = document.createElement("button");
         projAddQuick.type = "button";
         projAddQuick.className = "goal-tier-add-btn";
@@ -10657,7 +12017,7 @@
         const lifeHdr = document.createElement("div");
         lifeHdr.className = "goal-sub-section-header";
         const lifeTitle = document.createElement("span");
-        lifeTitle.textContent = `🌱 ${t("goalHabitsSectionTitle")} (${lifeSgs.length})`;
+        setIconLabel(lifeTitle, "sprout", `${t("goalHabitsSectionTitle")} (${lifeSgs.length})`);
         const lifeAddQuick = document.createElement("button");
         lifeAddQuick.type = "button";
         lifeAddQuick.className = "goal-tier-add-btn";
@@ -10971,7 +12331,7 @@
     const reflectBtn = document.createElement("button");
     reflectBtn.type = "button";
     reflectBtn.className = "primary-btn goal-small-btn";
-    reflectBtn.textContent = `📔 ${t("visionReflectBtn")}`;
+    setIconLabel(reflectBtn, "journal", t("visionReflectBtn"));
     reflectBtn.addEventListener("click", () => {
       closeVisionDetailModal();
       window.DiaryShared?.reflectOnGoal?.(goal);
@@ -10980,7 +12340,7 @@
     const aiBtn = document.createElement("button");
     aiBtn.type = "button";
     aiBtn.className = "ai-spark-btn goal-ai-btn";
-    aiBtn.textContent = `✨ ${t("goalAiRoadmapBtn")}`;
+    setIconLabel(aiBtn, "sparkles", t("goalAiRoadmapBtn"));
     aiBtn.addEventListener("click", () => openGoalAiRoadmapModal(goal));
 
     const editBtn = document.createElement("button");
@@ -10989,7 +12349,21 @@
     editBtn.textContent = t("goalEditTitle");
     editBtn.addEventListener("click", () => openGoalModal(goal));
 
-    actionsBar.append(reflectBtn, aiBtn, editBtn);
+    const deferToggleBtn = document.createElement("button");
+    deferToggleBtn.type = "button";
+    deferToggleBtn.className = "secondary-btn goal-small-btn vision-defer-toggle-btn";
+    const isDeferred = goal.status === "deferred";
+    deferToggleBtn.textContent = isDeferred ? t("lcReactivateQuickBtn") : t("lcDeferQuickBtn");
+    deferToggleBtn.addEventListener("click", async () => {
+      const nextSt = isDeferred ? "active" : "deferred";
+      const msg = isDeferred ? t("lcGoalActivatedToast") : t("lcGoalDeferredToast");
+      const updated = await patchGoalQuick(goal.id, { status: nextSt }, msg);
+      if (updated && nextSt === "deferred") {
+        closeVisionDetailModal();
+      }
+    });
+
+    actionsBar.append(reflectBtn, aiBtn, deferToggleBtn, editBtn);
     root.appendChild(actionsBar);
 
     // 3. Body Container: Unified 1-Plane Vertical Layout (Milestones top -> Habits below -> Linked Notes)
@@ -11057,7 +12431,7 @@
       projHdr.className = "vision-detail-tier-header";
       const projTitle = document.createElement("h3");
       projTitle.className = "vision-detail-tier-title";
-      projTitle.textContent = `🎯 ${t("goalMilestonesSectionTitle")}${projSgs.length ? ` (${projSgs.length})` : ""}`;
+      setIconLabel(projTitle, "target", `${t("goalMilestonesSectionTitle")}${projSgs.length ? ` (${projSgs.length})` : ""}`);
       const projAdd = document.createElement("button");
       projAdd.type = "button";
       projAdd.className = "goal-tier-add-btn";
@@ -11172,7 +12546,7 @@
       lifeHdr.className = "vision-detail-tier-header";
       const lifeTitle = document.createElement("h3");
       lifeTitle.className = "vision-detail-tier-title";
-      lifeTitle.textContent = `🌱 ${t("goalHabitsSectionTitle")}${lifeSgs.length ? ` (${lifeSgs.length})` : ""}`;
+      setIconLabel(lifeTitle, "sprout", `${t("goalHabitsSectionTitle")}${lifeSgs.length ? ` (${lifeSgs.length})` : ""}`);
       const lifeAdd = document.createElement("button");
       lifeAdd.type = "button";
       lifeAdd.className = "goal-tier-add-btn";
@@ -12376,15 +13750,28 @@
       els.detailStepsList.appendChild(li);
     }
 
-    // My Day
+    // My Day & MIT
     const todayForDetail = todayISO();
-    const inMyDay = window.MyDay
-      ? window.MyDay.getMyDayMembership(task, todayForDetail, getMyDayHiddenSet(todayForDetail)).bucket === "today"
-      : task.my_day_date === todayForDetail;
+    const detailMembership = window.MyDay
+      ? window.MyDay.getMyDayMembership(task, todayForDetail, getMyDayHiddenSet(todayForDetail))
+      : { bucket: task.my_day_date === todayForDetail ? "today" : null };
+    const inMyDay = detailMembership.bucket === "today" || detailMembership.bucket === "mit";
     els.detailMyDayBtn.classList.toggle("active", inMyDay);
     els.detailMyDayBtn.title = inMyDay ? t("inMyDayLabel") : t("addMyDayLabel");
     els.detailMyDayLabel.textContent = t("detailMyDayShort");
     els.detailMyDayRemove.classList.toggle("hidden", !inMyDay);
+
+    if (els.detailMitBtn) {
+      const isMitToday = task.mit_date === todayForDetail;
+      els.detailMitBtn.classList.toggle("active", isMitToday);
+      els.detailMitBtn.title = isMitToday ? t("mitSwitchSlotTitle") : t("mitSetBtn");
+      if (els.detailMitLabel) {
+        els.detailMitLabel.textContent = isMitToday ? `MIT #${task.mit_rank || 1}` : t("mitSetBtn");
+      }
+      if (els.detailMitRemove) {
+        els.detailMitRemove.classList.toggle("hidden", !isMitToday);
+      }
+    }
 
     // Compact When summary + collapsible drawer
     const endDate = getTaskEnd(task);
@@ -12615,6 +14002,11 @@
     if (state.visionDetailGoalId) renderVisionDetailModal();
     syncMobileBottomNav();
     syncMobileFab();
+    if (document.body.classList.contains("reflection-mode")) {
+      window.dispatchEvent(new CustomEvent("localtodo:tasks-updated"));
+      window.DiaryReviews?.onTasksMutated?.();
+    }
+    window.dispatchEvent(new CustomEvent("localtodo:state-rendered"));
   }
 
   function openMobileAddSheet() {
@@ -12693,6 +14085,19 @@
       d.className = "popover-divider";
       menu.appendChild(d);
     };
+
+    addItem(`🧭 ${t("lcCompassBtnTitle")}`, () => {
+      const cBtn = $("btn-life-compass");
+      if (window.LifeCanvas && typeof window.LifeCanvas.toggleCompassPopover === "function") {
+        window.LifeCanvas.toggleCompassPopover(cBtn || btn);
+      }
+    });
+    if (state.activeView === "goals" && (state.goalHorizon || "year") === "year") {
+      addItem(`✨ ${t("lcStudioBtn")}`, () => {
+        window.LifeCanvas?.openStudio?.(state.goalYear);
+      });
+    }
+    addDivider();
 
     const isCalTG = isCalendarTimeGridActive();
     if (isCalTG) {
@@ -13461,6 +14866,10 @@
     closeFluentReminderPopover();
     closeHashAutocomplete();
     closeCalendarQuickAddPopover();
+    closeMitPopover();
+    if (window.LifeCanvas && typeof window.LifeCanvas.closeCompassPopover === "function") {
+      window.LifeCanvas.closeCompassPopover();
+    }
   }
 
   function selectTask(taskId) {
@@ -13491,6 +14900,7 @@
     if (changed && els.detailBody) {
       els.detailBody.scrollTop = 0;
     }
+    window.dispatchEvent(new CustomEvent("localtodo:task-selected", { detail: { taskId: state.selectedTaskId } }));
   }
 
   // Mutations
@@ -13513,6 +14923,7 @@
         };
       }
       state.yearVisions = fetchedVisions;
+      state.coachingPrompts = (data.coaching_prompts && typeof data.coaching_prompts === "object") ? data.coaching_prompts : {};
       state.wheelReviews = data.wheel_reviews || [];
       state.lifeAreas = data.life_areas || [];
       state.externalCalendars = data.external_calendars || [];
@@ -13681,7 +15092,9 @@
           listId: undefined
         };
 
-    const viewListId = state.activeView.startsWith("list:") ? state.activeView.slice(5) : null;
+    const viewListId = document.body.classList.contains("reflection-mode")
+      ? null
+      : (state.activeView.startsWith("list:") ? state.activeView.slice(5) : null);
     const resolvedListId =
       overrides.list_id !== undefined
         ? overrides.list_id
@@ -13763,7 +15176,9 @@
       duration_minutes: resolvedDuration,
       recurrence: resolvedRecurrence,
       status: resolvedStatus,
-      priority: resolvedPriority
+      priority: resolvedPriority,
+      mit_date: overrides.mit_date !== undefined ? overrides.mit_date : null,
+      mit_rank: overrides.mit_rank !== undefined ? overrides.mit_rank : null
     };
 
     try {
@@ -13775,6 +15190,7 @@
       setTimeout(() => {
         if (state.justCreatedTaskId === created.id) state.justCreatedTaskId = null;
       }, 400);
+      syncLocalMitSlotConflict(created);
       state.tasks.unshift(created);
       renderAll();
       return created;
@@ -13910,7 +15326,7 @@
       if (checkboxEl) {
         state.completingTaskIds.add(task.id);
         checkboxEl.classList.add("checked", "anim-complete-pop");
-        const container = checkboxEl.closest(".task-row, .board-card, .tg-event-block");
+        const container = checkboxEl.closest(".task-row, .board-card, .tg-event-block, .mit-slot-card");
         if (container) container.classList.add("anim-completing", "completed");
         await new Promise((resolve) => setTimeout(resolve, 260));
         state.completingTaskIds.delete(task.id);
@@ -14529,9 +15945,10 @@
     const tomorrow = addDaysISO(today, 1);
     const weekend = getThisWeekendISO(today);
     const nextWeek = getNextWeekISO(today);
-    const inMyDay = window.MyDay
-      ? window.MyDay.getMyDayMembership(task, today, getMyDayHiddenSet(today)).bucket === "today"
-      : task.my_day_date === today;
+    const ctxMembership = window.MyDay
+      ? window.MyDay.getMyDayMembership(task, today, getMyDayHiddenSet(today))
+      : { bucket: task.my_day_date === today ? "today" : null };
+    const inMyDay = ctxMembership.bucket === "today" || ctxMembership.bucket === "mit";
     const currentEnd = getTaskEnd(task);
     const isOverdue = Boolean(!task.completed && ((currentEnd && currentEnd < today) || (task.start_date && task.start_date < today)));
     const curPrio = task.priority || "none";
@@ -14733,7 +16150,24 @@
       updateTask(task.id, { important: !task.important });
     });
 
-    toggleRow.append(myDayBtn, starBtn);
+    const isMitTodayCtx = task.mit_date === today;
+    const mitBtn = document.createElement("button");
+    mitBtn.type = "button";
+    mitBtn.className = "ctx-chip-btn" + (isMitTodayCtx ? " active mit" : "");
+    const mitIc = document.createElement("span");
+    setTrustedSvg(mitIc, "target");
+    const mitSpan = document.createElement("span");
+    mitSpan.textContent = isMitTodayCtx ? `MIT #${task.mit_rank || 1}` : t("mitSetBtnShort");
+    mitBtn.append(mitIc, mitSpan);
+    mitBtn.title = isMitTodayCtx ? t("mitSwitchSlotTitle") : t("mitSetBtn");
+    mitBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const vAnchor = makeVirtualAnchor(mitBtn.getBoundingClientRect());
+      closeAllPopovers();
+      openMitReplaceOrAssign(task, vAnchor, today);
+    });
+
+    toggleRow.append(myDayBtn, mitBtn, starBtn);
     menu.appendChild(toggleRow);
 
     const div1 = document.createElement("div");
@@ -15499,6 +16933,13 @@
         applyThemeAndAccent();
       });
     }
+    if (els.segStyleGlass) {
+      els.segStyleGlass.addEventListener("click", () => {
+        state.designStyle = "glass";
+        localStorage.setItem("localTodo.designStyle", "glass");
+        applyThemeAndAccent();
+      });
+    }
 
     els.segThemeLight.addEventListener("click", () => {
       state.theme = "light";
@@ -16095,6 +17536,20 @@
       toggleTaskMyDay(task);
     });
 
+    if (els.detailMitBtn) {
+      els.detailMitBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const task = getTaskById(state.selectedTaskId);
+        if (!task) return;
+        const today = todayISO();
+        if (e.target.closest("#detail-mit-remove") && task.mit_date === today) {
+          removeTaskFromMit(task.id, today).then(() => showToast(t("mitRemovedToast")));
+          return;
+        }
+        openMitReplaceOrAssign(task, els.detailMitBtn, today);
+      });
+    }
+
     // Quick-pick progressive toggles in Detail Panel
     document.querySelectorAll("[data-toggle-quick]").forEach((btn) => {
       btn.addEventListener("click", (e) => {
@@ -16465,6 +17920,12 @@
         if (e.target === els.visionDetailModal) closeVisionDetailModal();
       });
     }
+    document.querySelectorAll("#goal-status-seg [data-goal-status]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.goalModalStatus = btn.dataset.goalStatus || "active";
+        syncGoalStatusSegUI();
+      });
+    });
     if (els.goalModalForm) {
       els.goalModalForm.addEventListener("submit", async (e) => {
         e.preventDefault();
@@ -16475,6 +17936,7 @@
           area: els.goalInputArea.value || "personal",
           icon: state.goalModalIcon || "🎯",
           color: state.goalModalColor || "blue",
+          status: state.goalModalStatus || "active",
           cover_image: state.goalModalCoverImage || null
         };
         if (!payload.title) return;
@@ -17000,6 +18462,16 @@
       });
     }
 
+    const btnSettingsGuide = $("btn-settings-life-os-guide");
+    if (btnSettingsGuide) {
+      btnSettingsGuide.addEventListener("click", () => {
+        els.settingsModal.classList.add("hidden");
+        if (window.PersonalOSTutorial && typeof window.PersonalOSTutorial.start === "function") {
+          window.PersonalOSTutorial.start({ startStep: 0 });
+        }
+      });
+    }
+
     enhanceNativeSelect(els.aiModelSelect, { compact: true });
     enhanceNativeSelect(els.importModeSelect, { compact: true });
     if (els.extCalColorSelect) enhanceNativeSelect(els.extCalColorSelect, { compact: true });
@@ -17041,16 +18513,46 @@
 
   window.LocalTodoBridge = {
     getState: () => state,
+    apiRequest,
     createTaskWithSmartDefaults,
     updateTask,
+    upsertTaskLocal: (task) => {
+      if (task && task.id) upsertTaskInState(task);
+    },
+    toggleTaskCompleted,
+    selectTask,
+    closeDetailPanel: () => {
+      if (state.selectedTaskId !== null) {
+        state.selectedTaskId = null;
+        renderDetailPanel();
+      }
+    },
+    mountWeeklyPlanTimeGrid,
+    loadExternalEventsForRange,
+    assignTaskToMitSlot,
+    removeTaskFromMit,
+    openMitPickerPopover,
+    openMitReplaceOrAssign,
+    openMitSlotSwitchPopover,
+    getArchivedListIdsSet,
+    getYearVisionForDate,
+    updateGoal: patchGoalQuick,
+    saveCoachingPrompts,
     loadBootstrap,
     showToast,
     openFluentSelectPopover,
     openLifeAreasModal,
     openGoalModal,
     openSubGoalModal,
+    openVisionDetailModal,
     getGoalAreaLabel,
+    getGoalAreaIcon,
+    getGoalAreaColor,
+    goalCoverUrl,
     flushNorthStarSave,
+    refreshGoalsView: () => {
+      renderAll();
+    },
     openGoalsVisionYear: (year) => {
       state.goalHorizon = "year";
       localStorage.setItem("localTodo.goalHorizon", "year");
@@ -17088,6 +18590,9 @@
       }
     }
     if (state.pendingNorthStarSave) return true;
+    if (window.DiaryShared && typeof window.DiaryShared.isEditingDiary === "function" && window.DiaryShared.isEditingDiary()) {
+      return true;
+    }
     if (window.DiaryReviews && typeof window.DiaryReviews.isEditingReview === "function" && window.DiaryReviews.isEditingReview()) {
       return true;
     }

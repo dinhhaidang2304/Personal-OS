@@ -1,0 +1,664 @@
+/* ==========================================================================
+   Personal OS — "Calm Coaching Studio" Visual Polish & "Liquid Glass" Style
+   Zero-build Vanilla CSS · Fluent 2 | Material 3 | Liquid Glass (Light & Dark)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. CALM COACHING STUDIO — SHARED FOUNDATION (Fluent 2, Material 3, Glass)
+   -------------------------------------------------------------------------- */
+:root {
+  --font-sans: 'Plus Jakarta Sans', 'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  --font-editorial: 'Newsreader', Georgia, 'Times New Roman', serif;
+
+  /* Warm Amber Focus — Reserved strictly for North Star, 3 Focus Areas, 3 MITs, Must-Win & Yes/No Compass */
+  --studio-amber: #b86b14;
+  --studio-amber-strong: #9a5409;
+  --studio-amber-soft: rgba(217, 130, 32, 0.11);
+  --studio-amber-soft-hover: rgba(217, 130, 32, 0.18);
+  --studio-amber-rim: rgba(201, 122, 40, 0.34);
+  --studio-amber-glow: 0 8px 26px -10px rgba(201, 122, 40, 0.32);
+
+  /* De-boxed calm neutral surface for operational tasks */
+  --studio-ops-bg: rgba(15, 23, 42, 0.022);
+  --studio-ops-border: rgba(15, 23, 42, 0.055);
+}
+
+body[data-theme="dark"] {
+  --studio-amber: #f2b75e;
+  --studio-amber-strong: #ffd085;
+  --studio-amber-soft: rgba(242, 183, 94, 0.13);
+  --studio-amber-soft-hover: rgba(242, 183, 94, 0.21);
+  --studio-amber-rim: rgba(242, 183, 94, 0.36);
+  --studio-amber-glow: 0 10px 30px -10px rgba(242, 183, 94, 0.28);
+
+  --studio-ops-bg: rgba(255, 255, 255, 0.024);
+  --studio-ops-border: rgba(255, 255, 255, 0.065);
+}
+
+/* Uniform thin-stroke structural SVG icons */
+.ui-svg {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  vertical-align: -0.18em;
+}
+
+.ui-inline-ic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.ui-inline-ic > .ui-svg {
+  width: 15px;
+  height: 15px;
+  vertical-align: middle;
+}
+
+.ui-ic-amber {
+  color: var(--studio-amber);
+}
+
+/* Editorial Typography for North Star & Life Canvas Studio (Vietnamese-safe line-height) */
+.north-star-title-input,
+.lc-compass-ns-title,
+.wp-compass-ns-compact,
+.lc-studio-header h2,
+.lc-studio-title {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  letter-spacing: -0.01em;
+  line-height: 1.44;
+}
+
+.north-star-title-input {
+  font-weight: 500;
+}
+
+/* Tabular Numerals for Calendar Hours, Breathing Room, MITs, Wheel & Mirror */
+.tg-hour-label,
+.tg-gutter-head,
+.tg-now-pill,
+.tg-event-time,
+.myday-mits-badge,
+.mit-slot-rank,
+.wheel-score-pill,
+.am-bar,
+.am-legend,
+.wp-breathing-bar,
+.wp-breathing-stats,
+.nav-count,
+.yr-sub-cnt,
+.lc-compass-focus-count,
+.ew-mit-meta,
+.time-badge,
+.goal-progress-pct {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Warm Amber Focus Hierarchy — North Star, 3 MITs Monument, Must-Win & Compass */
+.north-star-block {
+  border-color: var(--studio-amber-rim);
+  box-shadow: var(--studio-amber-glow);
+}
+
+.north-star-eyebrow {
+  color: var(--studio-amber);
+  letter-spacing: 0.07em;
+}
+
+.myday-mits-section {
+  border-color: var(--studio-amber-rim);
+  box-shadow: var(--studio-amber-glow);
+  transition: border-color 0.25s var(--ease-fluent), box-shadow 0.3s var(--ease-fluent), background 0.25s var(--ease-fluent);
+}
+
+.myday-mits-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--text-primary);
+}
+
+.myday-mits-title .ui-svg {
+  color: var(--studio-amber);
+}
+
+.myday-mits-badge {
+  background: var(--studio-amber-soft);
+  color: var(--studio-amber-strong);
+  border: 1px solid var(--studio-amber-rim);
+  transition: background 0.25s var(--ease-fluent), box-shadow 0.25s var(--ease-fluent), color 0.25s var(--ease-fluent);
+}
+
+.mit-slot-card.is-filled {
+  border-color: var(--studio-amber-rim);
+}
+
+.mit-slot-card.is-filled:hover {
+  border-color: var(--studio-amber);
+}
+
+/* Subtle warm glow celebration when 3/3 MITs are locked / completed */
+.myday-mits-section.is-all-done,
+.myday-mits-section:has(.myday-mits-badge.is-full) {
+  border-color: var(--studio-amber);
+  box-shadow: 0 0 0 1px var(--studio-amber-rim), 0 12px 32px -12px rgba(217, 130, 32, 0.42);
+}
+
+.myday-mits-badge.is-full {
+  background: var(--studio-amber);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 4px 14px -4px rgba(217, 130, 32, 0.55);
+}
+
+body[data-theme="dark"] .myday-mits-badge.is-full {
+  color: #1c1509;
+}
+
+/* De-boxed Operational Tasks Tier: calm, neutral, zero visual noise */
+.myday-ops-section {
+  background: var(--studio-ops-bg);
+  border: 1px solid var(--studio-ops-border);
+  border-radius: var(--radius-lg, 14px);
+  padding: 10px 12px 6px;
+  box-shadow: none;
+}
+
+.myday-ops-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-secondary);
+}
+
+.myday-ops-section .task-item {
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.myday-ops-section .task-item:hover {
+  border-color: var(--border-subtle);
+}
+
+/* Warm Amber accents for Yes/No Compass & Focus Areas */
+.lc-compass-sec-lbl,
+.lc-compass-question {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lc-compass-focus-item {
+  border-color: var(--studio-amber-rim);
+}
+
+.wp-sec-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.am-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* --------------------------------------------------------------------------
+   2. LIQUID GLASS DESIGN SYSTEM — body[data-style="glass"] (Light & Dark)
+   -------------------------------------------------------------------------- */
+body[data-style="glass"] {
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+
+  /* Light Mode Optical Glass Tokens */
+  --glass-island-bg: rgba(252, 253, 255, 0.62);
+  --glass-sidebar-bg: rgba(248, 251, 255, 0.56);
+  --glass-hero-bg: rgba(255, 252, 245, 0.68);
+  --glass-matte-bg: rgba(255, 255, 255, 0.78);
+  --glass-matte-hover: rgba(255, 255, 255, 0.90);
+  --glass-capsule-bg: rgba(255, 255, 255, 0.54);
+  --glass-capsule-hover: rgba(255, 255, 255, 0.78);
+  --glass-popover-bg: rgba(253, 254, 255, 0.88);
+  --glass-input-bg: rgba(255, 255, 255, 0.72);
+
+  --glass-border: rgba(255, 255, 255, 0.58);
+  --glass-border-subtle: rgba(15, 23, 42, 0.08);
+  --glass-rim-top: rgba(255, 255, 255, 0.86);
+  --glass-rim-bottom: rgba(15, 23, 42, 0.06);
+  --glass-shadow-island: 0 18px 44px -18px rgba(15, 23, 42, 0.18), 0 4px 12px -4px rgba(15, 23, 42, 0.07);
+  --glass-shadow-float: 0 20px 50px -14px rgba(15, 23, 42, 0.24), 0 4px 14px -4px rgba(15, 23, 42, 0.10);
+  --glass-scrim: rgba(241, 245, 252, 0.36);
+
+  /* Override base surface tokens so existing components inherit glass tone cleanly */
+  --bg-sidebar: var(--glass-sidebar-bg);
+  --bg-main: transparent;
+  --bg-card: var(--glass-matte-bg);
+  --bg-card-hover: var(--glass-matte-hover);
+  --bg-panel: rgba(252, 253, 255, 0.74);
+  --bg-input: var(--glass-input-bg);
+  --bg-pill: rgba(255, 255, 255, 0.58);
+  --bg-pill-hover: rgba(255, 255, 255, 0.82);
+  --bg-popover: var(--glass-popover-bg);
+  --border-subtle: rgba(15, 23, 42, 0.085);
+  --border-strong: rgba(15, 23, 42, 0.15);
+
+  --studio-ops-bg: rgba(255, 255, 255, 0.42);
+  --studio-ops-border: rgba(255, 255, 255, 0.55);
+
+  position: relative;
+  background-color: #e8eef7;
+}
+
+body[data-style="glass"][data-theme="dark"] {
+  /* Dark Mode Optical Glass Tokens */
+  --glass-island-bg: rgba(18, 22, 33, 0.62);
+  --glass-sidebar-bg: rgba(15, 19, 29, 0.58);
+  --glass-hero-bg: rgba(34, 28, 22, 0.64);
+  --glass-matte-bg: rgba(24, 28, 40, 0.78);
+  --glass-matte-hover: rgba(34, 40, 56, 0.88);
+  --glass-capsule-bg: rgba(255, 255, 255, 0.09);
+  --glass-capsule-hover: rgba(255, 255, 255, 0.16);
+  --glass-popover-bg: rgba(20, 24, 35, 0.90);
+  --glass-input-bg: rgba(255, 255, 255, 0.08);
+
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-border-subtle: rgba(255, 255, 255, 0.08);
+  --glass-rim-top: rgba(255, 255, 255, 0.28);
+  --glass-rim-bottom: rgba(255, 255, 255, 0.06);
+  --glass-shadow-island: 0 22px 54px -18px rgba(0, 0, 0, 0.62), 0 6px 16px -6px rgba(0, 0, 0, 0.36);
+  --glass-shadow-float: 0 26px 60px -14px rgba(0, 0, 0, 0.72), 0 6px 18px -4px rgba(0, 0, 0, 0.42);
+  --glass-scrim: rgba(8, 12, 22, 0.44);
+
+  --bg-sidebar: var(--glass-sidebar-bg);
+  --bg-main: transparent;
+  --bg-card: var(--glass-matte-bg);
+  --bg-card-hover: var(--glass-matte-hover);
+  --bg-panel: rgba(18, 22, 33, 0.78);
+  --bg-input: var(--glass-input-bg);
+  --bg-pill: rgba(255, 255, 255, 0.09);
+  --bg-pill-hover: rgba(255, 255, 255, 0.16);
+  --bg-popover: var(--glass-popover-bg);
+  --border-subtle: rgba(255, 255, 255, 0.10);
+  --border-strong: rgba(255, 255, 255, 0.18);
+
+  --studio-ops-bg: rgba(16, 20, 30, 0.46);
+  --studio-ops-border: rgba(255, 255, 255, 0.09);
+
+  background-color: #0b101b;
+}
+
+/* Continuous Spatial Ambient Backdrop (Wallpaper or Curated Spatial Mesh) */
+body[data-style="glass"]::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(ellipse 72% 62% at 12% 10%, rgba(120, 172, 255, 0.42), transparent 62%),
+    radial-gradient(ellipse 64% 58% at 88% 14%, rgba(246, 186, 118, 0.34), transparent 60%),
+    radial-gradient(ellipse 70% 60% at 52% 94%, rgba(154, 198, 240, 0.36), transparent 64%),
+    linear-gradient(155deg, #eaf0fa 0%, #f4efe8 50%, #e4edf7 100%);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+body[data-style="glass"][data-theme="dark"]::before {
+  background-image:
+    radial-gradient(ellipse 68% 58% at 14% 12%, rgba(56, 108, 210, 0.34), transparent 62%),
+    radial-gradient(ellipse 60% 54% at 86% 18%, rgba(214, 134, 54, 0.24), transparent 60%),
+    radial-gradient(ellipse 68% 58% at 50% 94%, rgba(36, 98, 128, 0.28), transparent 64%),
+    linear-gradient(155deg, #0b101c 0%, #111626 52%, #0c1320 100%);
+}
+
+/* When user selects a wallpaper preset or custom image, refract it continuously across whole app */
+body[data-style="glass"].has-ambient-wallpaper::before {
+  background-image: var(--app-ambient-bg);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transform: scale(1.02);
+}
+
+/* Balanced Luminance Scrim for WCAG AA+ Contrast over Sunset / Ocean / Mountains */
+body[data-style="glass"]::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: transparent;
+}
+
+body[data-style="glass"].has-ambient-wallpaper::after {
+  background: var(--glass-scrim);
+}
+
+body[data-style="glass"] #app {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+}
+
+/* Prevent duplicate wallpaper inside #main-area so Sidebar + Main + Diary share one unified backdrop */
+body[data-style="glass"] #main-area,
+body[data-style="glass"] #main-area.has-custom-bg {
+  background-image: none !important;
+  background-color: var(--glass-island-bg);
+}
+
+body[data-style="glass"] #main-area.has-custom-bg::before {
+  display: none;
+}
+
+/* Keep text crisp inside glass main area even when has-custom-bg is set */
+body[data-style="glass"] #main-area.has-custom-bg .main-header {
+  color: var(--text-primary);
+}
+
+/* --------------------------------------------------------------------------
+   3. SPATIAL ISLANDS (Desktop > 768px) & MOBILE FULL-BLEED (<= 768px)
+   -------------------------------------------------------------------------- */
+@media (min-width: 769px) {
+  body[data-style="glass"] #app.app-shell {
+    padding: 10px;
+    gap: 12px;
+  }
+
+  body[data-style="glass"] #sidebar.sidebar {
+    border-radius: 22px;
+    background: var(--glass-sidebar-bg);
+    backdrop-filter: blur(26px) saturate(165%);
+    -webkit-backdrop-filter: blur(26px) saturate(165%);
+    border: 1px solid var(--glass-border);
+    box-shadow:
+      inset 0 1px 0 var(--glass-rim-top),
+      inset 0 -1px 0 var(--glass-rim-bottom),
+      var(--glass-shadow-island);
+    overflow: hidden;
+  }
+
+  body[data-style="glass"] #main-area.main-area {
+    border-radius: 22px;
+    background: var(--glass-island-bg);
+    backdrop-filter: blur(24px) saturate(165%);
+    -webkit-backdrop-filter: blur(24px) saturate(165%);
+    border: 1px solid var(--glass-border);
+    box-shadow:
+      inset 0 1px 0 var(--glass-rim-top),
+      inset 0 -1px 0 var(--glass-rim-bottom),
+      var(--glass-shadow-island);
+    overflow: hidden;
+  }
+
+  body[data-style="glass"] #detail-panel.detail-panel:not(.hidden) {
+    border-radius: 22px;
+    background: var(--bg-panel);
+    backdrop-filter: blur(28px) saturate(170%);
+    -webkit-backdrop-filter: blur(28px) saturate(170%);
+    border: 1px solid var(--glass-border);
+    box-shadow:
+      inset 0 1px 0 var(--glass-rim-top),
+      inset 0 -1px 0 var(--glass-rim-bottom),
+      var(--glass-shadow-island);
+    overflow: hidden;
+  }
+}
+
+@media (max-width: 768px) {
+  body[data-style="glass"] #app.app-shell {
+    padding: 0;
+    gap: 0;
+  }
+
+  body[data-style="glass"] #main-area.main-area {
+    border-radius: 0;
+    border: none;
+    background: var(--glass-island-bg);
+    backdrop-filter: blur(20px) saturate(155%);
+    -webkit-backdrop-filter: blur(20px) saturate(155%);
+  }
+
+  body[data-style="glass"] #sidebar.sidebar {
+    background: var(--glass-popover-bg);
+    backdrop-filter: blur(26px) saturate(165%);
+    -webkit-backdrop-filter: blur(26px) saturate(165%);
+    border-right: 1px solid var(--glass-border);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. HEADER, FLOATING CAPSULES & NLP QUICK-ADD BAR
+   -------------------------------------------------------------------------- */
+body[data-style="glass"] .main-header {
+  background: transparent;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--glass-border-subtle);
+  box-shadow: none;
+}
+
+body[data-style="glass"] .main-header .view-subtitle,
+body[data-style="glass"] .main-header .header-sub {
+  color: var(--text-secondary);
+}
+
+body[data-style="glass"] .main-header .header-btn,
+body[data-style="glass"] .main-header .icon-btn,
+body[data-style="glass"] .main-header .view-mode-btn,
+body[data-style="glass"] .diary-wrapup-hdr-btn,
+body[data-style="glass"] .life-canvas-studio-trigger-btn {
+  height: 32px;
+  min-height: 32px;
+  border-radius: 999px;
+  background: var(--glass-capsule-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-rim-top);
+  transition: background 0.18s var(--ease-fluent), border-color 0.18s var(--ease-fluent), transform 0.14s var(--ease-fluent);
+}
+
+body[data-style="glass"] .main-header .header-btn:hover,
+body[data-style="glass"] .main-header .icon-btn:hover,
+body[data-style="glass"] .main-header .view-mode-btn:hover,
+body[data-style="glass"] .diary-wrapup-hdr-btn:hover {
+  background: var(--glass-capsule-hover);
+  transform: translateY(-0.5px);
+}
+
+body[data-style="glass"] .life-canvas-studio-trigger-btn {
+  background: var(--studio-amber-soft);
+  border-color: var(--studio-amber-rim);
+  color: var(--studio-amber-strong);
+}
+
+body[data-style="glass"] .life-canvas-studio-trigger-btn:hover {
+  background: var(--studio-amber-soft-hover);
+  border-color: var(--studio-amber);
+}
+
+/* Floating Glass Capsule for Quick-Add NLP Bar */
+body[data-style="glass"] .add-task-card {
+  border-radius: 18px;
+  background: var(--glass-matte-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 1px 0 var(--glass-rim-top),
+    0 10px 26px -12px rgba(15, 23, 42, 0.16);
+}
+
+body[data-style="glass"][data-theme="dark"] .add-task-card {
+  box-shadow:
+    inset 0 1px 0 var(--glass-rim-top),
+    0 12px 30px -12px rgba(0, 0, 0, 0.48);
+}
+
+body[data-style="glass"] .add-task-card:focus-within {
+  border-color: var(--accent);
+  box-shadow:
+    inset 0 1px 0 var(--glass-rim-top),
+    0 0 0 3px var(--accent-soft),
+    0 14px 32px -12px rgba(15, 23, 42, 0.2);
+}
+
+/* Sidebar active navigation pill */
+body[data-style="glass"] .nav-item {
+  border-radius: 12px;
+}
+
+body[data-style="glass"] .nav-item.active {
+  background: var(--glass-capsule-hover);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-rim-top), 0 4px 12px -6px rgba(15, 23, 42, 0.14);
+}
+
+body[data-style="glass"] .search-box {
+  border-radius: 999px;
+  background: var(--glass-input-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-rim-top);
+}
+
+/* --------------------------------------------------------------------------
+   5. OPTICAL CONTRAST TIERS (WCAG AA+)
+   -------------------------------------------------------------------------- */
+
+/* TIER 1: Refractive Hero Glass (North Star, 3 MITs, Must-Win, Yes/No Compass) */
+body[data-style="glass"] .north-star-block,
+body[data-style="glass"] .myday-mits-section,
+body[data-style="glass"] .life-canvas-invite-banner,
+body[data-style="glass"] .wp-must-win-section {
+  background: var(--glass-hero-bg);
+  border: 1px solid var(--studio-amber-rim);
+  border-radius: 20px;
+  box-shadow:
+    inset 0 1px 0 var(--glass-rim-top),
+    inset 0 -1px 0 var(--glass-rim-bottom),
+    var(--studio-amber-glow);
+}
+
+body[data-style="glass"] .mit-slot-card.is-filled {
+  background: var(--glass-matte-bg);
+  border: 1px solid var(--studio-amber-rim);
+  border-radius: 15px;
+  box-shadow: inset 0 1px 0 var(--glass-rim-top), 0 6px 18px -10px rgba(15, 23, 42, 0.18);
+}
+
+body[data-style="glass"] .mit-slot-card:not(.is-filled) {
+  background: rgba(255, 255, 255, 0.28);
+  border: 1px dashed var(--studio-amber-rim);
+  border-radius: 15px;
+}
+
+body[data-style="glass"][data-theme="dark"] .mit-slot-card:not(.is-filled) {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* TIER 2: Etched Matte Glass (Tasks, Time-Grid, Reviews, Detail, Modals, Popovers) */
+body[data-style="glass"] .task-item {
+  border-radius: 14px;
+  background: var(--glass-matte-bg);
+  border: 1px solid var(--glass-border-subtle);
+  box-shadow: inset 0 1px 0 var(--glass-rim-top);
+}
+
+body[data-style="glass"] .task-item:hover {
+  background: var(--glass-matte-hover);
+  border-color: var(--glass-border);
+}
+
+body[data-style="glass"] .tg-layout,
+body[data-style="glass"] .review-sheet,
+body[data-style="glass"] .diary-card,
+body[data-style="glass"] .settings-card {
+  background: var(--glass-matte-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  box-shadow:
+    inset 0 1px 0 var(--glass-rim-top),
+    inset 0 -1px 0 var(--glass-rim-bottom),
+    0 10px 28px -14px rgba(15, 23, 42, 0.18);
+}
+
+/* Floating Overlays: Modals, Popovers & Compass Card get full optical blur */
+body[data-style="glass"] .modal-card,
+body[data-style="glass"] .popover-menu,
+body[data-style="glass"] .fluent-select-popover,
+body[data-style="glass"] .fluent-date-popover,
+body[data-style="glass"] .fluent-recurrence-popover,
+body[data-style="glass"] .fluent-reminder-popover,
+body[data-style="glass"] .triage-action-popover,
+body[data-style="glass"] .diary-portal-popover,
+body[data-style="glass"] .lc-compass-popover {
+  background: var(--glass-popover-bg);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  box-shadow:
+    inset 0 1px 0 var(--glass-rim-top),
+    inset 0 -1px 0 var(--glass-rim-bottom),
+    var(--glass-shadow-float);
+}
+
+body[data-style="glass"] .lc-compass-popover {
+  border-color: var(--studio-amber-rim);
+}
+
+body[data-style="glass"] .fluent-segmented {
+  background: var(--glass-capsule-bg);
+  border: 1px solid var(--glass-border-subtle);
+  border-radius: 999px;
+  padding: 3px;
+}
+
+body[data-style="glass"] .fluent-seg-btn {
+  border-radius: 999px;
+}
+
+body[data-style="glass"] .fluent-seg-btn.active {
+  background: var(--glass-matte-hover);
+  box-shadow: inset 0 1px 0 var(--glass-rim-top), 0 2px 8px -2px rgba(15, 23, 42, 0.16);
+}
+
+/* TIER 3: Reflection Mode & Tactile Sticky Notes Table */
+body[data-style="glass"].reflection-mode #main-area {
+  background: var(--glass-island-bg);
+}
+
+/* Preserve Zoho Notebook 6 signature tactile paper colors & grain while floating on glass table */
+body[data-style="glass"] .sticky-note {
+  border-radius: 18px;
+  box-shadow:
+    0 12px 28px -12px rgba(15, 23, 42, 0.22),
+    0 2px 6px rgba(15, 23, 42, 0.08);
+}
+
+body[data-style="glass"][data-theme="dark"] .sticky-note {
+  box-shadow:
+    0 16px 34px -12px rgba(0, 0, 0, 0.54),
+    0 2px 8px rgba(0, 0, 0, 0.28);
+}
+
+/* --------------------------------------------------------------------------
+   6. REDUCED MOTION ACCESSIBILITY
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .myday-mits-section,
+  .myday-mits-badge,
+  body[data-style="glass"] .main-header .header-btn,
+  body[data-style="glass"] .main-header .icon-btn,
+  body[data-style="glass"] .main-header .view-mode-btn,
+  body[data-style="glass"] .diary-wrapup-hdr-btn,
+  body[data-style="glass"] .life-canvas-studio-trigger-btn {
+    transition: none !important;
+    transform: none !important;
+  }
+}

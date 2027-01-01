@@ -9906,6 +9906,10 @@ body[data-style="material"] .cal-qa-submit {
   grid-template-columns: minmax(0, 1fr) 34px;
   gap: 8px;
 }
+.tg-layout.is-embedded-plan-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
 @media (max-width: 1020px) {
   .tg-layout,
   .tg-layout.rail-collapsed {
@@ -10251,6 +10255,23 @@ body[data-theme="dark"] .tg-event-block.task-block {
 .tg-event-block.task-block.selected {
   box-shadow: 0 0 0 2px var(--accent);
   z-index: 9;
+}
+.tg-event-block.task-block.is-must-win-block {
+  background: color-mix(in srgb, #d97706 18%, var(--bg-card));
+  border: 1.5px solid color-mix(in srgb, #d97706 58%, transparent);
+  border-left: 4px solid #d97706;
+  box-shadow: 0 2px 7px color-mix(in srgb, #d97706 20%, transparent);
+}
+body[data-theme="dark"] .tg-event-block.task-block.is-must-win-block {
+  background: color-mix(in srgb, #f59e0b 25%, var(--bg-card));
+  border-color: color-mix(in srgb, #fbbf24 52%, transparent);
+  border-left-color: #fbbf24;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+.tg-must-win-badge {
+  font-size: 11px;
+  line-height: 1;
+  flex-shrink: 0;
 }
 .tg-event-block.task-block.completed {
   opacity: 0.56;
@@ -13145,4 +13166,805 @@ body.static-mode .static-only {
   flex-wrap: wrap;
   gap: 8px;
   margin-top: 6px;
+}
+
+/* ==========================================================================
+   STAGE 2: 2-TIER MY DAY (3 MITs + YES/NO TRIAGE + OPERATIONS)
+   ========================================================================== */
+
+.myday-mits-section {
+  margin-bottom: 14px;
+  padding: 14px 16px 16px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--accent-soft) 52%, var(--bg-card));
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--border-subtle));
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--accent) 7%, rgba(0, 0, 0, 0.04));
+}
+
+body[data-style="material"] .myday-mits-section {
+  border-radius: 22px;
+  padding: 16px 18px 18px;
+  background: color-mix(in srgb, var(--m3-primary-container, var(--accent-soft)) 44%, var(--bg-card));
+}
+
+body[data-theme="dark"] .myday-mits-section {
+  background: color-mix(in srgb, var(--accent-soft) 36%, var(--bg-card));
+  border-color: color-mix(in srgb, var(--accent) 28%, var(--border-subtle));
+}
+
+.myday-mits-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.myday-mits-title-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.myday-mits-title {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.myday-mits-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: color-mix(in srgb, var(--accent) 14%, var(--bg-card));
+  color: var(--accent-text);
+  border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+}
+
+.myday-mits-badge.is-all-done {
+  background: color-mix(in srgb, #e69d24 22%, var(--bg-card));
+  color: #b26a00;
+  border-color: color-mix(in srgb, #e69d24 48%, transparent);
+}
+
+body[data-theme="dark"] .myday-mits-badge.is-all-done {
+  background: color-mix(in srgb, #f5b942 22%, var(--bg-card));
+  color: #ffd479;
+}
+
+.mit-focus-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.mit-focus-toggle-btn:hover {
+  background: var(--bg-pill-hover);
+  color: var(--text-primary);
+}
+
+.mit-focus-toggle-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.myday-mits-slots {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mit-slot-card {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 13px;
+  border-radius: 13px;
+  transition: background 140ms ease, border-color 140ms ease, box-shadow 140ms ease, transform 140ms ease;
+}
+
+body[data-style="material"] .mit-slot-card {
+  border-radius: 16px;
+}
+
+.mit-slot-card.is-filled {
+  background: var(--bg-card);
+  border: 1px solid color-mix(in srgb, var(--accent) 26%, var(--border-subtle));
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.045);
+  cursor: pointer;
+}
+
+.mit-slot-card.is-filled:hover {
+  border-color: color-mix(in srgb, var(--accent) 48%, var(--border-subtle));
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 12%, rgba(0, 0, 0, 0.06));
+}
+
+.mit-slot-card.is-filled.selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.mit-slot-card.is-filled.is-completed {
+  background: color-mix(in srgb, #2e9e5b 9%, var(--bg-card));
+  border-color: color-mix(in srgb, #2e9e5b 32%, var(--border-subtle));
+}
+
+.mit-slot-card.is-filled.is-completed .mit-card-title {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.mit-slot-card.is-empty {
+  background: color-mix(in srgb, var(--bg-card) 68%, transparent);
+  border: 1.5px dashed color-mix(in srgb, var(--accent) 32%, var(--border-subtle));
+  cursor: pointer;
+  color: var(--text-muted);
+}
+
+.mit-slot-card.is-empty:hover,
+.mit-slot-card.is-empty:focus-visible {
+  background: var(--bg-card);
+  border-color: var(--accent);
+  color: var(--text-primary);
+  outline: none;
+}
+
+.mit-rank-badge {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 800;
+  background: var(--accent);
+  color: #ffffff;
+}
+
+body[data-style="material"] .mit-rank-badge {
+  border-radius: 999px;
+}
+
+.mit-rank-badge.is-done {
+  background: #2e9e5b;
+}
+
+.mit-rank-badge.is-empty {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent-text);
+}
+
+.mit-empty-prompt {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.mit-card-body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.mit-card-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.mit-card-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 5px;
+}
+
+.mit-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1.5px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--bg-pill);
+  color: var(--text-secondary);
+}
+
+.mit-pill.is-goal {
+  background: color-mix(in srgb, var(--accent) 12%, var(--bg-card));
+  color: var(--accent-text);
+}
+
+.mit-card-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  opacity: 0.45;
+  transition: opacity 140ms ease;
+}
+
+.mit-slot-card:hover .mit-card-actions,
+.mit-slot-card:focus-within .mit-card-actions {
+  opacity: 1;
+}
+
+.mit-act-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-grid;
+  place-items: center;
+}
+
+.mit-act-btn:hover {
+  background: var(--bg-pill-hover);
+  color: var(--text-primary);
+}
+
+.mit-act-btn.danger:hover {
+  background: color-mix(in srgb, var(--danger, #c42b1c) 14%, transparent);
+  color: var(--danger, #c42b1c);
+}
+
+.mit-focus-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 12.5px;
+}
+
+.mit-focus-restore-btn {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mit-focus-restore-btn:hover {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+/* Trạm gác Yes/No Triage Strip */
+.myday-triage-strip {
+  margin-bottom: 14px;
+  border-radius: 13px;
+  border: 1px solid var(--border-subtle);
+  background: color-mix(in srgb, var(--bg-card) 86%, var(--bg-app));
+  overflow: hidden;
+}
+
+body[data-style="material"] .myday-triage-strip {
+  border-radius: 16px;
+}
+
+.myday-triage-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 13px;
+  cursor: pointer;
+  user-select: none;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.myday-triage-summary::-webkit-details-marker {
+  display: none;
+}
+
+.myday-triage-summary:hover {
+  background: var(--bg-pill-hover);
+  color: var(--text-primary);
+}
+
+.myday-triage-compass-btn {
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.myday-triage-compass-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.myday-triage-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.myday-triage-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 13px;
+  border-bottom: 1px solid color-mix(in srgb, var(--border-subtle) 65%, transparent);
+}
+
+.myday-triage-row:last-child {
+  border-bottom: none;
+}
+
+.myday-triage-task-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: left;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.myday-triage-task-title:hover {
+  color: var(--accent-text);
+}
+
+.myday-triage-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.triage-dec-btn {
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.triage-dec-btn.is-focus:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.triage-dec-btn.is-ops:hover {
+  background: var(--bg-pill-hover);
+  color: var(--text-primary);
+}
+
+.triage-dec-btn.is-no:hover {
+  background: color-mix(in srgb, var(--danger, #c42b1c) 12%, transparent);
+  border-color: color-mix(in srgb, var(--danger, #c42b1c) 40%, transparent);
+  color: var(--danger, #c42b1c);
+}
+
+/* Tier 2 Operations Section (calmer visual weight) */
+.myday-ops-section {
+  opacity: 0.96;
+}
+
+.myday-ops-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin: 10px 4px 6px;
+}
+
+.myday-ops-list .task-row {
+  background: color-mix(in srgb, var(--bg-card) 86%, var(--bg-app));
+}
+
+.myday-ops-calm-hint {
+  padding: 14px 16px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-muted);
+  border-radius: 12px;
+  border: 1px dashed var(--border-subtle);
+}
+
+/* Quick MIT button on regular task rows in My Day */
+.task-row-mit-btn {
+  opacity: 0;
+  border: 1px solid transparent;
+  background: transparent;
+  border-radius: 8px;
+  width: 26px;
+  height: 26px;
+  font-size: 13px;
+  cursor: pointer;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: opacity 130ms ease, background 130ms ease;
+}
+
+.task-row:hover .task-row-mit-btn,
+.task-row:focus-within .task-row-mit-btn {
+  opacity: 0.85;
+}
+
+.task-row-mit-btn:hover {
+  opacity: 1 !important;
+  background: var(--accent-soft);
+}
+
+/* Detail panel MIT chip */
+.detail-mit-chip.active {
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 42%, transparent);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.detail-mit-icon {
+  font-size: 13px;
+  line-height: 1;
+}
+
+/* Custom Floating MIT Picker & Slot Popovers */
+.mit-picker-popover,
+.mit-slot-switch-popover,
+.mit-replace-popover,
+.triage-action-popover {
+  position: fixed;
+  z-index: 1200;
+  min-width: 260px;
+  max-width: min(380px, calc(100vw - 20px));
+  padding: 10px;
+  border-radius: 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.18);
+}
+
+.mit-picker-popover {
+  width: min(370px, calc(100vw - 20px));
+}
+
+.mit-picker-header {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.mit-picker-input-row {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.mit-picker-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 7px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-app);
+  color: var(--text-primary);
+  font-size: 13px;
+}
+
+.mit-picker-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.mit-picker-create-btn {
+  padding: 0 12px;
+  border-radius: 9px;
+  border: none;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mit-picker-list {
+  max-height: 270px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.mit-picker-group-lbl {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  padding: 6px 6px 3px;
+}
+
+.mit-picker-item {
+  width: 100%;
+  text-align: left;
+  padding: 7px 9px;
+  border-radius: 9px;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mit-picker-item:hover {
+  background: var(--bg-pill-hover);
+}
+
+.mit-picker-item-title {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.mit-picker-item-meta {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.mit-picker-empty {
+  padding: 12px 8px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.mit-slot-opt-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.mit-rank-pill {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  display: inline-grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 800;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  flex-shrink: 0;
+}
+
+.mit-slot-opt-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   HEADER POLISH: UNIFIED 32px FROSTED-GLASS PILLS & TOOLS CAPSULE
+   ========================================================================== */
+
+.header-actions {
+  gap: 6px;
+}
+
+/* Unified 32px Compass Pill */
+#btn-life-compass.life-compass-trigger {
+  height: 32px;
+  min-width: 32px;
+  padding: 0 11px !important;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: color-mix(in srgb, var(--bg-card) 78%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--text-primary);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+body[data-style="material"] #btn-life-compass.life-compass-trigger {
+  border-radius: 999px;
+}
+#btn-life-compass.life-compass-trigger:hover,
+#btn-life-compass.life-compass-trigger.active {
+  border-color: color-mix(in srgb, var(--lc-warm-accent, #c97a1d) 48%, var(--border-subtle));
+  background: color-mix(in srgb, #f59e0b 14%, var(--bg-card));
+  color: var(--lc-warm-accent, #b45309);
+}
+.main-area.has-custom-bg #btn-life-compass.life-compass-trigger {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.main-area.has-custom-bg #btn-life-compass.life-compass-trigger:hover,
+.main-area.has-custom-bg #btn-life-compass.life-compass-trigger.active {
+  background: rgba(255, 255, 255, 0.24);
+  border-color: rgba(255, 255, 255, 0.38);
+  color: #ffffff;
+}
+
+/* Unified Frosted-Glass Tools Capsule */
+.header-tools-capsule {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 2px;
+  gap: 1px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: color-mix(in srgb, var(--bg-card) 78%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+body[data-style="material"] .header-tools-capsule {
+  border-radius: 999px;
+}
+.header-tools-capsule:not(:has(> .dropdown-wrap > .header-icon-btn:not(.hidden))) {
+  display: none !important;
+}
+.header-tools-capsule > .dropdown-wrap {
+  display: inline-flex;
+  align-items: center;
+}
+.header-tools-capsule > .dropdown-wrap:not(:has(> .header-icon-btn:not(.hidden))) {
+  display: none;
+}
+.header-tools-capsule .header-icon-btn {
+  width: 28px;
+  height: 26px;
+  border-radius: calc(var(--radius-sm) - 2px);
+  border: none;
+  background: transparent;
+  box-shadow: none;
+}
+body[data-style="material"] .header-tools-capsule .header-icon-btn {
+  border-radius: 999px;
+}
+.main-area.has-custom-bg .header-tools-capsule {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.main-area.has-custom-bg .header-tools-capsule .header-icon-btn {
+  background: transparent;
+  color: rgba(255, 255, 255, 0.9);
+}
+.main-area.has-custom-bg .header-tools-capsule .header-icon-btn:hover,
+.main-area.has-custom-bg .header-tools-capsule .header-icon-btn.active {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+/* Unified 32px Frosted-Glass Suggestions Button (active-only highlight) */
+.header-icon-btn.suggestions-prominent-btn {
+  width: 32px;
+  height: 32px;
+  margin-left: 0;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: color-mix(in srgb, var(--bg-card) 78%, transparent);
+  color: var(--text-primary);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+body[data-style="material"] .header-icon-btn.suggestions-prominent-btn {
+  border-radius: 999px;
+}
+.header-icon-btn.suggestions-prominent-btn:hover {
+  background: var(--bg-pill-hover);
+  color: var(--text-primary);
+  border-color: color-mix(in srgb, var(--accent) 36%, var(--border-subtle));
+}
+.header-icon-btn.suggestions-prominent-btn.active {
+  background: color-mix(in srgb, var(--accent) 18%, var(--bg-card));
+  color: var(--accent-text);
+  border-color: color-mix(in srgb, var(--accent) 52%, transparent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.main-area.has-custom-bg .header-icon-btn.suggestions-prominent-btn {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: rgba(255, 255, 255, 0.94);
+  box-shadow: none;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.main-area.has-custom-bg .header-icon-btn.suggestions-prominent-btn:hover {
+  background: rgba(255, 255, 255, 0.24);
+  border-color: rgba(255, 255, 255, 0.38);
+  color: #ffffff;
+}
+.main-area.has-custom-bg .header-icon-btn.suggestions-prominent-btn.active {
+  background: rgba(255, 255, 255, 0.28);
+  border-color: rgba(255, 255, 255, 0.52);
+  color: #ffffff;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.18);
+}
+
+/* Narrow window: collapse Compass label to icon */
+@media (max-width: 900px) {
+  #btn-life-compass.life-compass-trigger {
+    padding: 0 8px !important;
+  }
+  #btn-life-compass .life-compass-btn-lbl {
+    display: none;
+  }
+}
+
+.triage-goal-scroll {
+  max-height: 190px;
+  overflow-y: auto;
+}
+
+@media (max-width: 768px) {
+  .myday-mits-section {
+    padding: 12px;
+  }
+  .mit-card-actions,
+  .task-row-mit-btn {
+    opacity: 0.9;
+  }
+  .myday-triage-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .myday-triage-actions {
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
 }

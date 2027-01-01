@@ -13,6 +13,9 @@
   <link rel="apple-touch-icon" href="./icon-192.png" />
   <link rel="stylesheet" href="./styles.css" />
   <link rel="stylesheet" href="./diary.css" />
+  <link rel="stylesheet" href="./life-canvas.css" />
+  <link rel="stylesheet" href="./liquid-glass.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
 </head>
 <body data-theme="light" data-accent="blue">
   <!-- Hidden SVG Filter for Zoho Notebook Tactile Paper Grain (Zero external image!) -->
@@ -144,7 +147,7 @@
                   <circle cx="10" cy="10" r="1.4" fill="currentColor" stroke="none"/>
                 </svg>
               </span>
-              <span class="nav-label" id="nav-label-goals">Mục tiêu</span>
+              <span class="nav-label" id="nav-label-goals">Bức tranh cuộc đời</span>
               <span class="nav-count" data-count="goals"></span>
             </button>
           </li>
@@ -247,179 +250,202 @@
         </div>
 
         <div class="header-actions">
-          <!-- View Mode Dropdown -->
-          <div class="dropdown-wrap" id="view-mode-wrap">
-            <button id="btn-view-mode" class="header-icon-btn" title="Chế độ xem" aria-label="View mode" aria-haspopup="true" aria-expanded="false">
-              <span id="view-mode-icon" aria-hidden="true"></span>
+          <!-- Global Yes/No Life Compass (Visible in BOTH Work & Reflect modes; Alt+C) -->
+          <div class="dropdown-wrap life-compass-wrap" id="life-compass-wrap">
+            <button
+              type="button"
+              id="btn-life-compass"
+              class="header-icon-btn life-compass-trigger"
+              title="La bàn Yes/No (Alt+C)"
+              aria-label="La bàn Yes/No (Alt+C)"
+              aria-haspopup="dialog"
+              aria-expanded="false"
+            >
+              <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="10" cy="10" r="7.2"/>
+                <polygon points="12.9,7.1 11.1,11.1 7.1,12.9 8.9,8.9" fill="currentColor" fill-opacity="0.18"/>
+              </svg>
+              <span class="life-compass-btn-lbl" id="life-compass-btn-lbl">La bàn</span>
             </button>
-            <div id="view-mode-menu" class="popover-menu view-mode-popover hidden" role="menu">
-              <div class="popover-section-title" id="view-mode-menu-title">Chế độ xem</div>
-              <button type="button" class="popover-item view-mode-opt active" data-view-mode="list" role="menuitem">
-                <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
-                  <path d="M4 5.5h12M4 10h12M4 14.5h12"/>
-                </svg>
-                <span id="tab-label-list">Danh sách</span>
+            <div id="life-compass-popover" class="popover-menu life-compass-popover hidden" role="dialog" aria-label="La bàn Yes/No"></div>
+          </div>
+
+          <!-- Unified Header Tools Capsule (View Mode / Sort-Filter-Group / Background / List Options) -->
+          <div class="header-tools-capsule" id="header-tools-capsule">
+            <!-- View Mode Dropdown -->
+            <div class="dropdown-wrap" id="view-mode-wrap">
+              <button id="btn-view-mode" class="header-icon-btn" title="Chế độ xem" aria-label="View mode" aria-haspopup="true" aria-expanded="false">
+                <span id="view-mode-icon" aria-hidden="true"></span>
               </button>
-              <button type="button" class="popover-item view-mode-opt" data-view-mode="board" role="menuitem">
-                <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
-                  <rect x="3" y="3.5" width="3.8" height="11" rx="1"/>
-                  <rect x="8.1" y="3.5" width="3.8" height="8" rx="1"/>
-                  <rect x="13.2" y="3.5" width="3.8" height="13" rx="1"/>
-                </svg>
-                <span id="tab-label-board">Bảng</span>
-              </button>
-              <button type="button" class="popover-item view-mode-opt" data-view-mode="calendar" role="menuitem">
+              <div id="view-mode-menu" class="popover-menu view-mode-popover hidden" role="menu">
+                <div class="popover-section-title" id="view-mode-menu-title">Chế độ xem</div>
+                <button type="button" class="popover-item view-mode-opt active" data-view-mode="list" role="menuitem">
+                  <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                    <path d="M4 5.5h12M4 10h12M4 14.5h12"/>
+                  </svg>
+                  <span id="tab-label-list">Danh sách</span>
+                </button>
+                <button type="button" class="popover-item view-mode-opt" data-view-mode="board" role="menuitem">
+                  <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+                    <rect x="3" y="3.5" width="3.8" height="11" rx="1"/>
+                    <rect x="8.1" y="3.5" width="3.8" height="8" rx="1"/>
+                    <rect x="13.2" y="3.5" width="3.8" height="13" rx="1"/>
+                  </svg>
+                  <span id="tab-label-board">Bảng</span>
+                </button>
+                <button type="button" class="popover-item view-mode-opt" data-view-mode="calendar" role="menuitem">
+                  <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4.2" width="14" height="12.8" rx="2"/>
+                    <path d="M3 8.2h14M6.8 2.5v2.8M13.2 2.5v2.8"/>
+                  </svg>
+                  <span id="tab-label-calendar">Lịch</span>
+                </button>
+                <button type="button" class="popover-item view-mode-opt" data-view-mode="timeline" role="menuitem">
+                  <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+                    <path d="M3.5 5.5h7M6.5 10h9M4.5 14.5h6"/>
+                  </svg>
+                  <span id="tab-label-timeline">Tiến độ</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Sort, Filter & Group Dropdown -->
+            <div class="dropdown-wrap" id="sort-wrap">
+              <button id="btn-sort" class="header-icon-btn" title="Sắp xếp, lọc & nhóm" aria-label="Sort, filter & group" aria-haspopup="true" aria-expanded="false">
                 <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="3" y="4.2" width="14" height="12.8" rx="2"/>
-                  <path d="M3 8.2h14M6.8 2.5v2.8M13.2 2.5v2.8"/>
+                  <path d="M6.5 4v12M4 13.5L6.5 16 9 13.5M13.5 16V4M11 6.5L13.5 4 16 6.5"/>
                 </svg>
-                <span id="tab-label-calendar">Lịch</span>
+                <span id="sort-active-dot" class="btn-active-dot hidden"></span>
               </button>
-              <button type="button" class="popover-item view-mode-opt" data-view-mode="timeline" role="menuitem">
-                <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
-                  <path d="M3.5 5.5h7M6.5 10h9M4.5 14.5h6"/>
+              <div id="sort-menu" class="popover-menu view-controls-popover hidden" role="menu">
+                <div class="popover-tabs popover-tabs-3" role="tablist">
+                  <button type="button" class="popover-tab active" data-vc-tab="sort" id="vc-tab-sort" role="tab" aria-selected="true">
+                    <span id="vc-tab-sort-label">Sắp xếp</span>
+                    <span class="vc-tab-dot hidden" id="vc-dot-sort"></span>
+                  </button>
+                  <button type="button" class="popover-tab" data-vc-tab="filter" id="vc-tab-filter" role="tab" aria-selected="false">
+                    <span id="vc-tab-filter-label">Lọc</span>
+                    <span class="vc-tab-dot hidden" id="vc-dot-filter"></span>
+                  </button>
+                  <button type="button" class="popover-tab" data-vc-tab="group" id="vc-tab-group" role="tab" aria-selected="false">
+                    <span id="vc-tab-group-label">Nhóm</span>
+                    <span class="vc-tab-dot hidden" id="vc-dot-group"></span>
+                  </button>
+                </div>
+
+                <!-- Pane 1: Sort -->
+                <div id="vc-pane-sort" class="popover-tab-pane">
+                  <button type="button" class="popover-item active" data-sort="default" id="sort-opt-default">Mặc định</button>
+                  <button type="button" class="popover-item" data-sort="important" id="sort-opt-important">Mức độ quan trọng</button>
+                  <button type="button" class="popover-item" data-sort="priority" id="sort-opt-priority">Độ ưu tiên</button>
+                  <button type="button" class="popover-item" data-sort="due_date" id="sort-opt-due_date">Ngày kết thúc</button>
+                  <button type="button" class="popover-item" data-sort="deadline" id="sort-opt-deadline">Deadline</button>
+                  <button type="button" class="popover-item" data-sort="title" id="sort-opt-title">Theo bảng chữ cái (A-Z)</button>
+                  <button type="button" class="popover-item" data-sort="created_at" id="sort-opt-created_at">Ngày tạo mới nhất</button>
+                </div>
+
+                <!-- Pane 2: Filter -->
+                <div id="vc-pane-filter" class="popover-tab-pane hidden">
+                  <div class="popover-section-title" id="filter-sec-priority">Độ ưu tiên</div>
+                  <div class="vctrl-chip-grid" data-filter-group="priority">
+                    <button type="button" class="vctrl-chip active" data-filter-priority="all" id="filter-prio-all">Tất cả</button>
+                    <button type="button" class="vctrl-chip" data-filter-priority="high" id="filter-prio-high">Cao</button>
+                    <button type="button" class="vctrl-chip" data-filter-priority="medium" id="filter-prio-medium">Trung bình</button>
+                    <button type="button" class="vctrl-chip" data-filter-priority="low" id="filter-prio-low">Thấp</button>
+                    <button type="button" class="vctrl-chip" data-filter-priority="none" id="filter-prio-none">Không</button>
+                  </div>
+
+                  <div class="popover-section-title" id="filter-sec-status">Trạng thái</div>
+                  <div class="vctrl-chip-grid" data-filter-group="status">
+                    <button type="button" class="vctrl-chip active" data-filter-status="all" id="filter-status-all">Tất cả</button>
+                    <button type="button" class="vctrl-chip" data-filter-status="incomplete" id="filter-status-incomplete">Chưa xong</button>
+                    <button type="button" class="vctrl-chip" data-filter-status="in_progress" id="filter-status-in_progress">Đang làm</button>
+                    <button type="button" class="vctrl-chip" data-filter-status="completed" id="filter-status-completed">Đã xong</button>
+                  </div>
+
+                  <div class="popover-section-title" id="filter-sec-due">Thời hạn</div>
+                  <div class="vctrl-chip-grid" data-filter-group="due">
+                    <button type="button" class="vctrl-chip active" data-filter-due="all" id="filter-due-all">Tất cả</button>
+                    <button type="button" class="vctrl-chip" data-filter-due="overdue" id="filter-due-overdue">Quá hạn</button>
+                    <button type="button" class="vctrl-chip" data-filter-due="today" id="filter-due-today">Hôm nay</button>
+                    <button type="button" class="vctrl-chip" data-filter-due="has_date" id="filter-due-has_date">Có hạn</button>
+                    <button type="button" class="vctrl-chip" data-filter-due="no_date" id="filter-due-no_date">Chưa lên lịch</button>
+                  </div>
+
+                  <div class="popover-section-title" id="filter-sec-flags">Nhanh</div>
+                  <div class="vctrl-chip-grid" data-filter-group="flags">
+                    <button type="button" class="vctrl-chip" data-filter-flag="important" id="filter-flag-important">★ Quan trọng</button>
+                    <button type="button" class="vctrl-chip" data-filter-flag="recurring" id="filter-flag-recurring">🔁 Lặp lại</button>
+                    <button type="button" class="vctrl-chip" data-filter-flag="has_deadline" id="filter-flag-has_deadline"><svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><circle cx="10" cy="10" r="4"/><circle cx="10" cy="10" r="1.4" fill="currentColor" stroke="none"/></svg> Có Deadline</button>
+                  </div>
+                </div>
+
+                <!-- Pane 3: Group -->
+                <div id="vc-pane-group" class="popover-tab-pane hidden">
+                  <button type="button" class="popover-item active" data-group="none" id="group-opt-none">Không nhóm (Mặc định)</button>
+                  <button type="button" class="popover-item" data-group="priority" id="group-opt-priority">Theo độ ưu tiên</button>
+                  <button type="button" class="popover-item" data-group="due_date" id="group-opt-due_date">Theo ngày hạn</button>
+                  <button type="button" class="popover-item" data-group="list" id="group-opt-list">Theo danh sách</button>
+                  <button type="button" class="popover-item" data-group="status" id="group-opt-status">Theo trạng thái</button>
+                  <button type="button" class="popover-item" data-group="important" id="group-opt-important">Theo mức quan trọng</button>
+                </div>
+
+                <div id="vc-reset-wrap" class="vctrl-footer hidden">
+                  <button type="button" id="btn-vc-reset" class="vctrl-reset-btn">Đặt lại tất cả</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Smart List Background Picker -->
+            <div class="dropdown-wrap" id="bg-picker-wrap">
+              <button id="btn-bg-picker" class="header-icon-btn hidden" title="Chọn hình nền" aria-label="Choose background" aria-haspopup="true" aria-expanded="false">
+                <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3.8" width="14" height="12.4" rx="2"/>
+                  <circle cx="7.4" cy="8" r="1.3"/>
+                  <path d="M4.2 14.4l3.8-3.8 2.6 2.5 2.4-2.4 2.8 3.7"/>
                 </svg>
-                <span id="tab-label-timeline">Tiến độ</span>
               </button>
+              <div id="bg-picker-menu" class="popover-menu list-options-popover hidden" role="menu">
+                <div class="popover-section-title" id="smart-bg-title">Hình nền toàn trang</div>
+                <div id="smart-bg-picker"></div>
+              </div>
             </div>
-          </div>
 
-          <!-- Sort, Filter & Group Dropdown -->
-          <div class="dropdown-wrap" id="sort-wrap">
-            <button id="btn-sort" class="header-icon-btn" title="Sắp xếp, lọc & nhóm" aria-label="Sort, filter & group" aria-haspopup="true" aria-expanded="false">
-              <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M6.5 4v12M4 13.5L6.5 16 9 13.5M13.5 16V4M11 6.5L13.5 4 16 6.5"/>
-              </svg>
-              <span id="sort-active-dot" class="btn-active-dot hidden"></span>
-            </button>
-            <div id="sort-menu" class="popover-menu view-controls-popover hidden" role="menu">
-              <div class="popover-tabs popover-tabs-3" role="tablist">
-                <button type="button" class="popover-tab active" data-vc-tab="sort" id="vc-tab-sort" role="tab" aria-selected="true">
-                  <span id="vc-tab-sort-label">Sắp xếp</span>
-                  <span class="vc-tab-dot hidden" id="vc-dot-sort"></span>
-                </button>
-                <button type="button" class="popover-tab" data-vc-tab="filter" id="vc-tab-filter" role="tab" aria-selected="false">
-                  <span id="vc-tab-filter-label">Lọc</span>
-                  <span class="vc-tab-dot hidden" id="vc-dot-filter"></span>
-                </button>
-                <button type="button" class="popover-tab" data-vc-tab="group" id="vc-tab-group" role="tab" aria-selected="false">
-                  <span id="vc-tab-group-label">Nhóm</span>
-                  <span class="vc-tab-dot hidden" id="vc-dot-group"></span>
-                </button>
-              </div>
-
-              <!-- Pane 1: Sort -->
-              <div id="vc-pane-sort" class="popover-tab-pane">
-                <button type="button" class="popover-item active" data-sort="default" id="sort-opt-default">Mặc định</button>
-                <button type="button" class="popover-item" data-sort="important" id="sort-opt-important">Mức độ quan trọng</button>
-                <button type="button" class="popover-item" data-sort="priority" id="sort-opt-priority">Độ ưu tiên</button>
-                <button type="button" class="popover-item" data-sort="due_date" id="sort-opt-due_date">Ngày kết thúc</button>
-                <button type="button" class="popover-item" data-sort="deadline" id="sort-opt-deadline">Deadline</button>
-                <button type="button" class="popover-item" data-sort="title" id="sort-opt-title">Theo bảng chữ cái (A-Z)</button>
-                <button type="button" class="popover-item" data-sort="created_at" id="sort-opt-created_at">Ngày tạo mới nhất</button>
-              </div>
-
-              <!-- Pane 2: Filter -->
-              <div id="vc-pane-filter" class="popover-tab-pane hidden">
-                <div class="popover-section-title" id="filter-sec-priority">Độ ưu tiên</div>
-                <div class="vctrl-chip-grid" data-filter-group="priority">
-                  <button type="button" class="vctrl-chip active" data-filter-priority="all" id="filter-prio-all">Tất cả</button>
-                  <button type="button" class="vctrl-chip" data-filter-priority="high" id="filter-prio-high">Cao</button>
-                  <button type="button" class="vctrl-chip" data-filter-priority="medium" id="filter-prio-medium">Trung bình</button>
-                  <button type="button" class="vctrl-chip" data-filter-priority="low" id="filter-prio-low">Thấp</button>
-                  <button type="button" class="vctrl-chip" data-filter-priority="none" id="filter-prio-none">Không</button>
+            <!-- Custom List Options (Compact 2-Tab Popover) -->
+            <div class="dropdown-wrap" id="list-options-wrap">
+              <button id="btn-list-options" class="header-icon-btn hidden" title="Tùy chỉnh danh sách" aria-label="List options" aria-haspopup="true" aria-expanded="false">
+                <svg class="ui-svg" viewBox="0 0 20 20" fill="currentColor">
+                  <circle cx="4.5" cy="10" r="1.4"/>
+                  <circle cx="10" cy="10" r="1.4"/>
+                  <circle cx="15.5" cy="10" r="1.4"/>
+                </svg>
+              </button>
+              <div id="list-options-menu" class="popover-menu list-options-popover hidden" role="menu">
+                <div class="popover-tabs">
+                  <button type="button" class="popover-tab active" data-pop-tab="style" id="list-opt-tab-style">Biểu tượng & Màu</button>
+                  <button type="button" class="popover-tab" data-pop-tab="bg" id="list-opt-tab-bg">Hình nền</button>
                 </div>
-
-                <div class="popover-section-title" id="filter-sec-status">Trạng thái</div>
-                <div class="vctrl-chip-grid" data-filter-group="status">
-                  <button type="button" class="vctrl-chip active" data-filter-status="all" id="filter-status-all">Tất cả</button>
-                  <button type="button" class="vctrl-chip" data-filter-status="incomplete" id="filter-status-incomplete">Chưa xong</button>
-                  <button type="button" class="vctrl-chip" data-filter-status="in_progress" id="filter-status-in_progress">Đang làm</button>
-                  <button type="button" class="vctrl-chip" data-filter-status="completed" id="filter-status-completed">Đã xong</button>
+                <div id="list-opt-pane-style" class="popover-tab-pane">
+                  <div class="popover-section-title" id="list-opt-icon-title">Biểu tượng</div>
+                  <div class="emoji-grid" id="emoji-picker"></div>
+                  <div class="popover-section-title" id="list-opt-color-title">Màu sắc</div>
+                  <div class="color-grid" id="color-picker"></div>
                 </div>
-
-                <div class="popover-section-title" id="filter-sec-due">Thời hạn</div>
-                <div class="vctrl-chip-grid" data-filter-group="due">
-                  <button type="button" class="vctrl-chip active" data-filter-due="all" id="filter-due-all">Tất cả</button>
-                  <button type="button" class="vctrl-chip" data-filter-due="overdue" id="filter-due-overdue">Quá hạn</button>
-                  <button type="button" class="vctrl-chip" data-filter-due="today" id="filter-due-today">Hôm nay</button>
-                  <button type="button" class="vctrl-chip" data-filter-due="has_date" id="filter-due-has_date">Có hạn</button>
-                  <button type="button" class="vctrl-chip" data-filter-due="no_date" id="filter-due-no_date">Chưa lên lịch</button>
+                <div id="list-opt-pane-bg" class="popover-tab-pane hidden">
+                  <div class="popover-section-title" id="list-opt-bg-title">Hình nền toàn trang</div>
+                  <div id="list-bg-picker"></div>
                 </div>
-
-                <div class="popover-section-title" id="filter-sec-flags">Nhanh</div>
-                <div class="vctrl-chip-grid" data-filter-group="flags">
-                  <button type="button" class="vctrl-chip" data-filter-flag="important" id="filter-flag-important">★ Quan trọng</button>
-                  <button type="button" class="vctrl-chip" data-filter-flag="recurring" id="filter-flag-recurring">🔁 Lặp lại</button>
-                  <button type="button" class="vctrl-chip" data-filter-flag="has_deadline" id="filter-flag-has_deadline">🎯 Có Deadline</button>
-                </div>
-              </div>
-
-              <!-- Pane 3: Group -->
-              <div id="vc-pane-group" class="popover-tab-pane hidden">
-                <button type="button" class="popover-item active" data-group="none" id="group-opt-none">Không nhóm (Mặc định)</button>
-                <button type="button" class="popover-item" data-group="priority" id="group-opt-priority">Theo độ ưu tiên</button>
-                <button type="button" class="popover-item" data-group="due_date" id="group-opt-due_date">Theo ngày hạn</button>
-                <button type="button" class="popover-item" data-group="list" id="group-opt-list">Theo danh sách</button>
-                <button type="button" class="popover-item" data-group="status" id="group-opt-status">Theo trạng thái</button>
-                <button type="button" class="popover-item" data-group="important" id="group-opt-important">Theo mức quan trọng</button>
-              </div>
-
-              <div id="vc-reset-wrap" class="vctrl-footer hidden">
-                <button type="button" id="btn-vc-reset" class="vctrl-reset-btn">Đặt lại tất cả</button>
+                <div class="popover-section-title" id="list-opt-folder-title" style="margin-top: 10px;">Thư mục</div>
+                <select id="list-folder-select" class="detail-select compact-folder-select" aria-label="Folder"></select>
+                <div class="popover-divider"></div>
+                <button class="popover-item" id="btn-rename-list">Đổi tên danh sách</button>
+                <button class="popover-item" id="btn-archive-list">Lưu trữ danh sách</button>
+                <button class="popover-item danger" id="btn-delete-list">Xóa danh sách</button>
               </div>
             </div>
           </div>
 
-          <!-- Smart List Background Picker -->
-          <div class="dropdown-wrap" id="bg-picker-wrap">
-            <button id="btn-bg-picker" class="header-icon-btn hidden" title="Chọn hình nền" aria-label="Choose background" aria-haspopup="true" aria-expanded="false">
-              <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="3.8" width="14" height="12.4" rx="2"/>
-                <circle cx="7.4" cy="8" r="1.3"/>
-                <path d="M4.2 14.4l3.8-3.8 2.6 2.5 2.4-2.4 2.8 3.7"/>
-              </svg>
-            </button>
-            <div id="bg-picker-menu" class="popover-menu list-options-popover hidden" role="menu">
-              <div class="popover-section-title" id="smart-bg-title">Hình nền toàn trang</div>
-              <div id="smart-bg-picker"></div>
-            </div>
-          </div>
-
-          <!-- Custom List Options (Compact 2-Tab Popover) -->
-          <div class="dropdown-wrap" id="list-options-wrap">
-            <button id="btn-list-options" class="header-icon-btn hidden" title="Tùy chỉnh danh sách" aria-label="List options" aria-haspopup="true" aria-expanded="false">
-              <svg class="ui-svg" viewBox="0 0 20 20" fill="currentColor">
-                <circle cx="4.5" cy="10" r="1.4"/>
-                <circle cx="10" cy="10" r="1.4"/>
-                <circle cx="15.5" cy="10" r="1.4"/>
-              </svg>
-            </button>
-            <div id="list-options-menu" class="popover-menu list-options-popover hidden" role="menu">
-              <div class="popover-tabs">
-                <button type="button" class="popover-tab active" data-pop-tab="style" id="list-opt-tab-style">Biểu tượng & Màu</button>
-                <button type="button" class="popover-tab" data-pop-tab="bg" id="list-opt-tab-bg">Hình nền</button>
-              </div>
-              <div id="list-opt-pane-style" class="popover-tab-pane">
-                <div class="popover-section-title" id="list-opt-icon-title">Biểu tượng</div>
-                <div class="emoji-grid" id="emoji-picker"></div>
-                <div class="popover-section-title" id="list-opt-color-title">Màu sắc</div>
-                <div class="color-grid" id="color-picker"></div>
-              </div>
-              <div id="list-opt-pane-bg" class="popover-tab-pane hidden">
-                <div class="popover-section-title" id="list-opt-bg-title">Hình nền toàn trang</div>
-                <div id="list-bg-picker"></div>
-              </div>
-              <div class="popover-section-title" id="list-opt-folder-title" style="margin-top: 10px;">Thư mục</div>
-              <select id="list-folder-select" class="detail-select compact-folder-select" aria-label="Folder"></select>
-              <div class="popover-divider"></div>
-              <button class="popover-item" id="btn-rename-list">Đổi tên danh sách</button>
-              <button class="popover-item" id="btn-archive-list">Lưu trữ danh sách</button>
-              <button class="popover-item danger" id="btn-delete-list">Xóa danh sách</button>
-            </div>
-          </div>
-
-          <!-- My Day Suggestions Toggle (Far-right prominent pin) -->
+          <!-- My Day Suggestions Toggle (Far-right unified glass pin) -->
           <button id="btn-suggestions" class="header-icon-btn suggestions-prominent-btn hidden" title="Đề xuất cho hôm nay" aria-label="Suggestions">
             <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
               <path d="M7.5 14h5M8 16.5h4M10 3a4.7 4.7 0 00-3.1 8.2c.6.6 1 1.3 1.1 2.1h4c.1-.8.5-1.5 1.1-2.1A4.7 4.7 0 0010 3z"/>
@@ -633,6 +659,11 @@
               </svg>
               <span id="detail-myday-label" class="action-text">Ngày của tôi</span>
               <span id="detail-myday-remove" class="action-clear hidden">×</span>
+            </button>
+            <button id="detail-mit-btn" class="detail-chip-btn detail-mit-chip" type="button">
+              <span class="detail-mit-icon" aria-hidden="true"><svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><circle cx="10" cy="10" r="4"/><circle cx="10" cy="10" r="1.4" fill="currentColor" stroke="none"/></svg></span>
+              <span id="detail-mit-label" class="action-text">Đặt làm MIT</span>
+              <span id="detail-mit-remove" class="action-clear hidden">×</span>
             </button>
             <button id="detail-doing-btn" class="detail-chip-btn" type="button">
               <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
@@ -1077,11 +1108,12 @@
             <div class="settings-row">
               <div class="settings-row-info">
                 <strong id="settings-style-label">Phong cách thiết kế</strong>
-                <p class="muted-small" id="settings-style-desc">Chuyển đổi tức thì giữa Windows 11 Fluent 2 và Google Material 3.</p>
+                <p class="muted-small" id="settings-style-desc">Chuyển đổi tức thì giữa Fluent 2, Material 3 và Liquid Glass.</p>
               </div>
               <div class="fluent-segmented" id="settings-style-seg">
                 <button type="button" class="fluent-seg-btn" data-style-val="fluent" id="seg-style-fluent">Fluent 2</button>
                 <button type="button" class="fluent-seg-btn" data-style-val="material" id="seg-style-material">Material 3</button>
+                <button type="button" class="fluent-seg-btn" data-style-val="glass" id="seg-style-glass">Liquid Glass</button>
               </div>
             </div>
             <div class="settings-row">
@@ -1119,6 +1151,19 @@
                 <button type="button" class="fluent-seg-btn" data-lang-val="vi" id="seg-lang-vi">Tiếng Việt</button>
                 <button type="button" class="fluent-seg-btn" data-lang-val="en" id="seg-lang-en">English</button>
               </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Life OS Guide (all modes) -->
+        <section class="settings-section" id="settings-sec-guide-wrap">
+          <div class="settings-card">
+            <div class="settings-row">
+              <div class="settings-row-info">
+                <strong id="settings-guide-title">Hướng dẫn vận hành Bức Tranh Cuộc Đời</strong>
+                <p class="muted-small" id="settings-guide-desc">Xem lại vòng lặp BTCĐ → Tuần Must-Win → Ngày 3 MITs → Khép ngày.</p>
+              </div>
+              <button type="button" id="btn-settings-life-os-guide" class="secondary-btn"><svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><polygon points="12.8,7.2 11.2,11.2 7.2,12.8 8.8,8.8"/></svg> Xem hướng dẫn vận hành BTCĐ</button>
             </div>
           </div>
         </section>
@@ -1486,6 +1531,14 @@
           </div>
         </div>
         <div class="goal-field">
+          <label id="goal-lbl-status">Trạng thái mục tiêu</label>
+          <div class="fluent-segmented goal-status-seg" id="goal-status-seg" role="radiogroup" aria-labelledby="goal-lbl-status">
+            <button type="button" class="fluent-seg-btn active" data-goal-status="active" id="seg-goal-status-active"><svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><circle cx="10" cy="10" r="4"/><circle cx="10" cy="10" r="1.4" fill="currentColor" stroke="none"/></svg> Đang thực thi</button>
+            <button type="button" class="fluent-seg-btn" data-goal-status="completed" id="seg-goal-status-completed">✅ Đã hoàn thành</button>
+            <button type="button" class="fluent-seg-btn" data-goal-status="deferred" id="seg-goal-status-deferred"><svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 16.8V9.2"/><path d="M10 9.6C10 6.2 7.2 4 3.8 4c0 3.4 2.2 5.6 6.2 5.6z"/><path d="M10 11.4c0-3 2.5-5.2 6.2-5.2 0 3.2-2.2 5.2-6.2 5.2z"/></svg> Để dành mùa sau</button>
+          </div>
+        </div>
+        <div class="goal-field">
           <label id="goal-lbl-icon">Biểu tượng & Màu sắc</label>
           <div id="goal-icon-picker" class="goal-picker-row"></div>
           <div id="goal-color-picker" class="goal-picker-row" style="margin-top:6px;"></div>
@@ -1568,8 +1621,8 @@
         <div class="goal-field">
           <label id="subgoal-lbl-kind">Loại mục tiêu con</label>
           <div class="fluent-segmented subgoal-kind-seg" id="subgoal-kind-seg">
-            <button type="button" class="fluent-seg-btn active" data-sg-kind="project" id="seg-sg-project">🎯 Dự án / Cột mốc</button>
-            <button type="button" class="fluent-seg-btn" data-sg-kind="lifestyle" id="seg-sg-lifestyle">🌱 Lối sống / Thói quen</button>
+            <button type="button" class="fluent-seg-btn active" data-sg-kind="project" id="seg-sg-project"><svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><circle cx="10" cy="10" r="4"/><circle cx="10" cy="10" r="1.4" fill="currentColor" stroke="none"/></svg> Dự án / Cột mốc</button>
+            <button type="button" class="fluent-seg-btn" data-sg-kind="lifestyle" id="seg-sg-lifestyle"><svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 16.8V9.2"/><path d="M10 9.6C10 6.2 7.2 4 3.8 4c0 3.4 2.2 5.6 6.2 5.6z"/><path d="M10 11.4c0-3 2.5-5.2 6.2-5.2 0 3.2-2.2 5.2-6.2 5.2z"/></svg> Lối sống / Thói quen</button>
           </div>
         </div>
         <div class="goal-field">
@@ -1762,6 +1815,7 @@
   <script src="./app.js"></script>
   <script src="./diary.js"></script>
   <script src="./reviews.js"></script>
+  <script src="./life-canvas.js"></script>
   <script src="./tutorial.js"></script>
 </body>
 </html>

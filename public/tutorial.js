@@ -2,10 +2,10 @@
   "use strict";
 
   // =========================================================================
-  // Personal OS — Interactive Spotlight Tour (Demo Mode)
+  // Personal OS — Life OS Onboarding Tour (Life Canvas closed loop)
   // - Zero-build Vanilla JS, Material 3 / Fluent 2 aesthetic, Light & Dark.
   // - Bilingual EN / VI (follows localStorage "localTodo.lang" / <html lang>).
-  // - Auto-starts once per session in APP_MODE=demo; reopen anytime via Tour btn.
+  // - Shared by Demo, Static, Local & Cloud; reopen via sidebar Tour btn or Settings.
   // =========================================================================
 
   const SEEN_KEY = "personalOS.demoTourSeen";
@@ -18,207 +18,118 @@
     );
   }
 
+  function isDemoMode() {
+    return Boolean(document.getElementById("demo-mode-banner")) || /demo/i.test(String(document.body?.dataset?.appMode || ""));
+  }
+
+  function isCloudMode() {
+    return Boolean(
+      window.PersonalOSAuth && typeof window.PersonalOSAuth.isCloudMode === "function" && window.PersonalOSAuth.isCloudMode()
+    );
+  }
+
+  function storageNote(lang) {
+    const vi = lang === "vi";
+    if (isDemoMode()) {
+      return vi
+        ? "Bạn đang ở bản Demo: dữ liệu chỉ tạm thời và tự xoá sau 30 phút không hoạt động."
+        : "You're in Demo mode: data is temporary and clears after 30 minutes of inactivity.";
+    }
+    if (isStaticMode()) {
+      return vi
+        ? "Dữ liệu lưu riêng tư ngay trên trình duyệt này — nhớ xuất JSON sao lưu định kỳ trong Cài đặt."
+        : "Data is stored privately in this browser — export a JSON backup from Settings now and then.";
+    }
+    if (isCloudMode()) {
+      return vi
+        ? "Dữ liệu được đồng bộ an toàn trên Cloud với tài khoản của bạn."
+        : "Your data syncs securely to the Cloud under your account.";
+    }
+    return vi
+      ? "Dữ liệu lưu cục bộ trên máy tính này (SQLite) — riêng tư và dùng được cả khi offline."
+      : "Data is stored locally on this computer (SQLite) — private and offline-ready.";
+  }
+
   const COPY = {
     en: {
-      badge: "Quick Tour",
+      badge: "Life OS Guide",
       stepOf: (i, n) => `${i} / ${n}`,
-      startTour: "Start 1-min Tour",
-      exploreOwn: "Skip & Explore",
+      startTour: "See the 1-min loop",
+      drawCanvasNow: "Draw my Life Canvas",
+      exploreOwn: "Skip",
       back: "Back",
       next: "Next",
       skip: "Skip",
-      done: "Start Exploring",
+      done: "Start my loop",
       tryNlpBtn: "Try NLP example",
       tryNlpDone: "Example filled!",
-      nlpSample: "Prepare demo tomorrow 9am 1h p1",
+      nlpSample: "Deep work on Q1 plan tomorrow 9am 90m p1",
       steps: [
         {
           id: "welcome",
-          title: "Welcome to Personal OS",
-          body: "This is your private sandbox. Every visitor gets an empty, isolated workspace that automatically clears after 30 minutes of inactivity — feel free to create, drag, and experiment."
+          title: "Start from your Life Canvas",
+          body: "Personal OS runs on one closed loop: Life Canvas → Weekly Must-Win plan → 3 MITs in action every day → Evening reflection. Each layer feeds the next, so your days quietly add up to the life you chose."
         },
         {
-          id: "nlp",
-          title: "Smart Quick-Add with NLP",
-          body: "Type naturally like Todoist: dates, times, duration, priority (p1–p4), deadlines ({Fri}), or recurrence (every mon, wed). Click \"Try NLP example\" below to see live inline highlighting."
+          id: "life-canvas",
+          title: "Life Canvas & the 3-second Compass",
+          body: "Look back through 5 questions, pick 3 Focus Areas for the year, and set at most 6 goals — each with the Resources that will carry you. Then press 🧭 Compass (Alt + C) anytime to decide Yes/No on a new request in 3 seconds."
         },
         {
-          id: "sidebar",
-          title: "Smart Lists & Custom Folders",
-          body: "Organize tasks across My Day, Important, Planned, and Tasks — or add custom Lists & Folders below. You can drag tasks directly onto any list and set custom backgrounds."
+          id: "my-day-mits",
+          title: "My Day: 3 MITs first",
+          body: "My Day has 2 tiers: lock your focus on 🎯 3 MITs Today before touching operational tasks. New requests pass the Yes/No gate first. Type naturally — dates, times, duration, p1–p4 are recognized instantly."
         },
         {
-          id: "views",
-          title: "4 Views & Calendar Time-Blocking",
-          body: "Each list remembers its own view: List, Board (Kanban), Calendar, or Timeline. In Calendar view, drag tasks onto the 24h time-grid or drag directly on empty slots to time-block."
+          id: "weekly-ritual",
+          title: "Weekly 2-Phase Ritual",
+          body: "Switch to 📔 Reflect. Phase 1: look back with 4 questions and the tiered Wheel of Life. Phase 2: drag your 3 Must-Win Outcomes straight into golden hours on next week's 7-day calendar grid."
         },
         {
-          id: "goals",
-          title: "Goals & Vision Board",
-          body: "Set your yearly North Star and visual Goal cards with cover images. Track both Project milestones and Lifestyle habits with heatmaps and daily streaks across Year, Quarter, Month, and Week."
-        },
-        {
-          id: "reflect",
-          title: "Reflection Diary & Tiered Reviews",
-          body: "Switch to Reflect mode for tactile Sticky Notes, a 144-emotion Mood Meter, and structured Weekly → Monthly → Quarterly → Yearly Reviews paired with the Wheel of Life."
-        },
-        {
-          id: "settings",
-          title: "Personalize & Keyboard Shortcuts",
-          body: "Open Settings anytime to switch Material 3 ↔ Fluent 2, Light/Dark theme, or EN ↔ VI. Pro tips: press Ctrl+K to search instantly and Ctrl+\\ to toggle the sidebar."
+          id: "daily-wrapup",
+          title: "Close the loop every evening",
+          body: "Spend 5–15 minutes with 🌙 Wrap-up (Alt + E): tactile Sticky Notes, the 144-emotion Mood Meter, and tomorrow's 3 MITs locked in. In reviews, 🪞 Alignment Mirror and ✨ AI Co-Coach reflect how your energy tracks your Canvas. Replay this guide from Settings anytime."
         }
       ]
     },
     vi: {
-      badge: "Hướng dẫn nhanh",
+      badge: "Hướng dẫn vận hành BTCĐ",
       stepOf: (i, n) => `${i} / ${n}`,
-      startTour: "Xem hướng dẫn 1 phút",
-      exploreOwn: "Bỏ qua & Tự khám phá",
+      startTour: "Xem vòng lặp 1 phút",
+      drawCanvasNow: "Vẽ BTCĐ ngay",
+      exploreOwn: "Bỏ qua",
       back: "Quay lại",
       next: "Tiếp theo",
       skip: "Bỏ qua",
-      done: "Bắt đầu dùng thử",
+      done: "Bắt đầu vòng lặp",
       tryNlpBtn: "Thử mẫu NLP",
       tryNlpDone: "Đã điền mẫu!",
-      nlpSample: "Chuẩn bị demo ngày mai 9h 1h p1",
+      nlpSample: "Làm sâu kế hoạch Q1 ngày mai 9h 90p p1",
       steps: [
         {
           id: "welcome",
-          title: "Chào mừng đến với Personal OS",
-          body: "Đây là bản dùng thử tách biệt hoàn toàn. Bạn bắt đầu với dữ liệu trống và có thể thoải mái tạo, kéo-thả, thử nghiệm — toàn bộ dữ liệu sẽ tự xoá sau 30 phút không hoạt động."
+          title: "Bắt đầu từ Bức Tranh Cuộc Đời",
+          body: "Personal OS vận hành theo một vòng lặp khép kín: Bức Tranh Cuộc Đời → Kế hoạch Tuần Must-Win → Hành động 3 MITs mỗi ngày → Phản tư khép ngày. Mỗi tầng nuôi tầng kế tiếp, để từng ngày nhỏ cộng dồn thành cuộc đời bạn đã chọn."
         },
         {
-          id: "nlp",
-          title: "Thêm việc thông minh với NLP",
-          body: "Gõ tự nhiên như Todoist: ngày, giờ, thời lượng, độ ưu tiên (p1–p4), hạn chót ({30/12}) hoặc lặp lại (thứ 2, 4, 6). Bấm \"Thử mẫu NLP\" bên dưới để xem nhận diện trực tiếp."
+          id: "life-canvas",
+          title: "Bức Tranh Cuộc Đời & La bàn 3 giây",
+          body: "Nhìn lại qua 5 câu hỏi, chọn 3 Lĩnh vực Trọng tâm cho năm, đặt tối đa 6 mục tiêu kèm Nguồn lực hỗ trợ. Sau đó bấm 🧭 La bàn (Alt + C) bất cứ lúc nào để quyết định Yes/No cho một lời mời mới trong 3 giây."
         },
         {
-          id: "sidebar",
-          title: "Danh sách thông minh & Thư mục",
-          body: "Quản lý nhanh qua Ngày của tôi, Quan trọng, Đã lập kế hoạch, Tác vụ — hoặc tạo thêm Danh sách & Thư mục bên dưới. Bạn có thể kéo-thả task thẳng vào bất kỳ danh sách nào."
+          id: "my-day-mits",
+          title: "Ngày của tôi: 3 MITs trước tiên",
+          body: "Màn hình 2 tầng: khoá sự tập trung vào 🎯 3 MITs Hôm nay trước khi xử lý việc vận hành. Việc phát sinh đi qua Trạm gác Yes/No. Gõ tự nhiên — ngày, giờ, thời lượng, p1–p4 được nhận diện ngay."
         },
         {
-          id: "views",
-          title: "4 Chế độ xem & Calendar Time-Blocking",
-          body: "Mỗi danh sách lưu độc lập chế độ Danh sách, Bảng (Kanban), Lịch hoặc Tiến độ. Trong chế độ Lịch, bạn có thể kéo task vào khung giờ hoặc kéo trực tiếp trên lưới 24h để tạo lịch."
+          id: "weekly-ritual",
+          title: "Nghi thức Tuần 2 Nhịp",
+          body: "Chuyển sang 📔 Sổ phản tư. Nhịp 1: nhìn lại tuần qua 4 câu hỏi & Bánh Xe phân tầng. Nhịp 2: kéo 3 Must-Win Outcomes thả thẳng vào giờ vàng trên Lưới Lịch 7 ngày của tuần tới."
         },
         {
-          id: "goals",
-          title: "Mục tiêu & Vision Board",
-          body: "Đặt North Star và thẻ tầm nhìn có ảnh bìa cho năm, chia nhỏ theo Quý / Tháng / Tuần với cả cột mốc Dự án (Project) lẫn Thói quen (Lifestyle heatmap & streak)."
-        },
-        {
-          id: "reflect",
-          title: "Sổ phản tư & Tổng kết bậc thang",
-          body: "Chuyển sang chế độ Sổ phản tư để viết nhật ký Sticky Notes, chọn Mood Meter 144 cảm xúc và làm Tổng kết Tuần → Tháng → Quý → Năm kèm Bánh Xe Cuộc Sống."
-        },
-        {
-          id: "settings",
-          title: "Cá nhân hoá & Phím tắt",
-          body: "Mở Cài đặt để đổi giao diện Material 3 ↔ Fluent 2, Sáng/Tối hoặc Tiếng Anh ↔ Tiếng Việt. Mẹo: nhấn Ctrl+K để tìm kiếm nhanh và Ctrl+\\ để ẩn/hiện thanh bên."
-        }
-      ]
-    }
-  };
-
-  const STATIC_COPY = {
-    en: {
-      badge: "Welcome Guide",
-      stepOf: (i, n) => `${i} / ${n}`,
-      startTour: "Start 1-min Guide",
-      exploreOwn: "Skip & Start",
-      back: "Back",
-      next: "Next",
-      skip: "Skip",
-      done: "Start Using Personal OS",
-      tryNlpBtn: "Try quick example",
-      tryNlpDone: "Example filled!",
-      nlpSample: "Team meeting tomorrow 9am 1h p1",
-      steps: [
-        {
-          id: "welcome",
-          title: "Welcome to Personal OS!",
-          body: "Everything you write is saved privately right in this browser — free forever, no account needed, and works even offline. Tip: export a JSON backup in Settings once in a while so you never lose data if you switch devices."
-        },
-        {
-          id: "nlp",
-          title: "Add Tasks Like Everyday Speech",
-          body: "Just type what you need to do along with a date or time (for example: \"Team meeting tomorrow 9am 1h\") and press Enter. Click \"Try quick example\" below to see it in action!"
-        },
-        {
-          id: "sidebar",
-          title: "Organize Your Lists & Folders",
-          body: "Keep today's priorities in My Day, star key tasks in Important, or create your own Lists and Folders below. You can drag and drop any task straight into a list."
-        },
-        {
-          id: "views",
-          title: "Calendar Time-Blocking Made Simple",
-          body: "Click the Calendar icon here to see your tasks by Day, Week, or Month. Drag any task onto an open time slot to plan your day — and connect Google Calendar in Settings to see your meetings side by side."
-        },
-        {
-          id: "goals",
-          title: "Goals & Daily Habits",
-          body: "Set your big yearly goals with inspiring cover photos, break them into milestones, and check off daily habits to build your streak."
-        },
-        {
-          id: "reflect",
-          title: "Daily Journal & Life Reviews",
-          body: "Switch to Reflect mode to jot down daily thoughts, track your emotions on the Mood Meter, and do Weekly / Monthly / Yearly reviews with the Wheel of Life."
-        },
-        {
-          id: "settings",
-          title: "Google Calendar, Backup & Themes",
-          body: "Open Settings anytime to connect Google Calendar (with a simple 3-step guide inside), export/restore JSON backups, switch Light/Dark theme, or change language. You can replay this guide anytime from the sidebar!"
-        }
-      ]
-    },
-    vi: {
-      badge: "Hướng dẫn cho người mới",
-      stepOf: (i, n) => `${i} / ${n}`,
-      startTour: "Xem hướng dẫn 1 phút",
-      exploreOwn: "Bỏ qua & Dùng ngay",
-      back: "Quay lại",
-      next: "Tiếp theo",
-      skip: "Bỏ qua",
-      done: "Bắt đầu sử dụng",
-      tryNlpBtn: "Thử mẫu nhanh",
-      tryNlpDone: "Đã điền mẫu!",
-      nlpSample: "Họp nhóm ngày mai 9h 1h p1",
-      steps: [
-        {
-          id: "welcome",
-          title: "Chào mừng đến với Personal OS!",
-          body: "Toàn bộ dữ liệu của bạn được lưu riêng tư ngay trên trình duyệt này — hoàn toàn miễn phí, không cần tạo tài khoản và dùng được cả khi mất mạng. Mẹo nhỏ: nhớ xuất file sao lưu JSON định kỳ trong mục Cài đặt nếu bạn muốn chuyển sang máy khác nhé!"
-        },
-        {
-          id: "nlp",
-          title: "Thêm việc nhanh như nói chuyện",
-          body: "Chỉ cần gõ tên việc kèm ngày/giờ tự nhiên (ví dụ: \"Họp nhóm ngày mai 9h 1h\") rồi nhấn Enter, app sẽ tự xếp lịch giúp bạn. Bấm \"Thử mẫu nhanh\" bên dưới để xem thử!"
-        },
-        {
-          id: "sidebar",
-          title: "Sắp xếp danh sách gọn gàng",
-          body: "Theo dõi việc cần làm trong Ngày của tôi, đánh dấu sao Quan trọng, hoặc tự tạo thêm Danh sách & Thư mục riêng ở bên dưới. Bạn có thể kéo thả việc trực tiếp vào bất kỳ danh sách nào."
-        },
-        {
-          id: "views",
-          title: "Lịch Time-Blocking cực dễ dùng",
-          body: "Bấm biểu tượng Lịch (Calendar) ở góc này để xem công việc theo Ngày / Tuần / Tháng. Bạn có thể kéo thả việc vào khung giờ trống để chia giờ làm việc, và gắn thêm Google Calendar trong Cài đặt để thấy lịch họp song song!"
-        },
-        {
-          id: "goals",
-          title: "Mục tiêu & Thói quen mỗi ngày",
-          body: "Đặt mục tiêu năm kèm ảnh bìa truyền cảm hứng, chia nhỏ thành từng bước cụ thể và tick thói quen hằng ngày để giữ chuỗi (streak)."
-        },
-        {
-          id: "reflect",
-          title: "Nhật ký cảm xúc & Tổng kết",
-          body: "Chuyển sang Sổ phản tư để viết nhật ký mỗi ngày, ghi nhận cảm xúc và làm Tổng kết Tuần → Tháng → Quý → Năm cùng Bánh Xe Cuộc Sống."
-        },
-        {
-          id: "settings",
-          title: "Google Calendar, Sao lưu & Giao diện",
-          body: "Mở Cài đặt bất cứ lúc nào để kết nối Google Calendar (có sẵn hướng dẫn 3 bước rất dễ làm), xuất/nhập bản sao lưu JSON, đổi chế độ Sáng/Tối hoặc Tiếng Việt/Anh. Bạn có thể bấm nút \"Hướng dẫn\" ở góc trái để xem lại bất cứ lúc nào!"
+          id: "daily-wrapup",
+          title: "Khép vòng mỗi tối",
+          body: "Dành 5–15 phút với 🌙 Khép ngày (Alt + E): Sticky Notes giấy nhám, Mood Meter 144 cảm xúc và chốt sẵn 3 MITs cho ngày mai. Ở trang Tổng kết, 🪞 Gương soi quỹ đạo và ✨ AI Co-Coach giúp bạn soi lại năng lượng so với BTCĐ. Mở lại hướng dẫn này bất cứ lúc nào trong Cài đặt."
         }
       ]
     }
@@ -234,25 +145,31 @@
 
   function getCopy() {
     const lang = getLang();
-    if (isStaticMode()) {
-      return STATIC_COPY[lang] || STATIC_COPY.vi;
-    }
-    return COPY[lang] || COPY.en;
+    const base = COPY[lang] || COPY.vi;
+    const steps = base.steps.map((st, i) => (i === 0 ? { ...st, body: `${st.body} ${storageNote(lang)}` } : st));
+    return { ...base, steps };
   }
 
   const STEP_TARGETS = [
     { id: "welcome", selector: null, placement: "center" },
-    { id: "nlp", selector: "#add-task-section", placement: "bottom" },
-    { id: "sidebar", selector: "#smart-lists", placement: "right", inSidebar: true },
-    { id: "views", selector: "#btn-view-mode", placement: "bottom", openViewMenu: true },
-    { id: "goals", selector: '#smart-lists [data-view="goals"]', placement: "right", inSidebar: true },
     {
-      id: "reflect",
+      id: "life-canvas",
+      selector: '#smart-lists [data-view="goals"], #btn-life-compass',
+      placement: "right",
+      inSidebar: true
+    },
+    {
+      id: "my-day-mits",
+      selector: ".myday-mits-section, #add-task-section",
+      placement: "bottom"
+    },
+    {
+      id: "weekly-ritual",
       selector: '#sidebar-mode-switcher [data-ws-mode="reflect"], #sidebar-mode-switcher',
       placement: "right",
       inSidebar: true
     },
-    { id: "settings", selector: "#btn-settings", placement: "right", inSidebar: true }
+    { id: "daily-wrapup", selector: "#btn-settings", placement: "right", inSidebar: true }
   ];
 
   const tourState = {
@@ -417,11 +334,14 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
+        flex-wrap: wrap;
         gap: 8px;
       }
       .pos-tour-actions-right {
         display: flex;
         align-items: center;
+        flex-wrap: wrap;
+        justify-content: flex-end;
         gap: 8px;
         margin-left: auto;
       }
@@ -622,7 +542,7 @@
     ).join("");
 
     const extraHtml =
-      meta.id === "nlp"
+      meta.id === "my-day-mits"
         ? `<div class="pos-tour-extra"><button type="button" class="pos-tour-try-btn" id="pos-tour-try-nlp">✨ ${copy.tryNlpBtn}</button></div>`
         : "";
 
@@ -630,6 +550,7 @@
       ? `
         <button type="button" class="pos-tour-btn pos-tour-btn-ghost" data-tour-act="skip">${copy.exploreOwn}</button>
         <div class="pos-tour-actions-right">
+          <button type="button" class="pos-tour-btn" data-tour-act="canvas">${copy.drawCanvasNow}</button>
           <button type="button" class="pos-tour-btn pos-tour-btn-primary" data-tour-act="next">${copy.startTour} →</button>
         </div>
       `
@@ -662,6 +583,9 @@
         } else if (act === "prev") {
           tourState.stepIndex = Math.max(0, tourState.stepIndex - 1);
           renderStep();
+        } else if (act === "canvas") {
+          stop();
+          openLifeCanvasStudio();
         } else {
           stop();
         }
@@ -692,6 +616,18 @@
     requestAnimationFrame(() => {
       positionElements(findTargetEl(meta), meta.placement);
     });
+  }
+
+  function openLifeCanvasStudio() {
+    const yr = new Date().getFullYear();
+    if (window.LifeCanvas && typeof window.LifeCanvas.openStudio === "function") {
+      try {
+        window.LifeCanvas.openStudio(yr);
+        return;
+      } catch (_) {}
+    }
+    const goalsNav = document.querySelector('#smart-lists [data-view="goals"]');
+    if (goalsNav) goalsNav.click();
   }
 
   function start(options = {}) {

@@ -125,10 +125,44 @@
     return false;
   }
 
+  function normalizeMitRank(rank) {
+    const n = Number(rank);
+    if (n === 1 || n === 2 || n === 3) return n;
+    return null;
+  }
+
+  function isArchivedTask(task, archivedListIdsSet) {
+    if (!task) return true;
+    if (task._archived || task.list_archived) return true;
+    if (archivedListIdsSet && archivedListIdsSet.size > 0 && task.list_id) {
+      return archivedListIdsSet.has(task.list_id);
+    }
+    return false;
+  }
+
+  function extractArchivedSet(optionsOrSet) {
+    if (!optionsOrSet) return new Set();
+    if (optionsOrSet instanceof Set || Array.isArray(optionsOrSet)) {
+      return toSet(optionsOrSet);
+    }
+    if (typeof optionsOrSet === "object" && optionsOrSet.archivedListIds) {
+      return toSet(optionsOrSet.archivedListIds);
+    }
+    return new Set();
+  }
+
   function getMyDayMembership(task, today, hiddenTodaySet = new Set()) {
     const hiddenSet = toSet(hiddenTodaySet);
     if (!task || !today) {
       return { inMyDay: false, bucket: null, reason: null };
+    }
+
+    if (task.mit_date === today) {
+      const mitRank = normalizeMitRank(task.mit_rank) || 1;
+      if (task.completed) {
+        return { inMyDay: true, bucket: "mit_completed", reason: "mit_completed", mitRank };
+      }
+      return { inMyDay: true, bucket: "mit", reason: "mit", mitRank };
     }
 
     if (task.completed) {
@@ -161,16 +195,72 @@
     return { inMyDay: false, bucket: null, reason: null };
   }
 
-  function computeMyDaySummary(tasks, today, hiddenTodaySet = new Set()) {
+  function getMitSlotsForDate(tasks, dateIso, archivedOptions = null) {
+    const slots = [
+      { rank: 1, task: null },
+      { rank: 2, task: null },
+      { rank: 3, task: null }
+    ];
+    if (!dateIso || !Array.isArray(tasks)) return slots;
+
+    const archivedSet = extractArchivedSet(archivedOptions);
+    const matching = tasks.filter(
+      (t) => t && t.mit_date === dateIso && !isArchivedTask(t, archivedSet)
+    );
+    if (!matching.length) return slots;
+
+    const overflow = [];
+    for (const task of matching) {
+      const rk = normalizeMitRank(task.mit_rank);
+      if (rk && !slots[rk - 1].task) {
+        slots[rk - 1].task = task;
+      } else {
+        overflow.push(task);
+      }
+    }
+
+    for (const task of overflow) {
+      const emptySlot = slots.find((s) => !s.task);
+      if (!emptySlot) break;
+      emptySlot.task = task;
+    }
+
+    return slots;
+  }
+
+  function computeMyDaySummary(tasks, today, hiddenTodaySet = new Set(), archivedOptions = null) {
     const hiddenSet = toSet(hiddenTodaySet);
+    const archivedSet = extractArchivedSet(archivedOptions);
+    const activePool = (tasks || []).filter((t) => t && !isArchivedTask(t, archivedSet));
+    const mitSlots = getMitSlotsForDate(activePool, today, archivedSet);
+    const mitTaskIds = new Set();
+    let mitTotalCount = 0;
+    let mitCompletedCount = 0;
+    let mitActiveCount = 0;
+    let totalMinutes = 0;
+
+    for (const slot of mitSlots) {
+      if (!slot.task) continue;
+      mitTaskIds.add(slot.task.id);
+      mitTotalCount++;
+      if (slot.task.completed) {
+        mitCompletedCount++;
+      } else {
+        mitActiveCount++;
+        const mins = Number(slot.task.duration_minutes) || 0;
+        if (mins > 0) totalMinutes += mins;
+      }
+    }
+
     const todayTasks = [];
     const overdueTasks = [];
     const completedTasks = [];
-    let totalMinutes = 0;
 
-    for (const task of tasks || []) {
+    for (const task of activePool) {
+      if (mitTaskIds.has(task.id)) continue;
       const m = getMyDayMembership(task, today, hiddenSet);
       if (!m.inMyDay) continue;
+      if (m.bucket === "mit" || m.bucket === "mit_completed") continue;
       if (m.bucket === "today") {
         todayTasks.push(task);
         const mins = Number(task.duration_minutes) || 0;
@@ -185,12 +275,200 @@
     }
 
     return {
+      mitSlots,
+      mitCompletedCount,
+      mitTotalCount,
+      mitActiveCount,
       todayTasks,
       overdueTasks,
       completedTasks,
-      activeCount: todayTasks.length + overdueTasks.length,
+      activeCount: mitActiveCount + todayTasks.length + overdueTasks.length,
       totalMinutes
     };
+  }
+
+  function buildMitCandidates({
+    tasks,
+    goals,
+    yearVision,
+    wheelReviews,
+    targetDate,
+    today,
+    archivedListIds
+  } = {}) {
+    const allTasks = Array.isArray(tasks) ? tasks : [];
+    const archivedSet = extractArchivedSet(archivedListIds);
+    const refToday = today || targetDate;
+    const targetWeek = isoWeekParts(targetDate);
+    const targetWeekRange = isoWeekRange(targetWeek.key);
+
+    // 1. Collect weekly next_focus task IDs and their tier for targetDate's ISO week
+    const mustWinIds = new Set();
+    const weeklyFocusIds = new Set();
+    const weekMatchKeys = new Set([targetWeek.key, targetWeekRange.start].filter(Boolean));
+    for (const wr of wheelReviews || []) {
+      if (!wr || wr.period_type !== "week" || !weekMatchKeys.has(wr.period_key)) continue;
+      for (const it of wr.next_focus || []) {
+        if (!it || !it.task_id) continue;
+        weeklyFocusIds.add(it.task_id);
+        if (it.tier === "must_win") mustWinIds.add(it.task_id);
+      }
+      for (const ai of wr.action_items || []) {
+        if (ai && ai.task_id) weeklyFocusIds.add(ai.task_id);
+      }
+    }
+
+    // 2. Collect goal IDs belonging to yearVision.focus_areas
+    const focusAreas = new Set(
+      Array.isArray(yearVision && yearVision.focus_areas)
+        ? yearVision.focus_areas.map((a) => String(a || "").trim()).filter(Boolean)
+        : []
+    );
+    const focusGoalIds = new Set();
+    if (focusAreas.size > 0 && Array.isArray(goals)) {
+      for (const g of goals) {
+        if (!g || !g.id || g.status === "archived" || g.status === "deferred") continue;
+        if (g.area && focusAreas.has(String(g.area))) {
+          focusGoalIds.add(g.id);
+        }
+      }
+    }
+
+    const eligible = allTasks.filter((t) => {
+      if (!t || t.completed) return false;
+      if (isArchivedTask(t, archivedSet)) return false;
+      if (t.mit_date === targetDate) return false;
+      return true;
+    });
+
+    const reasonsById = {};
+    const group1 = [];
+    const group2 = [];
+    const otherTasks = [];
+
+    for (const t of eligible) {
+      const isMustWin = mustWinIds.has(t.id);
+      const isWeeklyFocus = weeklyFocusIds.has(t.id);
+      const isFocusAreaGoal = Boolean(t.goal_id && focusGoalIds.has(t.goal_id));
+
+      if (isMustWin || isWeeklyFocus || isFocusAreaGoal) {
+        reasonsById[t.id] = isMustWin
+          ? "must_win"
+          : isWeeklyFocus
+            ? "weekly_focus"
+            : "focus_area";
+        group1.push(t);
+        continue;
+      }
+
+      const isScheduledForTarget = isAutoScheduledToday(t, targetDate);
+      const isOverdueNow = Boolean(refToday && targetDate === refToday && isOverdueForMyDay(t, targetDate));
+      const isUrgent = Boolean(t.important || t.priority === "high");
+
+      if (isScheduledForTarget || isOverdueNow || isUrgent) {
+        reasonsById[t.id] = isScheduledForTarget
+          ? "scheduled"
+          : isOverdueNow
+            ? "overdue"
+            : "urgent";
+        group2.push(t);
+        continue;
+      }
+
+      otherTasks.push(t);
+    }
+
+    const g1Rank = (t) => {
+      if (mustWinIds.has(t.id)) return 0;
+      if (weeklyFocusIds.has(t.id)) return 1;
+      return 2;
+    };
+
+    group1.sort((a, b) => {
+      const ra = g1Rank(a);
+      const rb = g1Rank(b);
+      if (ra !== rb) return ra - rb;
+      const sa = isAutoScheduledToday(a, targetDate) ? 0 : 1;
+      const sb = isAutoScheduledToday(b, targetDate) ? 0 : 1;
+      if (sa !== sb) return sa - sb;
+      return (
+        Number(Boolean(b.important)) - Number(Boolean(a.important)) ||
+        getPriorityRank(b) - getPriorityRank(a) ||
+        (getPrimaryRefDate(a) || "9999-99-99").localeCompare(getPrimaryRefDate(b) || "9999-99-99") ||
+        (b.created_at || "").localeCompare(a.created_at || "")
+      );
+    });
+
+    const g2Rank = (t) => {
+      if (isAutoScheduledToday(t, targetDate)) return 0;
+      if (refToday && targetDate === refToday && isOverdueForMyDay(t, targetDate)) return 1;
+      return 2;
+    };
+
+    group2.sort((a, b) => {
+      const ra = g2Rank(a);
+      const rb = g2Rank(b);
+      if (ra !== rb) return ra - rb;
+      return (
+        Number(Boolean(b.important)) - Number(Boolean(a.important)) ||
+        getPriorityRank(b) - getPriorityRank(a) ||
+        (a.scheduled_time || "99:99").localeCompare(b.scheduled_time || "99:99") ||
+        (getPrimaryRefDate(a) || "9999-99-99").localeCompare(getPrimaryRefDate(b) || "9999-99-99") ||
+        (b.created_at || "").localeCompare(a.created_at || "")
+      );
+    });
+
+    otherTasks.sort((a, b) => {
+      const ma = a.my_day_date === targetDate ? 0 : 1;
+      const mb = b.my_day_date === targetDate ? 0 : 1;
+      if (ma !== mb) return ma - mb;
+      return (
+        (getPrimaryRefDate(a) || "9999-99-99").localeCompare(getPrimaryRefDate(b) || "9999-99-99") ||
+        (b.created_at || "").localeCompare(a.created_at || "")
+      );
+    });
+
+    const groups = [
+      { key: "must_win_focus", items: group1 },
+      { key: "scheduled_or_urgent", items: group2 }
+    ].filter((g) => g.items.length > 0);
+
+    return {
+      groups,
+      mustWinFocus: group1,
+      scheduledOrUrgent: group2,
+      otherTasks,
+      allCandidates: [...group1, ...group2, ...otherTasks],
+      reasonsById
+    };
+  }
+
+  function getTriageTasks(tasks, today, triagedIdsSet = new Set(), archivedOptions = null) {
+    if (!Array.isArray(tasks)) return [];
+    const triagedSet = toSet(triagedIdsSet);
+    const archivedSet = extractArchivedSet(archivedOptions);
+
+    return tasks
+      .filter((task) => {
+        if (!task || task.completed) return false;
+        if (isArchivedTask(task, archivedSet)) return false;
+        if (task.list_id) return false;
+        if (task.mit_date) return false;
+        if (task.goal_id || task.sub_goal_id) return false;
+        if (
+          task.start_date ||
+          task.end_date ||
+          task.due_date ||
+          task.deadline ||
+          task.scheduled_time
+        ) {
+          return false;
+        }
+        if (today && task.my_day_date === today) return false;
+        if (triagedSet.has(task.id)) return false;
+        return true;
+      })
+      .sort((a, b) => (b.created_at || "").localeCompare(a.created_at || ""));
   }
 
   function getEarliestFutureDate(task, today) {
@@ -375,7 +653,10 @@
     isAutoScheduledToday,
     isOverdueForMyDay,
     getMyDayMembership,
+    getMitSlotsForDate,
     computeMyDaySummary,
+    buildMitCandidates,
+    getTriageTasks,
     buildSuggestions
   };
 });

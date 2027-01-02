@@ -143,13 +143,13 @@ DEFAULT_DB_PATH = (BASE_DIR / "data" / "todo.db").resolve()
 ALLOWED_THEMES = {"blue", "purple", "pink", "red", "green", "teal", "orange", "slate"}
 ALLOWED_STATUSES = {"todo", "in_progress", "done"}
 ALLOWED_PRIORITIES = {"none", "low", "medium", "high"}
-ALLOWED_SMART_VIEWS = {"my-day", "important", "planned", "tasks", "weekly-report", "goals"}
+ALLOWED_SMART_VIEWS = {"my-day", "important", "planned", "tasks", "calendar", "projects", "weekly-report", "goals"}
 ALLOWED_VIEW_MODES = {"list", "board", "calendar", "timeline"}
 ALLOWED_SORT_BYS = {"default", "important", "priority", "due_date", "deadline", "title", "created_at"}
 ALLOWED_GROUP_BYS = {"none", "priority", "due_date", "list", "status", "important"}
 ALLOWED_RECURRENCE_TYPES = {"daily", "weekdays", "weekends", "weekly", "monthly", "monthly_nth", "yearly"}
 ALLOWED_RECURRENCE_BASIS = {"schedule", "completion"}
-ALLOWED_GOAL_STATUSES = {"active", "completed", "archived"}
+ALLOWED_GOAL_STATUSES = {"active", "completed", "archived", "deferred"}
 ALLOWED_GOAL_AREAS = {"career", "health", "finance", "learning", "personal", "creative"}
 ALLOWED_SUBGOAL_KINDS = {"project", "lifestyle"}
 ALLOWED_HORIZON_TYPES = {"year", "quarter", "month"}
@@ -316,6 +316,9 @@ def init_db(db_path: Path) -> None:
                 year INTEGER PRIMARY KEY,
                 north_star TEXT NOT NULL DEFAULT '',
                 subtitle TEXT NOT NULL DEFAULT '',
+                focus_areas_json TEXT NOT NULL DEFAULT '[]',
+                area_resources_json TEXT NOT NULL DEFAULT '{}',
+                lookback_json TEXT NOT NULL DEFAULT '{}',
                 updated_at TEXT NOT NULL
             );
 
@@ -411,6 +414,8 @@ def init_db(db_path: Path) -> None:
                 duration_minutes INTEGER NULL,
                 scheduled_time TEXT NULL,
                 recurrence TEXT NULL,
+                mit_date TEXT NULL,
+                mit_rank INTEGER NULL,
                 note TEXT NOT NULL DEFAULT '',
                 position INTEGER NOT NULL DEFAULT 0,
                 created_at TEXT NOT NULL,
@@ -463,6 +468,14 @@ def init_db(db_path: Path) -> None:
         if "cover_image" not in goal_cols:
             conn.execute("ALTER TABLE goals ADD COLUMN cover_image TEXT DEFAULT NULL;")
 
+        yv_cols = {row["name"] for row in conn.execute("PRAGMA table_info(year_visions)").fetchall()}
+        if "focus_areas_json" not in yv_cols:
+            conn.execute("ALTER TABLE year_visions ADD COLUMN focus_areas_json TEXT NOT NULL DEFAULT '[]';")
+        if "area_resources_json" not in yv_cols:
+            conn.execute("ALTER TABLE year_visions ADD COLUMN area_resources_json TEXT NOT NULL DEFAULT '{}';")
+        if "lookback_json" not in yv_cols:
+            conn.execute("ALTER TABLE year_visions ADD COLUMN lookback_json TEXT NOT NULL DEFAULT '{}';")
+
         subgoal_cols = {row["name"] for row in conn.execute("PRAGMA table_info(sub_goals)").fetchall()}
         if "current_level" not in subgoal_cols:
             conn.execute("ALTER TABLE sub_goals ADD COLUMN current_level TEXT NOT NULL DEFAULT '';")
@@ -494,6 +507,11 @@ def init_db(db_path: Path) -> None:
             conn.execute("ALTER TABLE tasks ADD COLUMN goal_id TEXT NULL REFERENCES goals(id) ON DELETE SET NULL;")
         if "sub_goal_id" not in cols:
             conn.execute("ALTER TABLE tasks ADD COLUMN sub_goal_id TEXT NULL REFERENCES sub_goals(id) ON DELETE SET NULL;")
+        if "mit_date" not in cols:
+            conn.execute("ALTER TABLE tasks ADD COLUMN mit_date TEXT NULL;")
+        if "mit_rank" not in cols:
+            conn.execute("ALTER TABLE tasks ADD COLUMN mit_rank INTEGER NULL;")
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_tasks_mit_date ON tasks(mit_date);")
         conn.execute("CREATE INDEX IF NOT EXISTS idx_tasks_start_date ON tasks(start_date);")
         conn.execute("CREATE INDEX IF NOT EXISTS idx_tasks_end_date ON tasks(end_date);")
         conn.execute("CREATE INDEX IF NOT EXISTS idx_tasks_deadline ON tasks(deadline);")
@@ -917,28 +935,11 @@ def fetch_all_wheel_reviews(conn: sqlite3.Connection) -> list[dict[str, Any]]:
 
 
 def row_to_year_vision(row: sqlite3.Row) -> dict[str, Any]:
-    ns = row["north_star"] or ""
-    sub = row["subtitle"] or ""
-    return {
-        "year": int(row["year"]),
-        "north_star": ns,
-        "subtitle": sub,
-        "updated_at": row["updated_at"],
-        "exists": bool(ns.strip() or sub.strip()),
-    }
+    return storage_backend.row_to_year_vision(row)
 
 
 def fetch_year_vision(conn: sqlite3.Connection, year: int) -> dict[str, Any]:
-    row = conn.execute("SELECT * FROM year_visions WHERE year = ?", (int(year),)).fetchone()
-    if row is None:
-        return {
-            "year": int(year),
-            "north_star": "",
-            "subtitle": "",
-            "updated_at": "",
-            "exists": False,
-        }
-    return row_to_year_vision(row)
+    return storage_backend._sqlite_fetch_year_vision(conn, year)
 
 
 def fetch_all_year_visions(conn: sqlite3.Connection) -> dict[str, dict[str, Any]]:
@@ -1031,33 +1032,7 @@ def fetch_all_goals_with_children(conn: sqlite3.Connection) -> list[dict[str, An
 
 
 def row_to_task(row: sqlite3.Row, steps: list[dict[str, Any]] | None = None) -> dict[str, Any]:
-    return {
-        "id": row["id"],
-        "list_id": row["list_id"],
-        "goal_id": row["goal_id"],
-        "sub_goal_id": row["sub_goal_id"],
-        "title": row["title"],
-        "status": row["status"],
-        "completed": bool(row["completed"]),
-        "completed_at": row["completed_at"],
-        "important": bool(row["important"]),
-        "priority": row["priority"] if row["priority"] in ALLOWED_PRIORITIES else "none",
-        "my_day_date": row["my_day_date"],
-        "start_date": row["start_date"],
-        "end_date": row["end_date"],
-        "due_date": row["due_date"],
-        "deadline": row["deadline"],
-        "remind_at": row["remind_at"],
-        "reminders": storage_backend.deserialize_reminders(row["reminders"]) if "reminders" in row.keys() else None,
-        "duration_minutes": int(row["duration_minutes"]) if row["duration_minutes"] is not None else None,
-        "scheduled_time": row["scheduled_time"],
-        "recurrence": deserialize_recurrence(row["recurrence"]),
-        "note": row["note"],
-        "position": int(row["position"]),
-        "created_at": row["created_at"],
-        "updated_at": row["updated_at"],
-        "steps": steps if steps is not None else [],
-    }
+    return storage_backend.row_to_task(row, steps)
 
 
 def fetch_task_with_steps(conn: sqlite3.Connection, task_id: str) -> dict[str, Any] | None:
@@ -1867,7 +1842,7 @@ class TodoRequestHandler(BaseHTTPRequestHandler):
         self.send_response(HTTPStatus.OK)
         self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(len(data)))
-        if target.name == "sw.js":
+        if target.name == "sw.js" or target.suffix.lower() in (".html", ".js", ".css", ".json"):
             self.send_header("Cache-Control", "no-cache")
         self.end_headers()
         self.wfile.write(data)

@@ -13,7 +13,12 @@
       smartMyDay: "Ngày của tôi",
       smartImportant: "Quan trọng",
       smartPlanned: "Đã lập kế hoạch",
-      smartTasks: "Tác vụ",
+      smartTasks: "Hộp thư đến",
+      smartCalendar: "Lịch",
+      calendarSubtitle: "Toàn bộ lịch trình & time-blocking",
+      smartProjects: "Dự án",
+      projectsSubtitle: "Bảng Kanban & Tiến độ dự án",
+      goalsHorizonTitle: "Tầm nhìn",
       smartWeeklyReport: "Báo cáo tuần",
       newListPlaceholder: "Danh sách mới",
       darkMode: "Giao diện tối",
@@ -89,8 +94,9 @@
       filterDueHasDate: "Có hạn",
       filterDueNoDate: "Chưa lên lịch",
       filterFlagImportant: "★ Quan trọng",
-      filterFlagRecurring: "🔁 Lặp lại",
-      filterFlagDeadline: "Có Deadline",
+      filterFlagRecurring: "Lặp lại",
+      filterFlagDeadline: "Có hạn chót cứng",
+      filterFlagDeadlineTitle: "Lọc các việc có hạn chót cứng (khác với ngày lên lịch làm ở mục Thời hạn)",
 
       groupNone: "Không nhóm (Mặc định)",
       groupPriority: "Theo độ ưu tiên",
@@ -111,7 +117,7 @@
 
       iconSection: "Biểu tượng",
       colorSection: "Màu sắc",
-      tabStyle: "Biểu tượng & Màu",
+      tabStyle: "Kiểu & Màu",
       tabBackground: "Hình nền",
       renameList: "Đổi tên danh sách",
       archiveList: "Lưu trữ danh sách",
@@ -242,6 +248,12 @@
       mobileBgOption: "Hình nền",
       mobileDueShort: "Ngày",
       mobilePriorityShort: "Ưu tiên",
+      mobileSearchPlaceholder: "Tìm kiếm...",
+      mobileDiarySearchPlaceholder: "Tìm nhật ký & tổng kết...",
+      mobileMonthEmptyDay: "Không có tác vụ hay sự kiện nào trong ngày này",
+      mobileMonthAddDay: "Thêm việc cho ngày này",
+      mobileWpShowGrid: "Xem lưới lịch 7 ngày",
+      mobileWpHideGrid: "Thu gọn lưới lịch 7 ngày",
       calSidebarTasksTitle: "Task chưa xếp giờ",
       calSideAddPlaceholder: "+ Thêm task mới...",
       calDropTimeHint: "Kéo task vào giờ · Hoặc kéo trên lịch để tạo mới",
@@ -298,6 +310,8 @@
       detailHeading: "Chi tiết tác vụ",
       detailStatusLabel: "Trạng thái",
       detailStepsLabel: "Các bước thực hiện",
+      detailScheduleLabel: "Lịch & Thời gian",
+      calMoreTitle: "Tùy chọn lịch",
       addStepPlaceholder: "Thêm bước",
       deleteStepTitle: "Xóa bước",
       inMyDayLabel: "Đã thêm vào Ngày của tôi",
@@ -874,7 +888,9 @@
       mitPickerNoMatchEnter: (q) => `Nhấn Enter để tạo mới "${q}" và ghim ngay vào khe MIT này`,
       mitPickerEmpty: "Chưa có việc gợi ý. Gõ tên việc phía trên và nhấn Enter để tạo nhanh!",
       stepsUnitShort: "bước",
-      triageSummaryLabel: (n) => `Trạm gác Yes/No · ${n} việc phát sinh chưa soi qua La bàn`,
+      triageSummaryLabel: (n) => `Trạm gác Yes/No · ${n} việc cần duyệt`,
+      triageReviewBtn: (n) => `Duyệt (${n})`,
+      triageCompassEmptyHint: "Chưa thiết lập Kim chỉ nam & Lĩnh vực Trọng tâm.",
       triageBtnFocus: "Trọng tâm",
       triageBtnOps: "Vận hành",
       triageBtnNo: "Nói No",
@@ -884,7 +900,7 @@
       triageLinkedGoalToast: (title) => `Đã gắn vào mục tiêu "${title}"`,
       triageAddToOpsToday: "Đưa vào Việc vận hành hôm nay",
       triageMovedOpsToast: "Đã đưa vào Việc vận hành hôm nay",
-      triageMarkHandledLater: "Giữ ở danh sách chung (ẩn khỏi Trạm gác)",
+      triageMarkHandledLater: "Giữ ở Hộp thư đến (ẩn khỏi Trạm gác)",
       triageDismissedToast: "✓ Đã rút khỏi Trạm gác Yes/No",
       triageDeferNextMonday: "Dời sang đầu tuần sau",
       triageDeferredToast: (d) => `📅 Đã dời sang ${d}`,
@@ -903,7 +919,7 @@
       diaryExportZipSub: "Đóng gói toàn bộ nhật ký ngày, tổng kết định kỳ, kho bài học và ảnh đính kèm (tương thích Obsidian / OneDrive, không chứa thông tin riêng tư như API Key hay đường dẫn lịch).",
       diaryExportZipBtn: "Xuất file .ZIP",
       diaryExportZipToast: "✓ Đã xuất file ZIP Sổ phản tư!",
-      diarySearchPlaceholder: "Tìm nhật ký & tổng kết... (Ctrl+K)",
+      diarySearchPlaceholder: "Tìm nhật ký... (Ctrl+K)",
       revFilterAll: "Tất cả",
       revFilterLessons: "Bài học",
       revFilterArea: "Lĩnh vực",
@@ -1040,7 +1056,12 @@
       smartMyDay: "My Day",
       smartImportant: "Important",
       smartPlanned: "Planned",
-      smartTasks: "Tasks",
+      smartTasks: "Inbox",
+      smartCalendar: "Calendar",
+      calendarSubtitle: "Unified schedule & time-blocking",
+      smartProjects: "Projects",
+      projectsSubtitle: "Kanban Board & Project Timeline",
+      goalsHorizonTitle: "Horizon",
       smartWeeklyReport: "Weekly Report",
       newListPlaceholder: "New list",
       darkMode: "Dark mode",
@@ -1116,8 +1137,9 @@
       filterDueHasDate: "Has date",
       filterDueNoDate: "Unscheduled",
       filterFlagImportant: "★ Important",
-      filterFlagRecurring: "🔁 Recurring",
-      filterFlagDeadline: "Has deadline",
+      filterFlagRecurring: "Recurring",
+      filterFlagDeadline: "Has hard deadline",
+      filterFlagDeadlineTitle: "Filter tasks with a hard deadline (distinct from scheduled date in Schedule)",
 
       groupNone: "No grouping (Default)",
       groupPriority: "By Priority",
@@ -1269,6 +1291,12 @@
       mobileBgOption: "Background",
       mobileDueShort: "Date",
       mobilePriorityShort: "Priority",
+      mobileSearchPlaceholder: "Search...",
+      mobileDiarySearchPlaceholder: "Search notes & reviews...",
+      mobileMonthEmptyDay: "No tasks or events on this day",
+      mobileMonthAddDay: "Add task for this day",
+      mobileWpShowGrid: "Show 7-day calendar grid",
+      mobileWpHideGrid: "Hide 7-day calendar grid",
       calSidebarTasksTitle: "Unscheduled tasks",
       calSideAddPlaceholder: "+ Add a task...",
       calDropTimeHint: "Drag tasks to a slot · Or drag on grid to create",
@@ -1325,6 +1353,8 @@
       detailHeading: "Task details",
       detailStatusLabel: "Status",
       detailStepsLabel: "Steps",
+      detailScheduleLabel: "Schedule & Time",
+      calMoreTitle: "Calendar options",
       addStepPlaceholder: "Add step",
       deleteStepTitle: "Delete step",
       inMyDayLabel: "Added to My Day",
@@ -1858,7 +1888,7 @@
 
       // Reflection Journal (Phase 1)
       diaryModeTasks: "Tasks",
-      diaryModeReflect: "Reflect",
+      diaryModeReflect: "Reflection",
       diaryNavLadder: "Reflection Ladder",
       diaryNavShelves: "Shelves",
       diaryNavDaily: "Today & Daily Desk",
@@ -1901,22 +1931,24 @@
       mitPickerNoMatchEnter: (q) => `Press Enter to create "${q}" and pin straight into this MIT slot`,
       mitPickerEmpty: "No suggested tasks yet. Type a task above and press Enter to create one!",
       stepsUnitShort: "steps",
-      triageSummaryLabel: (n) => `Yes/No Triage · ${n} uncategorized items awaiting Compass check`,
+      triageSummaryLabel: (n) => `Yes/No Triage · ${n} items to review`,
+      triageReviewBtn: (n) => `Review (${n})`,
+      triageCompassEmptyHint: "No North Star or Focus Areas set yet.",
       triageBtnFocus: "Focus",
-      triageBtnOps: "Ops",
+      triageBtnOps: "Next Up",
       triageBtnNo: "Say No",
       triageFocusMitSection: "Pin as Today's MIT",
       triagePinToMitSlot: (rank) => `Pin to empty MIT #${rank} today`,
       triageFocusGoalSection: "Or link to an active Goal",
       triageLinkedGoalToast: (title) => `Linked to goal "${title}"`,
-      triageAddToOpsToday: "Move to Today's Operations",
-      triageMovedOpsToast: "Added to Today's Operations",
-      triageMarkHandledLater: "Keep in Tasks (hide from Triage)",
+      triageAddToOpsToday: "Move to Today's Next Up",
+      triageMovedOpsToast: "Added to Today's Next Up",
+      triageMarkHandledLater: "Keep in Inbox (hide from Triage)",
       triageDismissedToast: "✓ Cleared from Yes/No Triage",
       triageDeferNextMonday: "Defer to next Monday",
       triageDeferredToast: (d) => `📅 Deferred to ${d}`,
       triageDeleteTask: "Delete task",
-      myDayOpsSection: "Operations",
+      myDayOpsSection: "Next Up",
       myDayOpsCalmHint: "Pick 1–3 MITs above or add a task below to start a focused day.",
       diaryWeeklyFocusTitle: "From This Week's Focus",
       diaryNewNoteBtn: "New Note",
@@ -1930,7 +1962,7 @@
       diaryExportZipSub: "Packages daily notes, periodic reviews, lessons vault, and photo assets (Obsidian / OneDrive compatible; excludes private API keys & calendar links).",
       diaryExportZipBtn: "Export .ZIP",
       diaryExportZipToast: "✓ Exported Reflection Journal ZIP!",
-      diarySearchPlaceholder: "Search notes & reviews... (Ctrl+K)",
+      diarySearchPlaceholder: "Search journal... (Ctrl+K)",
       revFilterAll: "All",
       revFilterLessons: "Lessons",
       revFilterArea: "Area",
@@ -2059,11 +2091,12 @@
 
   function getLang() {
     const saved = localStorage.getItem("localTodo.lang");
-    return saved === "en" ? "en" : "vi";
+    if (saved === "vi" || saved === "en") return saved;
+    return "en";
   }
 
   function setLang(lang) {
-    const next = lang === "en" ? "en" : "vi";
+    const next = lang === "vi" ? "vi" : "en";
     localStorage.setItem("localTodo.lang", next);
     document.documentElement.lang = next;
     return next;
@@ -2071,7 +2104,7 @@
 
   function t(key, ...args) {
     const lang = getLang();
-    const entry = DICT[lang][key] !== undefined ? DICT[lang][key] : DICT.vi[key];
+    const entry = DICT[lang][key] !== undefined ? DICT[lang][key] : DICT.en[key];
     if (typeof entry === "function") return entry(...args);
     return entry !== undefined ? entry : key;
   }

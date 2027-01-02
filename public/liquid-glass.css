@@ -18,6 +18,12 @@
   --studio-amber-rim: rgba(201, 122, 40, 0.34);
   --studio-amber-glow: 0 8px 26px -10px rgba(201, 122, 40, 0.32);
 
+  /* Indigo AI Co-Coach Glow (Light default; overridden in Dark Obsidian) */
+  --studio-ai: #6353dc;
+  --studio-ai-soft: rgba(99, 83, 220, 0.10);
+  --studio-ai-rim: rgba(99, 83, 220, 0.32);
+  --studio-ai-glow: 0 6px 18px -6px rgba(99, 83, 220, 0.24);
+
   /* De-boxed calm neutral surface for operational tasks */
   --studio-ops-bg: rgba(15, 23, 42, 0.022);
   --studio-ops-border: rgba(15, 23, 42, 0.055);
@@ -225,26 +231,27 @@ body[data-style="glass"] {
   --glass-matte-hover: rgba(255, 255, 255, 0.90);
   --glass-capsule-bg: rgba(255, 255, 255, 0.54);
   --glass-capsule-hover: rgba(255, 255, 255, 0.78);
-  --glass-popover-bg: rgba(253, 254, 255, 0.88);
+  --glass-popover-bg: rgba(255, 255, 255, 0.95);
   --glass-input-bg: rgba(255, 255, 255, 0.72);
 
-  --glass-border: rgba(255, 255, 255, 0.58);
+  --glass-border: rgba(255, 255, 255, 0.62);
   --glass-border-subtle: rgba(15, 23, 42, 0.08);
-  --glass-rim-top: rgba(255, 255, 255, 0.86);
+  --glass-rim-top: rgba(255, 255, 255, 0.88);
   --glass-rim-bottom: rgba(15, 23, 42, 0.06);
   --glass-shadow-island: 0 18px 44px -18px rgba(15, 23, 42, 0.18), 0 4px 12px -4px rgba(15, 23, 42, 0.07);
-  --glass-shadow-float: 0 20px 50px -14px rgba(15, 23, 42, 0.24), 0 4px 14px -4px rgba(15, 23, 42, 0.10);
-  --glass-scrim: rgba(241, 245, 252, 0.36);
+  --glass-shadow-float: 0 22px 54px -14px rgba(15, 23, 42, 0.26), 0 4px 14px -4px rgba(15, 23, 42, 0.12);
+  --glass-scrim: rgba(244, 247, 252, 0.42);
+  --glass-header-bg: rgba(255, 255, 255, 0.56);
 
   /* Override base surface tokens so existing components inherit glass tone cleanly */
   --bg-sidebar: var(--glass-sidebar-bg);
   --bg-main: transparent;
   --bg-card: var(--glass-matte-bg);
   --bg-card-hover: var(--glass-matte-hover);
-  --bg-panel: rgba(252, 253, 255, 0.74);
+  --bg-panel: rgba(250, 252, 255, 0.93);
   --bg-input: var(--glass-input-bg);
-  --bg-pill: rgba(255, 255, 255, 0.58);
-  --bg-pill-hover: rgba(255, 255, 255, 0.82);
+  --bg-pill: rgba(255, 255, 255, 0.64);
+  --bg-pill-hover: rgba(255, 255, 255, 0.88);
   --bg-popover: var(--glass-popover-bg);
   --border-subtle: rgba(15, 23, 42, 0.085);
   --border-strong: rgba(15, 23, 42, 0.15);
@@ -253,45 +260,77 @@ body[data-style="glass"] {
   --studio-ops-border: rgba(255, 255, 255, 0.55);
 
   position: relative;
+  background-color: transparent;
+}
+
+html:has(body[data-style="glass"]) {
   background-color: #e8eef7;
+}
+html:has(body[data-style="glass"][data-theme="dark"]) {
+  background-color: #070b14;
+}
+
+body[data-style="glass"].has-ambient-wallpaper {
+  --glass-scrim: rgba(244, 247, 252, 0.28);
+  --glass-island-bg: rgba(252, 253, 255, 0.50);
+  --glass-sidebar-bg: rgba(248, 251, 255, 0.46);
+}
+body[data-style="glass"][data-theme="dark"].has-ambient-wallpaper {
+  --glass-scrim: rgba(6, 10, 18, 0.34);
+  --glass-island-bg: rgba(10, 15, 26, 0.52);
+  --glass-sidebar-bg: rgba(9, 13, 23, 0.50);
 }
 
 body[data-style="glass"][data-theme="dark"] {
-  /* Dark Mode Optical Glass Tokens */
-  --glass-island-bg: rgba(18, 22, 33, 0.62);
-  --glass-sidebar-bg: rgba(15, 19, 29, 0.58);
-  --glass-hero-bg: rgba(34, 28, 22, 0.64);
-  --glass-matte-bg: rgba(24, 28, 40, 0.78);
-  --glass-matte-hover: rgba(34, 40, 56, 0.88);
-  --glass-capsule-bg: rgba(255, 255, 255, 0.09);
-  --glass-capsule-hover: rgba(255, 255, 255, 0.16);
-  --glass-popover-bg: rgba(20, 24, 35, 0.90);
-  --glass-input-bg: rgba(255, 255, 255, 0.08);
+  /* Dark Mode Optical Obsidian Glass Tokens */
+  --glass-island-bg: rgba(10, 15, 26, 0.68);
+  --glass-sidebar-bg: rgba(9, 13, 23, 0.64);
+  --glass-hero-bg: rgba(24, 28, 42, 0.66);
+  --glass-matte-bg: rgba(20, 27, 42, 0.74);
+  --glass-matte-hover: rgba(28, 37, 56, 0.86);
+  --glass-capsule-bg: rgba(255, 255, 255, 0.08);
+  --glass-capsule-hover: rgba(255, 255, 255, 0.15);
+  --glass-popover-bg: rgba(14, 19, 31, 0.94);
+  --glass-input-bg: rgba(255, 255, 255, 0.065);
 
-  --glass-border: rgba(255, 255, 255, 0.14);
-  --glass-border-subtle: rgba(255, 255, 255, 0.08);
-  --glass-rim-top: rgba(255, 255, 255, 0.28);
-  --glass-rim-bottom: rgba(255, 255, 255, 0.06);
-  --glass-shadow-island: 0 22px 54px -18px rgba(0, 0, 0, 0.62), 0 6px 16px -6px rgba(0, 0, 0, 0.36);
-  --glass-shadow-float: 0 26px 60px -14px rgba(0, 0, 0, 0.72), 0 6px 18px -4px rgba(0, 0, 0, 0.42);
-  --glass-scrim: rgba(8, 12, 22, 0.44);
+  --glass-border: rgba(255, 255, 255, 0.13);
+  --glass-border-subtle: rgba(255, 255, 255, 0.075);
+  --glass-rim-top: rgba(255, 255, 255, 0.22);
+  --glass-rim-bottom: rgba(0, 0, 0, 0.30);
+  --glass-shadow-island: 0 24px 58px -18px rgba(0, 0, 0, 0.72), 0 6px 18px -6px rgba(0, 0, 0, 0.42);
+  --glass-shadow-float: 0 28px 64px -14px rgba(0, 0, 0, 0.78), 0 6px 18px -4px rgba(0, 0, 0, 0.48);
+  --glass-scrim: rgba(6, 10, 18, 0.50);
+  --glass-header-bg: rgba(9, 14, 24, 0.66);
+
+  /* Semantic Warm Amber & AI Indigo Glows on Dark Obsidian */
+  --studio-amber: #f3bd69;
+  --studio-amber-strong: #ffd694;
+  --studio-amber-soft: rgba(243, 189, 105, 0.14);
+  --studio-amber-soft-hover: rgba(243, 189, 105, 0.23);
+  --studio-amber-rim: rgba(243, 189, 105, 0.42);
+  --studio-amber-glow: 0 0 26px -8px rgba(243, 189, 105, 0.30), 0 12px 30px -14px rgba(0, 0, 0, 0.56);
+
+  --studio-ai: #9c88ff;
+  --studio-ai-soft: rgba(139, 114, 255, 0.16);
+  --studio-ai-rim: rgba(156, 136, 255, 0.45);
+  --studio-ai-glow: 0 0 22px -6px rgba(139, 114, 255, 0.38);
 
   --bg-sidebar: var(--glass-sidebar-bg);
   --bg-main: transparent;
   --bg-card: var(--glass-matte-bg);
   --bg-card-hover: var(--glass-matte-hover);
-  --bg-panel: rgba(18, 22, 33, 0.78);
+  --bg-panel: rgba(13, 18, 30, 0.93);
   --bg-input: var(--glass-input-bg);
-  --bg-pill: rgba(255, 255, 255, 0.09);
-  --bg-pill-hover: rgba(255, 255, 255, 0.16);
+  --bg-pill: rgba(255, 255, 255, 0.08);
+  --bg-pill-hover: rgba(255, 255, 255, 0.15);
   --bg-popover: var(--glass-popover-bg);
-  --border-subtle: rgba(255, 255, 255, 0.10);
-  --border-strong: rgba(255, 255, 255, 0.18);
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.17);
 
-  --studio-ops-bg: rgba(16, 20, 30, 0.46);
-  --studio-ops-border: rgba(255, 255, 255, 0.09);
+  --studio-ops-bg: rgba(14, 19, 31, 0.48);
+  --studio-ops-border: rgba(255, 255, 255, 0.085);
 
-  background-color: #0b101b;
+  background-color: transparent;
 }
 
 /* Continuous Spatial Ambient Backdrop (Wallpaper or Curated Spatial Mesh) */
@@ -299,7 +338,7 @@ body[data-style="glass"]::before {
   content: "";
   position: fixed;
   inset: 0;
-  z-index: 0;
+  z-index: -1;
   pointer-events: none;
   background-image:
     radial-gradient(ellipse 72% 62% at 12% 10%, rgba(120, 172, 255, 0.42), transparent 62%),
@@ -313,10 +352,10 @@ body[data-style="glass"]::before {
 
 body[data-style="glass"][data-theme="dark"]::before {
   background-image:
-    radial-gradient(ellipse 68% 58% at 14% 12%, rgba(56, 108, 210, 0.34), transparent 62%),
-    radial-gradient(ellipse 60% 54% at 86% 18%, rgba(214, 134, 54, 0.24), transparent 60%),
-    radial-gradient(ellipse 68% 58% at 50% 94%, rgba(36, 98, 128, 0.28), transparent 64%),
-    linear-gradient(155deg, #0b101c 0%, #111626 52%, #0c1320 100%);
+    radial-gradient(ellipse 64% 54% at 14% 8%, rgba(58, 112, 218, 0.25), transparent 60%),
+    radial-gradient(ellipse 56% 50% at 88% 14%, rgba(224, 152, 68, 0.16), transparent 58%),
+    radial-gradient(ellipse 68% 54% at 50% 96%, rgba(34, 88, 146, 0.22), transparent 62%),
+    linear-gradient(162deg, #070b14 0%, #0d1424 48%, #08101c 100%);
 }
 
 /* When user selects a wallpaper preset or custom image, refract it continuously across whole app */
@@ -333,7 +372,7 @@ body[data-style="glass"]::after {
   content: "";
   position: fixed;
   inset: 0;
-  z-index: 0;
+  z-index: -1;
   pointer-events: none;
   background: transparent;
 }
@@ -342,9 +381,9 @@ body[data-style="glass"].has-ambient-wallpaper::after {
   background: var(--glass-scrim);
 }
 
+/* Do NOT set z-index on #app — fixed drawers/sidebar/backdrop inside #app must participate
+   in the root stacking context so they always render ABOVE #mobile-bottom-nav (z-index: 65). */
 body[data-style="glass"] #app {
-  position: relative;
-  z-index: 1;
   background: transparent;
 }
 
@@ -399,7 +438,8 @@ body[data-style="glass"] #main-area.has-custom-bg .main-header {
     overflow: hidden;
   }
 
-  body[data-style="glass"] #detail-panel.detail-panel:not(.hidden) {
+  body[data-style="glass"] #detail-panel.detail-panel:not(.hidden),
+  body[data-style="glass"] .suggestions-panel:not(.hidden) {
     border-radius: 22px;
     background: var(--bg-panel);
     backdrop-filter: blur(28px) saturate(170%);
@@ -429,48 +469,343 @@ body[data-style="glass"] #main-area.has-custom-bg .main-header {
 
   body[data-style="glass"] #sidebar.sidebar {
     background: var(--glass-popover-bg);
-    backdrop-filter: blur(26px) saturate(165%);
-    -webkit-backdrop-filter: blur(26px) saturate(165%);
+    backdrop-filter: blur(30px) saturate(175%);
+    -webkit-backdrop-filter: blur(30px) saturate(175%);
     border-right: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow-float);
+  }
+
+  /* Floating Glass Capsule Bottom Navigation Bar */
+  body[data-style="glass"] .main-scroll {
+    padding-bottom: calc(var(--mobile-nav-h) + env(safe-area-inset-bottom, 0px) + 118px);
+  }
+
+  body[data-style="glass"] .mobile-bottom-nav {
+    left: max(12px, env(safe-area-inset-left, 0px));
+    right: max(12px, env(safe-area-inset-right, 0px));
+    bottom: max(10px, env(safe-area-inset-bottom, 0px));
+    min-height: 60px;
+    padding: 5px 6px;
+    border-radius: 999px;
+    background: rgba(252, 253, 255, 0.84);
+    backdrop-filter: blur(28px) saturate(180%);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.92),
+      0 12px 32px -10px rgba(15, 23, 42, 0.22),
+      0 2px 8px -2px rgba(15, 23, 42, 0.08);
+  }
+
+  body[data-style="glass"][data-theme="dark"] .mobile-bottom-nav {
+    background: linear-gradient(180deg, rgba(24, 32, 50, 0.84) 0%, rgba(13, 18, 30, 0.90) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.20),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.35),
+      0 16px 38px -10px rgba(0, 0, 0, 0.74),
+      0 4px 12px -4px rgba(0, 0, 0, 0.45);
+  }
+
+  body[data-style="glass"] .mobile-nav-btn {
+    min-height: 48px;
+    padding: 4px 2px;
+    border-radius: 999px;
+    gap: 2px;
+    transition: background 180ms var(--ease-fluent), color 150ms ease, box-shadow 180ms var(--ease-fluent), transform 100ms ease-out;
+  }
+
+  body[data-style="glass"] .mobile-nav-icon {
+    width: 34px;
+    height: 22px;
+    background: transparent;
+  }
+
+  body[data-style="glass"] .mobile-nav-btn.active {
+    background: color-mix(in srgb, var(--accent) 13%, rgba(255, 255, 255, 0.56));
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.86),
+      0 2px 8px -3px rgba(15, 23, 42, 0.14);
+  }
+
+  body[data-style="glass"] .mobile-nav-btn.active .mobile-nav-icon {
+    background: transparent;
+  }
+
+  body[data-style="glass"][data-theme="dark"] .mobile-nav-btn {
+    color: rgba(203, 213, 232, 0.66);
+  }
+
+  body[data-style="glass"][data-theme="dark"] .mobile-nav-btn.active {
+    color: #eef4ff;
+    background: linear-gradient(180deg, rgba(114, 158, 242, 0.28) 0%, rgba(68, 108, 188, 0.16) 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(206, 228, 255, 0.34),
+      0 0 18px -4px rgba(96, 154, 255, 0.34);
+  }
+
+  body[data-style="glass"][data-theme="dark"] .mobile-nav-btn.active .mobile-nav-icon {
+    color: #8cc2ff;
+  }
+
+  body[data-style="glass"][data-theme="dark"] .mobile-nav-btn[data-mobile-nav="reflect"].active {
+    background: linear-gradient(180deg, rgba(154, 134, 255, 0.28) 0%, rgba(98, 82, 198, 0.16) 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(220, 212, 255, 0.34),
+      0 0 18px -4px rgba(146, 124, 255, 0.36);
+  }
+
+  body[data-style="glass"][data-theme="dark"] .mobile-nav-btn[data-mobile-nav="reflect"].active .mobile-nav-icon {
+    color: #c2b5ff;
+  }
+
+  /* Translucent Luminous Frosted Glass FAB */
+  body[data-style="glass"] .mobile-fab {
+    bottom: calc(var(--mobile-nav-h) + max(10px, env(safe-area-inset-bottom, 0px)) + 16px);
+    background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 88%, #ffffff 12%), color-mix(in srgb, var(--accent) 84%, #0f172a 16%));
+    backdrop-filter: blur(18px) saturate(165%);
+    -webkit-backdrop-filter: blur(18px) saturate(165%);
+    border: 1px solid rgba(255, 255, 255, 0.40);
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.54),
+      0 10px 26px -6px color-mix(in srgb, var(--accent) 50%, rgba(15, 23, 42, 0.35));
+  }
+
+  body[data-style="glass"][data-theme="dark"] .mobile-fab {
+    background: linear-gradient(145deg, rgba(102, 148, 228, 0.74) 0%, rgba(56, 94, 170, 0.64) 100%);
+    border: 1px solid rgba(176, 210, 255, 0.44);
+    color: #ffffff;
+    box-shadow:
+      inset 0 1px 1px rgba(226, 240, 255, 0.48),
+      0 10px 28px -6px rgba(64, 122, 232, 0.54),
+      0 4px 12px rgba(0, 0, 0, 0.45);
   }
 }
 
 /* --------------------------------------------------------------------------
    4. HEADER, FLOATING CAPSULES & NLP QUICK-ADD BAR
+   (High specificity beats .main-area.has-custom-bg dark header overrides in styles.css)
    -------------------------------------------------------------------------- */
-body[data-style="glass"] .main-header {
+body[data-style="glass"] #main-area.main-area .main-header,
+body[data-style="glass"] #main-area.main-area.has-custom-bg .main-header {
   background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
   color: var(--text-primary);
   border-bottom: 1px solid var(--glass-border-subtle);
   box-shadow: none;
 }
 
-body[data-style="glass"] .main-header .view-subtitle,
-body[data-style="glass"] .main-header .header-sub {
+/* Render header glass blur on ::before so child popovers (#sort-menu, #bg-menu, #view-mode-menu)
+   escape Chromium's nested backdrop-root limitation and truly blur scrolling content behind them. */
+body[data-style="glass"] #main-area.main-area .main-header::before,
+body[data-style="glass"] #main-area.main-area.has-custom-bg .main-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--glass-header-bg);
+  backdrop-filter: blur(20px) saturate(165%);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+}
+
+body[data-style="glass"] #main-area.main-area.has-custom-bg .view-icon,
+body[data-style="glass"] #main-area.main-area.has-custom-bg .view-title,
+body[data-style="glass"] #main-area.main-area.has-custom-bg .cal-hdr-title,
+body[data-style="glass"] #main-area.main-area.has-custom-bg .goals-header-controls .goals-period-label,
+body[data-style="glass"] #main-area.main-area.has-custom-bg .diary-hdr-period-label,
+body[data-style="glass"] #main-area.main-area.has-custom-bg .diary-hdr-date-btn {
+  color: var(--text-primary);
+  text-shadow: none;
+}
+
+body[data-style="glass"] #main-area.main-area .main-header .view-subtitle,
+body[data-style="glass"] #main-area.main-area .main-header .header-sub,
+body[data-style="glass"] #main-area.main-area.has-custom-bg .view-subtitle,
+body[data-style="glass"] #main-area.main-area.has-custom-bg .diary-save-pill {
   color: var(--text-secondary);
 }
 
-body[data-style="glass"] .main-header .header-btn,
-body[data-style="glass"] .main-header .icon-btn,
-body[data-style="glass"] .main-header .view-mode-btn,
-body[data-style="glass"] .diary-wrapup-hdr-btn,
-body[data-style="glass"] .life-canvas-studio-trigger-btn {
-  height: 32px;
-  min-height: 32px;
-  border-radius: 999px;
+body[data-style="glass"] #main-area.main-area.has-custom-bg .view-title.editable:hover {
+  background: var(--glass-capsule-hover);
+}
+
+body[data-style="glass"] #main-area.main-area.has-custom-bg .view-switcher {
+  background: var(--glass-capsule-bg);
+  border-color: var(--glass-border);
+}
+
+body[data-style="glass"] #main-area.main-area.has-custom-bg .view-tab {
+  color: var(--text-secondary);
+}
+
+body[data-style="glass"] #main-area.main-area.has-custom-bg .view-tab.active {
+  background: var(--glass-matte-hover);
+  color: var(--text-primary);
+}
+
+body[data-style="glass"] #main-area.main-area.has-custom-bg .goals-summary-strip {
+  color: var(--text-secondary);
+  text-shadow: none;
+}
+
+body[data-style="glass"] #main-area.main-area.has-custom-bg .goals-summary-sep {
+  color: var(--text-muted);
+}
+
+body[data-style="glass"] #main-area.main-area.has-custom-bg .north-star-eyebrow,
+body[data-style="glass"] #main-area.main-area.has-custom-bg .north-star-save-pill {
+  color: var(--studio-amber);
+}
+
+body[data-style="glass"] #main-area.main-area.has-custom-bg .north-star-title-input {
+  color: var(--text-primary);
+  text-shadow: none;
+}
+
+body[data-style="glass"] #main-area.main-area.has-custom-bg .north-star-subtitle-input {
+  color: var(--text-secondary);
+}
+
+body[data-style="glass"] #main-area.main-area .main-header .header-btn,
+body[data-style="glass"] #main-area.main-area .main-header .icon-btn,
+body[data-style="glass"] #main-area.main-area .main-header .header-icon-btn,
+body[data-style="glass"] #main-area.main-area .main-header .view-mode-btn,
+body[data-style="glass"] #main-area.main-area.has-custom-bg .header-icon-btn,
+body[data-style="glass"] #main-area.main-area.has-custom-bg .header-icon-btn.suggestions-prominent-btn,
+body[data-style="glass"] #main-area.main-area.has-custom-bg .diary-hdr-nav .icon-btn,
+body[data-style="glass"] #main-area.main-area.has-custom-bg .diary-hdr-period-nav .icon-btn,
+body[data-style="glass"] #main-area.main-area.has-custom-bg .diary-hdr-today-btn,
+body[data-style="glass"] #main-area.main-area.has-custom-bg .diary-hdr-drawer-btn,
+body[data-style="glass"] #main-area.main-area.has-custom-bg .goals-header-controls .goals-period-nav .icon-btn {
   background: var(--glass-capsule-bg);
   color: var(--text-primary);
   border: 1px solid var(--glass-border);
-  box-shadow: inset 0 1px 0 var(--glass-rim-top);
+  box-shadow: inset 0 1px 0 var(--glass-rim-top), 0 2px 6px -3px rgba(15, 23, 42, 0.10);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Move .header-tools-capsule backdrop-filter onto ::before so child popovers keep true backdrop blur */
+body[data-style="glass"] #main-area.main-area .header-tools-capsule,
+body[data-style="glass"] #main-area.main-area.has-custom-bg .header-tools-capsule {
+  position: relative;
+  display: inline-flex;
+  border-radius: 999px;
+  background: transparent;
+  border: 1px solid transparent;
+  box-shadow: none;
+  color: var(--text-primary);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+body[data-style="glass"] #main-area.main-area .header-tools-capsule::before,
+body[data-style="glass"] #main-area.main-area.has-custom-bg .header-tools-capsule::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: var(--glass-capsule-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-rim-top), 0 2px 6px -3px rgba(15, 23, 42, 0.10);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+}
+
+body[data-style="glass"] #main-area.main-area .main-header .header-btn,
+body[data-style="glass"] #main-area.main-area .main-header .icon-btn,
+body[data-style="glass"] #main-area.main-area .main-header .view-mode-btn,
+body[data-style="glass"] #main-area.main-area .diary-wrapup-hdr-btn,
+body[data-style="glass"] #main-area.main-area .life-canvas-studio-trigger-btn {
+  height: 32px;
+  min-height: 32px;
+  border-radius: 999px;
   transition: background 0.18s var(--ease-fluent), border-color 0.18s var(--ease-fluent), transform 0.14s var(--ease-fluent);
 }
 
-body[data-style="glass"] .main-header .header-btn:hover,
-body[data-style="glass"] .main-header .icon-btn:hover,
-body[data-style="glass"] .main-header .view-mode-btn:hover,
-body[data-style="glass"] .diary-wrapup-hdr-btn:hover {
+body[data-style="glass"] #main-area.main-area.has-custom-bg .header-tools-capsule .header-icon-btn {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--text-primary);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+body[data-style="glass"] #main-area.main-area.has-custom-bg .header-tools-capsule .header-icon-btn:hover,
+body[data-style="glass"] #main-area.main-area.has-custom-bg .header-tools-capsule .header-icon-btn.active {
   background: var(--glass-capsule-hover);
+  color: var(--text-primary);
+}
+
+body[data-style="glass"] #main-area.main-area.has-custom-bg #btn-life-compass.life-compass-trigger {
+  background: var(--studio-amber-soft);
+  border-color: var(--studio-amber-rim);
+  color: var(--studio-amber-strong);
+  box-shadow: inset 0 1px 0 var(--glass-rim-top);
+}
+
+body[data-style="glass"] #main-area.main-area.has-custom-bg #btn-life-compass.life-compass-trigger:hover,
+body[data-style="glass"] #main-area.main-area.has-custom-bg #btn-life-compass.life-compass-trigger.active {
+  background: var(--studio-amber-soft-hover);
+  border-color: var(--studio-amber);
+  color: var(--studio-amber-strong);
+}
+
+body[data-style="glass"] #main-area.main-area.has-custom-bg .myday-wrapup-chip,
+body[data-style="glass"] #main-area.main-area.has-custom-bg .diary-wrapup-hdr-btn {
+  background: var(--studio-amber-soft);
+  border-color: var(--studio-amber-rim);
+  color: var(--studio-amber-strong);
+  border-radius: 999px;
+}
+
+body[data-style="glass"] #main-area.main-area.has-custom-bg .myday-wrapup-chip:hover,
+body[data-style="glass"] #main-area.main-area.has-custom-bg .diary-wrapup-hdr-btn:hover,
+body[data-style="glass"] #main-area.main-area.has-custom-bg .diary-wrapup-hdr-btn.active {
+  background: var(--studio-amber-soft-hover);
+  border-color: var(--studio-amber);
+  color: var(--studio-amber-strong);
+}
+
+body[data-style="glass"] #main-area.main-area.has-custom-bg .diary-hdr-badge {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+body[data-style="glass"] #main-area.main-area .main-header .header-btn:hover,
+body[data-style="glass"] #main-area.main-area .main-header .icon-btn:hover,
+body[data-style="glass"] #main-area.main-area .main-header .header-icon-btn:hover,
+body[data-style="glass"] #main-area.main-area .main-header .view-mode-btn:hover,
+body[data-style="glass"] #main-area.main-area.has-custom-bg .header-icon-btn:hover,
+body[data-style="glass"] #main-area.main-area.has-custom-bg .header-icon-btn.suggestions-prominent-btn:hover,
+body[data-style="glass"] #main-area.main-area.has-custom-bg .diary-hdr-date-btn:hover,
+body[data-style="glass"] #main-area.main-area.has-custom-bg .diary-hdr-nav .icon-btn:hover,
+body[data-style="glass"] #main-area.main-area.has-custom-bg .diary-hdr-period-nav .icon-btn:hover,
+body[data-style="glass"] #main-area.main-area.has-custom-bg .diary-hdr-today-btn:hover,
+body[data-style="glass"] #main-area.main-area.has-custom-bg .diary-hdr-drawer-btn:hover,
+body[data-style="glass"] #main-area.main-area.has-custom-bg .goals-header-controls .goals-period-nav .icon-btn:hover {
+  background: var(--glass-capsule-hover);
+  color: var(--text-primary);
   transform: translateY(-0.5px);
+}
+
+body[data-style="glass"] #main-area.main-area .header-icon-btn.suggestions-prominent-btn.active,
+body[data-style="glass"] #main-area.main-area.has-custom-bg .header-icon-btn.suggestions-prominent-btn.active {
+  background: color-mix(in srgb, var(--accent) 18%, #ffffff);
+  border-color: color-mix(in srgb, var(--accent) 44%, transparent);
+  color: var(--accent-text);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+body[data-style="glass"][data-theme="dark"] #main-area.main-area .header-icon-btn.suggestions-prominent-btn.active,
+body[data-style="glass"][data-theme="dark"] #main-area.main-area.has-custom-bg .header-icon-btn.suggestions-prominent-btn.active {
+  background: color-mix(in srgb, var(--accent) 26%, rgba(18, 22, 33, 0.9));
+  color: #ffffff;
 }
 
 body[data-style="glass"] .life-canvas-studio-trigger-btn {
@@ -482,6 +817,259 @@ body[data-style="glass"] .life-canvas-studio-trigger-btn {
 body[data-style="glass"] .life-canvas-studio-trigger-btn:hover {
   background: var(--studio-amber-soft-hover);
   border-color: var(--studio-amber);
+}
+
+/* Desktop Liquid Glass refinements (header spacing, New Vision pill, Calendar pills, Triage) */
+@media (min-width: 769px) {
+  body[data-style="glass"] #main-area.main-area .goals-header-controls .goals-new-btn {
+    height: 32px;
+    min-height: 32px;
+    padding: 0 14px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    backdrop-filter: blur(14px) saturate(150%);
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+    transition: background 0.18s var(--ease-fluent), border-color 0.18s var(--ease-fluent), transform 0.14s var(--ease-fluent);
+  }
+  body[data-style="glass"][data-theme="dark"] #main-area.main-area .goals-header-controls .goals-new-btn {
+    background: rgba(46, 168, 107, 0.22);
+    border: 1px solid rgba(74, 222, 128, 0.42);
+    color: #86efac;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 2px 8px rgba(0, 0, 0, 0.22);
+  }
+  body[data-style="glass"][data-theme="dark"] #main-area.main-area .goals-header-controls .goals-new-btn:hover {
+    background: rgba(46, 168, 107, 0.34);
+    border-color: rgba(134, 239, 172, 0.62);
+    color: #dcfce7;
+  }
+  body[data-style="glass"][data-theme="light"] #main-area.main-area .goals-header-controls .goals-new-btn {
+    background: rgba(22, 163, 74, 0.13);
+    border: 1px solid rgba(22, 163, 74, 0.36);
+    color: #15803d;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  }
+  body[data-style="glass"][data-theme="light"] #main-area.main-area .goals-header-controls .goals-new-btn:hover {
+    background: rgba(22, 163, 74, 0.22);
+    border-color: rgba(22, 163, 74, 0.52);
+  }
+
+  body[data-style="glass"] #main-area.main-area .header-actions {
+    gap: 10px;
+  }
+  body[data-style="glass"] #main-area.main-area .header-tools-capsule {
+    height: 34px;
+    padding: 3px 4px;
+    gap: 4px;
+  }
+  body[data-style="glass"] #main-area.main-area .header-tools-capsule .header-icon-btn {
+    width: 30px;
+    height: 28px;
+  }
+  body[data-style="glass"] #main-area.main-area #btn-life-compass.life-compass-trigger,
+  body[data-style="glass"] #main-area.main-area #btn-suggestions.suggestions-prominent-btn,
+  body[data-style="glass"] #main-area.main-area #btn-myday-wrapup-chip {
+    height: 34px;
+    min-height: 34px;
+  }
+
+  body[data-style="glass"] #main-area.main-area .cal-mode-dropdown-btn,
+  body[data-style="glass"] #main-area.main-area .cal-more-btn,
+  body[data-style="glass"] #main-area.main-area .cal-today-btn,
+  body[data-style="glass"] #main-area.main-area .cal-nav-icon-btn {
+    height: 32px;
+    min-height: 32px;
+    border-radius: 999px;
+    background: var(--glass-capsule-bg);
+    border: 1px solid var(--glass-border-subtle);
+    color: var(--text-primary);
+    backdrop-filter: blur(12px) saturate(150%);
+    -webkit-backdrop-filter: blur(12px) saturate(150%);
+  }
+  body[data-style="glass"] #main-area.main-area .cal-mode-dropdown-btn:hover,
+  body[data-style="glass"] #main-area.main-area .cal-more-btn:hover,
+  body[data-style="glass"] #main-area.main-area .cal-today-btn:hover,
+  body[data-style="glass"] #main-area.main-area .cal-nav-icon-btn:hover {
+    background: var(--glass-capsule-hover);
+    border-color: var(--glass-border);
+  }
+}
+
+body[data-style="glass"] .triage-dec-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  line-height: 1;
+}
+
+/* ==========================================================================
+   LIQUID GLASS MOTION PACKAGE (Desktop min-width: 769px · GPU-accelerated)
+   Inspired by web-glassmorphism ("animate the glass, not the geometry")
+   & emil-design-eng (tactile press, spring entrances, reduced-motion safe)
+   ========================================================================== */
+@keyframes glassPopoverIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes glassIslandSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(16px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes glassCheckPop {
+  0% { transform: scale(0.86); }
+  45% { transform: scale(1.16); }
+  100% { transform: scale(1); }
+}
+
+@media (min-width: 769px) {
+  /* 1. Tactile Press Feedback */
+  body[data-style="glass"] .nav-item,
+  body[data-style="glass"] .header-icon-btn,
+  body[data-style="glass"] .triage-dec-btn,
+  body[data-style="glass"] .goals-new-btn,
+  body[data-style="glass"] .life-canvas-studio-trigger-btn,
+  body[data-style="glass"] .cal-mode-dropdown-btn,
+  body[data-style="glass"] .cal-more-btn,
+  body[data-style="glass"] .cal-today-btn,
+  body[data-style="glass"] .cal-nav-icon-btn,
+  body[data-style="glass"] .myday-wrapup-chip,
+  body[data-style="glass"] .vc-view-btn {
+    transition:
+      transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
+      background 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 160ms ease;
+  }
+
+  body[data-style="glass"] .nav-item:active,
+  body[data-style="glass"] .header-icon-btn:active,
+  body[data-style="glass"] .triage-dec-btn:active,
+  body[data-style="glass"] .goals-new-btn:active,
+  body[data-style="glass"] .life-canvas-studio-trigger-btn:active,
+  body[data-style="glass"] .cal-mode-dropdown-btn:active,
+  body[data-style="glass"] .cal-more-btn:active,
+  body[data-style="glass"] .cal-today-btn:active,
+  body[data-style="glass"] .cal-nav-icon-btn:active,
+  body[data-style="glass"] .myday-wrapup-chip:active,
+  body[data-style="glass"] .vc-view-btn:active {
+    transform: scale(0.97);
+  }
+
+  /* 2. Glass Light-Lean Hover on Cards */
+  body[data-style="glass"] .mit-slot-card,
+  body[data-style="glass"] .board-card,
+  body[data-style="glass"] .suggestion-card {
+    transition:
+      transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+      background 200ms ease,
+      border-color 200ms ease,
+      box-shadow 260ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  body[data-style="glass"] .mit-slot-card:hover,
+  body[data-style="glass"] .board-card:hover,
+  body[data-style="glass"] .suggestion-card:hover {
+    transform: translateY(-1.5px);
+  }
+
+  /* 3. Subtle Specular Light Sweep on Hero Glass Pills */
+  body[data-style="glass"] .life-canvas-studio-trigger-btn,
+  body[data-style="glass"] .goals-header-controls .goals-new-btn,
+  body[data-style="glass"] .myday-wrapup-chip {
+    position: relative;
+    overflow: hidden;
+  }
+
+  body[data-style="glass"] .life-canvas-studio-trigger-btn::after,
+  body[data-style="glass"] .goals-header-controls .goals-new-btn::after,
+  body[data-style="glass"] .myday-wrapup-chip::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      110deg,
+      transparent 20%,
+      rgba(255, 255, 255, 0.24) 50%,
+      transparent 80%
+    );
+    transform: translateX(-140%);
+    transition: transform 560ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  body[data-style="glass"] .life-canvas-studio-trigger-btn:hover::after,
+  body[data-style="glass"] .goals-header-controls .goals-new-btn:hover::after,
+  body[data-style="glass"] .myday-wrapup-chip:hover::after {
+    transform: translateX(140%);
+  }
+
+  /* 4. Spring Popover & Floating Island Entrances */
+  body[data-style="glass"] .popover-menu:not(.hidden),
+  body[data-style="glass"] .triage-action-popover,
+  body[data-style="glass"] #life-compass-popover:not(.hidden) {
+    animation: glassPopoverIn 190ms cubic-bezier(0.22, 1, 0.36, 1);
+    transform-origin: top right;
+  }
+
+  body[data-style="glass"] #detail-panel.detail-panel:not(.hidden),
+  body[data-style="glass"] .suggestions-panel:not(.hidden) {
+    animation: glassIslandSlideIn 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* 5. Checkbox Completion Spring (only on transient .anim-complete-pop, never persistent .checked) */
+  body[data-style="glass"] .task-checkbox.anim-complete-pop {
+    animation: glassCheckPop 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-style="glass"] .popover-menu:not(.hidden),
+  body[data-style="glass"] .triage-action-popover,
+  body[data-style="glass"] #life-compass-popover:not(.hidden),
+  body[data-style="glass"] #detail-panel.detail-panel:not(.hidden),
+  body[data-style="glass"] .suggestions-panel:not(.hidden),
+  body[data-style="glass"] .task-checkbox.anim-complete-pop {
+    animation: none !important;
+  }
+  body[data-style="glass"] .life-canvas-studio-trigger-btn::after,
+  body[data-style="glass"] .goals-header-controls .goals-new-btn::after,
+  body[data-style="glass"] .myday-wrapup-chip::after {
+    display: none !important;
+  }
+  body[data-style="glass"] .mit-slot-card:hover,
+  body[data-style="glass"] .board-card:hover,
+  body[data-style="glass"] .suggestion-card:hover {
+    transform: none !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  body[data-style="glass"] #sidebar.sidebar,
+  body[data-style="glass"] #main-area.main-area,
+  body[data-style="glass"] #detail-panel.detail-panel,
+  body[data-style="glass"] .suggestions-panel {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: var(--bg-panel) !important;
+  }
 }
 
 /* Floating Glass Capsule for Quick-Add NLP Bar */
@@ -544,11 +1132,82 @@ body[data-style="glass"] .wp-must-win-section {
     var(--studio-amber-glow);
 }
 
+/* Balanced Hero Glass Card Padding & Typography for North Star (fixes edge-hugging text) */
+body[data-style="glass"] .north-star-block {
+  padding: 16px 18px;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+body[data-style="glass"] .north-star-eyebrow {
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+}
+
+body[data-style="glass"] .north-star-title-input,
+body[data-style="glass"] .north-star-subtitle-input {
+  margin-left: 0;
+  padding: 2px 0;
+  border-radius: 8px;
+}
+
+body[data-style="glass"] .north-star-title-input:focus,
+body[data-style="glass"] .north-star-subtitle-input:focus {
+  padding: 4px 8px;
+}
+
+body[data-style="glass"][data-theme="dark"] .north-star-title-input {
+  color: #f8fafc;
+  font-weight: 600;
+  font-size: clamp(19px, 2.3vw, 25px);
+  line-height: 1.38;
+}
+
+body[data-style="glass"][data-theme="dark"] .north-star-subtitle-input {
+  color: rgba(214, 224, 242, 0.80);
+  font-style: normal;
+  font-size: 13.5px;
+  line-height: 1.48;
+}
+
+body[data-style="glass"][data-theme="dark"] .north-star-block,
+body[data-style="glass"][data-theme="dark"] .life-canvas-invite-banner,
+body[data-style="glass"][data-theme="dark"] .wp-must-win-section {
+  background: linear-gradient(160deg, rgba(32, 34, 48, 0.72) 0%, rgba(19, 23, 36, 0.78) 100%);
+  border-color: var(--studio-amber-rim);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 224, 170, 0.24),
+    inset 0 -1px 0 var(--glass-rim-bottom),
+    var(--studio-amber-glow);
+}
+
+body[data-style="glass"][data-theme="dark"] .myday-mits-section {
+  background: linear-gradient(180deg, rgba(24, 30, 46, 0.54) 0%, rgba(14, 19, 32, 0.46) 100%);
+  border-color: rgba(243, 189, 105, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 12px 32px -16px rgba(0, 0, 0, 0.60);
+}
+
 body[data-style="glass"] .mit-slot-card.is-filled {
   background: var(--glass-matte-bg);
   border: 1px solid var(--studio-amber-rim);
   border-radius: 15px;
   box-shadow: inset 0 1px 0 var(--glass-rim-top), 0 6px 18px -10px rgba(15, 23, 42, 0.18);
+}
+
+body[data-style="glass"][data-theme="dark"] .mit-slot-card.is-filled {
+  background: linear-gradient(180deg, rgba(32, 42, 64, 0.76) 0%, rgba(20, 27, 42, 0.74) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.26),
+    0 10px 26px -12px rgba(0, 0, 0, 0.58);
+}
+
+body[data-style="glass"][data-theme="dark"] .mit-slot-card.is-filled:hover {
+  background: linear-gradient(180deg, rgba(38, 50, 76, 0.84) 0%, rgba(24, 33, 52, 0.82) 100%);
+  border-color: var(--studio-amber-rim);
 }
 
 body[data-style="glass"] .mit-slot-card:not(.is-filled) {
@@ -558,7 +1217,327 @@ body[data-style="glass"] .mit-slot-card:not(.is-filled) {
 }
 
 body[data-style="glass"][data-theme="dark"] .mit-slot-card:not(.is-filled) {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1.5px dashed rgba(255, 255, 255, 0.18);
+}
+
+body[data-style="glass"][data-theme="dark"] .mit-slot-card:not(.is-filled):hover {
+  background: rgba(255, 255, 255, 0.055);
+  border-color: var(--studio-amber-rim);
+}
+
+body[data-style="glass"][data-theme="dark"] .mit-rank-badge:not(.is-empty):not(.is-done) {
+  background: linear-gradient(145deg, #5a95f5 0%, #3a72d4 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 2px 10px -2px rgba(66, 133, 244, 0.45);
+}
+
+body[data-style="glass"][data-theme="dark"] .mit-rank-badge.is-empty {
+  background: transparent;
+  border: 1.5px dashed rgba(255, 255, 255, 0.28);
+  color: rgba(203, 213, 232, 0.68);
+}
+
+body[data-style="glass"][data-theme="dark"] .mit-focus-toggle-btn {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: rgba(226, 234, 248, 0.86);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+body[data-style="glass"][data-theme="dark"] .mit-focus-toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.13);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+/* Wave 2: Sleek Flat MIT Subline & Actions on Dark Obsidian Glass */
+body[data-style="glass"][data-theme="dark"] .mit-card-title {
+  color: #f4f7fd;
+  font-weight: 600;
+}
+
+body[data-style="glass"][data-theme="dark"] .mit-card-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin-top: 4px;
+}
+
+body[data-style="glass"][data-theme="dark"] .mit-pill {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.38;
+  color: rgba(192, 206, 232, 0.78);
+}
+
+body[data-style="glass"][data-theme="dark"] .mit-pill.is-time {
+  order: 1;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+  color: rgba(198, 212, 238, 0.84);
+}
+
+body[data-style="glass"][data-theme="dark"] .mit-pill.is-goal {
+  order: 2;
+  background: transparent;
+  color: rgba(212, 224, 244, 0.86);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body[data-style="glass"][data-theme="dark"] .mit-pill.is-goal .ui-inline-ic {
+  color: var(--studio-amber);
+}
+
+body[data-style="glass"][data-theme="dark"] .mit-pill.is-steps {
+  order: 3;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+  color: rgba(176, 192, 220, 0.72);
+}
+
+body[data-style="glass"][data-theme="dark"] .mit-pill.is-area {
+  order: 4;
+  color: var(--studio-amber);
+  font-weight: 500;
+}
+
+body[data-style="glass"][data-theme="dark"] .mit-card-actions {
+  opacity: 0.52;
+}
+
+body[data-style="glass"][data-theme="dark"] .mit-act-btn {
+  color: rgba(196, 210, 236, 0.74);
+}
+
+body[data-style="glass"][data-theme="dark"] .mit-act-btn:hover {
+  background: rgba(255, 255, 255, 0.11);
+  color: #ffffff;
+}
+
+body[data-style="glass"][data-theme="dark"] .mit-act-btn.danger:hover {
+  background: rgba(248, 113, 113, 0.18);
+  color: #fca5a5;
+}
+
+/* Dark Obsidian Glass Triage Strip & Compass Bar (Wave 2) */
+body[data-style="glass"][data-theme="dark"] .myday-triage-strip {
+  background: var(--glass-matte-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  box-shadow:
+    inset 0 1px 0 var(--glass-rim-top),
+    0 8px 24px -14px rgba(0, 0, 0, 0.54);
+}
+
+body[data-style="glass"][data-theme="dark"] .myday-triage-summary {
+  padding: 10px 14px;
+  color: rgba(232, 239, 252, 0.90);
+}
+
+body[data-style="glass"][data-theme="dark"] .myday-triage-summary:hover {
   background: rgba(255, 255, 255, 0.04);
+  color: #ffffff;
+}
+
+body[data-style="glass"][data-theme="dark"] .myday-triage-compass-bar {
+  padding: 10px 14px;
+  border-top: 1px solid rgba(243, 189, 105, 0.22);
+  background: linear-gradient(90deg, rgba(243, 189, 105, 0.13) 0%, rgba(243, 189, 105, 0.03) 100%);
+}
+
+body[data-style="glass"][data-theme="dark"] .myday-triage-compass-icon-btn {
+  background: radial-gradient(circle at 35% 30%, rgba(243, 189, 105, 0.24), rgba(24, 28, 42, 0.90));
+  border-color: var(--studio-amber-rim);
+  color: var(--studio-amber-strong);
+  box-shadow: 0 0 14px -4px rgba(243, 189, 105, 0.42);
+}
+
+body[data-style="glass"][data-theme="dark"] .myday-triage-ns {
+  color: #f8fafc;
+}
+
+body[data-style="glass"][data-theme="dark"] .myday-triage-focus-chip {
+  background: rgba(243, 189, 105, 0.14);
+  border-color: rgba(243, 189, 105, 0.34);
+  color: var(--studio-amber-strong);
+}
+
+body[data-style="glass"][data-theme="dark"] .myday-triage-list {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+body[data-style="glass"][data-theme="dark"] .myday-triage-row {
+  padding: 10px 14px;
+  border-bottom-color: rgba(255, 255, 255, 0.07);
+}
+
+body[data-style="glass"][data-theme="dark"] .myday-triage-task-title {
+  color: rgba(238, 244, 255, 0.94);
+  font-size: 13.5px;
+}
+
+body[data-style="glass"][data-theme="dark"] .triage-dec-btn {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  color: rgba(214, 224, 242, 0.86);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+body[data-style="glass"][data-theme="dark"] .triage-dec-btn.is-focus {
+  background: rgba(243, 189, 105, 0.10);
+  border-color: rgba(243, 189, 105, 0.32);
+  color: var(--studio-amber-strong);
+}
+
+body[data-style="glass"][data-theme="dark"] .triage-dec-btn.is-focus:hover {
+  background: rgba(243, 189, 105, 0.22);
+  border-color: var(--studio-amber);
+  color: #fff4df;
+  box-shadow: 0 0 14px -4px rgba(243, 189, 105, 0.45);
+}
+
+body[data-style="glass"][data-theme="dark"] .triage-dec-btn.is-ops:hover {
+  background: rgba(255, 255, 255, 0.13);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+}
+
+body[data-style="glass"][data-theme="dark"] .triage-dec-btn.is-no {
+  background: rgba(248, 113, 113, 0.09);
+  border-color: rgba(248, 113, 113, 0.28);
+  color: #fca5a5;
+}
+
+body[data-style="glass"][data-theme="dark"] .triage-dec-btn.is-no:hover {
+  background: rgba(248, 113, 113, 0.20);
+  border-color: rgba(248, 113, 113, 0.52);
+  color: #fee2e2;
+  box-shadow: 0 0 14px -4px rgba(248, 113, 113, 0.40);
+}
+
+/* Wave 2: Executive Compass HUD Popover (Dark Obsidian + Warm Amber Halo) */
+body[data-style="glass"][data-theme="dark"] #life-compass-popover,
+body[data-style="glass"][data-theme="dark"] .life-compass-popover {
+  background: linear-gradient(168deg, rgba(24, 30, 46, 0.96) 0%, rgba(12, 17, 29, 0.98) 100%);
+  border: 1px solid var(--studio-amber-rim);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 224, 170, 0.28),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.35),
+    var(--studio-amber-glow),
+    var(--glass-shadow-float);
+}
+
+body[data-style="glass"][data-theme="dark"] .lc-compass-head,
+body[data-style="glass"][data-theme="dark"] .lc-compass-section,
+body[data-style="glass"][data-theme="dark"] .lc-compass-footer {
+  border-color: rgba(255, 255, 255, 0.085);
+}
+
+body[data-style="glass"][data-theme="dark"] .lc-compass-question {
+  color: var(--studio-amber-strong);
+}
+
+body[data-style="glass"][data-theme="dark"] .lc-compass-sec-lbl {
+  color: rgba(186, 200, 226, 0.68);
+  letter-spacing: 0.06em;
+}
+
+body[data-style="glass"][data-theme="dark"] .lc-compass-ns-title {
+  color: #f8fafc;
+  font-size: 16.5px;
+  line-height: 1.42;
+}
+
+body[data-style="glass"][data-theme="dark"] .lc-compass-ns-sub {
+  color: rgba(204, 216, 236, 0.78);
+}
+
+body[data-style="glass"][data-theme="dark"] .lc-compass-focus-item {
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, rgba(243, 189, 105, 0.13) 0%, rgba(243, 189, 105, 0.04) 100%);
+  border: 1px solid rgba(243, 189, 105, 0.30);
+}
+
+body[data-style="glass"][data-theme="dark"] .lc-compass-focus-name {
+  color: #f8fafc;
+}
+
+body[data-style="glass"][data-theme="dark"] .lc-compass-focus-res {
+  color: rgba(204, 216, 236, 0.76);
+}
+
+body[data-style="glass"][data-theme="dark"] .lc-compass-tier-tag {
+  background: rgba(243, 189, 105, 0.14);
+  border-color: rgba(243, 189, 105, 0.34);
+  color: var(--studio-amber-strong);
+}
+
+body[data-style="glass"][data-theme="dark"] .lc-compass-link-btn {
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.13);
+  color: rgba(232, 240, 255, 0.90);
+}
+
+body[data-style="glass"][data-theme="dark"] .lc-compass-link-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+body[data-style="glass"][data-theme="dark"] .lc-compass-link-btn.primary {
+  background: linear-gradient(180deg, rgba(243, 189, 105, 0.22) 0%, rgba(217, 130, 32, 0.12) 100%);
+  border-color: var(--studio-amber-rim);
+  color: var(--studio-amber-strong);
+  box-shadow: inset 0 1px 0 rgba(255, 232, 185, 0.28);
+}
+
+body[data-style="glass"][data-theme="dark"] .myday-triage-review-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: rgba(235, 242, 255, 0.92);
+}
+
+body[data-style="glass"][data-theme="dark"] .myday-triage-summary:hover .myday-triage-review-btn {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+body[data-style="glass"][data-theme="dark"] .suggestions-badge {
+  border-color: #0b111e;
+  background: #ef4444;
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.45);
+}
+
+body[data-style="glass"][data-theme="dark"] .myday-wrapup-chip,
+body[data-style="glass"][data-theme="dark"] #main-area.main-area.has-custom-bg .myday-wrapup-chip {
+  background: radial-gradient(circle at 35% 30%, rgba(243, 189, 105, 0.24), rgba(217, 130, 32, 0.09));
+  border-color: var(--studio-amber-rim);
+  color: var(--studio-amber-strong);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 232, 185, 0.34),
+    0 0 18px -4px rgba(243, 189, 105, 0.36);
+}
+
+body[data-style="glass"][data-theme="dark"] .nav-item.active {
+  background: linear-gradient(180deg, rgba(102, 148, 232, 0.22) 0%, rgba(62, 98, 174, 0.14) 100%);
+  border-color: rgba(164, 200, 255, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(210, 230, 255, 0.24),
+    0 4px 14px -6px rgba(0, 0, 0, 0.48);
 }
 
 /* TIER 2: Etched Matte Glass (Tasks, Time-Grid, Reviews, Detail, Modals, Popovers) */
@@ -587,19 +1566,47 @@ body[data-style="glass"] .settings-card {
     0 10px 28px -14px rgba(15, 23, 42, 0.18);
 }
 
-/* Floating Overlays: Modals, Popovers & Compass Card get full optical blur */
+/* Floating Overlays: Modals, Popovers, Menus, Drawers & Compass Card get opaque frosted blur */
+body[data-style="glass"] .modal-overlay {
+  background: rgba(15, 23, 42, 0.42);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+body[data-style="glass"][data-theme="dark"] .modal-overlay {
+  background: rgba(4, 7, 14, 0.62);
+}
+
 body[data-style="glass"] .modal-card,
 body[data-style="glass"] .popover-menu,
+body[data-style="glass"] #sort-menu,
+body[data-style="glass"] #fluent-select-popover,
+body[data-style="glass"] #life-compass-popover,
+body[data-style="glass"] #mobile-more-menu,
+body[data-style="glass"] .view-mode-popover,
+body[data-style="glass"] .list-options-popover,
+body[data-style="glass"] .view-controls-popover,
+body[data-style="glass"] .sidebar-list-popover,
+body[data-style="glass"] .mobile-more-popover,
 body[data-style="glass"] .fluent-select-popover,
 body[data-style="glass"] .fluent-date-popover,
 body[data-style="glass"] .fluent-recurrence-popover,
 body[data-style="glass"] .fluent-reminder-popover,
 body[data-style="glass"] .triage-action-popover,
+body[data-style="glass"] .mit-picker-popover,
+body[data-style="glass"] .mit-slot-switch-popover,
+body[data-style="glass"] .mit-replace-popover,
+body[data-style="glass"] .cal-quick-add-popover,
+body[data-style="glass"] .tg-quick-create-popover,
 body[data-style="glass"] .diary-portal-popover,
-body[data-style="glass"] .lc-compass-popover {
+body[data-style="glass"] .life-compass-popover,
+body[data-style="glass"] .lc-quick-resource-popover,
+body[data-style="glass"] .lc-customizer-panel,
+body[data-style="glass"] .context-menu,
+body[data-style="glass"] .ctx-submenu {
   background: var(--glass-popover-bg);
-  backdrop-filter: blur(28px) saturate(180%);
-  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
   border: 1px solid var(--glass-border);
   border-radius: 20px;
   box-shadow:
@@ -608,8 +1615,182 @@ body[data-style="glass"] .lc-compass-popover {
     var(--glass-shadow-float);
 }
 
-body[data-style="glass"] .lc-compass-popover {
+body[data-style="glass"][data-theme="dark"] .popover-menu,
+body[data-style="glass"][data-theme="dark"] #sort-menu,
+body[data-style="glass"][data-theme="dark"] #fluent-select-popover,
+body[data-style="glass"][data-theme="dark"] #life-compass-popover,
+body[data-style="glass"][data-theme="dark"] #mobile-more-menu {
+  background: rgba(22, 26, 35, 0.94);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+}
+
+body[data-style="glass"][data-theme="light"] .popover-menu,
+body[data-style="glass"][data-theme="light"] #sort-menu,
+body[data-style="glass"][data-theme="light"] #fluent-select-popover,
+body[data-style="glass"][data-theme="light"] #life-compass-popover,
+body[data-style="glass"][data-theme="light"] #mobile-more-menu,
+body[data-style="glass"][data-theme="light"] .view-mode-popover,
+body[data-style="glass"][data-theme="light"] .list-options-popover,
+body[data-style="glass"][data-theme="light"] .view-controls-popover,
+body[data-style="glass"][data-theme="light"] .sidebar-list-popover,
+body[data-style="glass"][data-theme="light"] .fluent-select-popover,
+body[data-style="glass"][data-theme="light"] .fluent-date-popover,
+body[data-style="glass"][data-theme="light"] .fluent-recurrence-popover,
+body[data-style="glass"][data-theme="light"] .fluent-reminder-popover,
+body[data-style="glass"][data-theme="light"] .triage-action-popover,
+body[data-style="glass"][data-theme="light"] .mit-picker-popover,
+body[data-style="glass"][data-theme="light"] .mit-slot-switch-popover,
+body[data-style="glass"][data-theme="light"] .mit-replace-popover,
+body[data-style="glass"][data-theme="light"] .cal-quick-add-popover,
+body[data-style="glass"][data-theme="light"] .tg-quick-create-popover,
+body[data-style="glass"][data-theme="light"] .diary-portal-popover,
+body[data-style="glass"][data-theme="light"] .lc-quick-resource-popover,
+body[data-style="glass"][data-theme="light"] .context-menu,
+body[data-style="glass"][data-theme="light"] .ctx-submenu {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(32px) saturate(190%);
+  -webkit-backdrop-filter: blur(32px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 0 0 1px rgba(15, 23, 42, 0.075),
+    0 22px 52px -14px rgba(15, 23, 42, 0.24);
+}
+
+/* Soft accent focus halos instead of harsh browser black outlines in Liquid Glass */
+body[data-style="glass"] :is(
+  .nav-item,
+  .header-icon-btn,
+  .icon-btn,
+  .toolbar-btn,
+  .popover-tab,
+  .vc-view-btn,
+  .vctrl-chip,
+  .triage-dec-btn,
+  .myday-wrapup-chip,
+  .life-compass-trigger,
+  .life-canvas-studio-trigger-btn,
+  .goals-new-btn,
+  .goals-area-filter-pill,
+  .bg-swatch,
+  .fluent-seg-btn,
+  .cal-mode-dropdown-btn,
+  .cal-more-btn,
+  .cal-today-btn,
+  .cal-nav-icon-btn,
+  .task-checkbox,
+  .mit-focus-toggle-btn
+):focus:not(:focus-visible) {
+  outline: none;
+}
+
+body[data-style="glass"] :is(
+  .nav-item,
+  .header-icon-btn,
+  .icon-btn,
+  .toolbar-btn,
+  .popover-tab,
+  .vc-view-btn,
+  .vctrl-chip,
+  .triage-dec-btn,
+  .myday-wrapup-chip,
+  .life-compass-trigger,
+  .life-canvas-studio-trigger-btn,
+  .goals-new-btn,
+  .goals-area-filter-pill,
+  .bg-swatch,
+  .fluent-seg-btn,
+  .cal-mode-dropdown-btn,
+  .cal-more-btn,
+  .cal-today-btn,
+  .cal-nav-icon-btn,
+  .task-checkbox,
+  .mit-focus-toggle-btn
+):focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2.5px color-mix(in srgb, var(--accent) 44%, transparent);
+}
+
+/* Fix .main-area.has-custom-bg white-text contrast leaks in Glass mode */
+body[data-style="glass"] #main-area.main-area.has-custom-bg .my-day-section-label,
+body[data-style="glass"] #main-area.main-area.has-custom-bg .myday-ops-label {
+  color: var(--text-secondary);
+  text-shadow: none;
+}
+body[data-style="glass"] #main-area.main-area.has-custom-bg .toolbar-title {
+  color: var(--text-primary);
+  text-shadow: none;
+}
+
+/* 3-Column Pillars Grid Alignment with Vision Board (desktop >= 769px, Light & Dark) */
+@media (min-width: 769px) {
+  body[data-style="glass"] .focus-resources-strip {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  body[data-style="glass"] .focus-resources-pills {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    width: 100%;
+    flex: 0 0 auto;
+  }
+  body[data-style="glass"] .focus-resource-pill {
+    flex: unset;
+    width: auto;
+    min-width: 0;
+  }
+  body[data-style="glass"] .recommended-goals-indicator {
+    align-self: flex-end;
+    margin: 8px 14px 10px auto;
+  }
+}
+
+/* Bilingual Vietnamese diacritics & narrow-width flex safety in Glass mode */
+body[data-style="glass"] .vctrl-chip,
+body[data-style="glass"] .fluent-seg-btn,
+body[data-style="glass"] .view-tab,
+body[data-style="glass"] .triage-dec-btn,
+body[data-style="glass"] .mit-pill,
+body[data-style="glass"] .weekly-step-btn {
+  line-height: 1.38;
+}
+
+body[data-style="glass"] .suggestion-add-btn {
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--glass-border));
+  color: var(--accent-text);
+}
+
+body[data-style="glass"][data-theme="dark"] .suggestion-add-btn {
+  background: rgba(91, 147, 237, 0.22);
+  border-color: rgba(125, 174, 255, 0.55);
+  color: #cfe1ff;
+}
+
+body[data-style="glass"][data-theme="dark"] .suggestion-dismiss-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: rgba(240, 244, 255, 0.78);
+}
+
+body[data-style="glass"] .suggestions-panel,
+body[data-style="glass"] .diary-review-drawer,
+body[data-style="glass"] .detail-panel {
+  background: var(--bg-panel);
+  backdrop-filter: blur(32px) saturate(180%);
+  -webkit-backdrop-filter: blur(32px) saturate(180%);
+}
+
+body[data-style="glass"] .life-compass-popover {
   border-color: var(--studio-amber-rim);
+}
+body[data-style="glass"][data-theme="light"] .life-compass-popover .lc-compass-footer {
+  background: rgba(254, 252, 248, 0.96);
+}
+body[data-style="glass"][data-theme="dark"] .life-compass-popover .lc-compass-footer {
+  background: rgba(15, 20, 33, 0.96);
 }
 
 body[data-style="glass"] .fluent-segmented {
@@ -645,6 +1826,1782 @@ body[data-style="glass"][data-theme="dark"] .sticky-note {
   box-shadow:
     0 16px 34px -12px rgba(0, 0, 0, 0.54),
     0 2px 8px rgba(0, 0, 0, 0.28);
+}
+
+@media (max-width: 768px) {
+  body[data-style="glass"] #main-area.main-area .main-header .header-btn,
+  body[data-style="glass"] #main-area.main-area .main-header .header-icon-btn,
+  body[data-style="glass"] #main-area.main-area .main-header .icon-btn,
+  body[data-style="glass"] #main-area.main-area .main-header .view-mode-btn,
+  body[data-style="glass"] #main-area.main-area .diary-wrapup-hdr-btn {
+    min-width: 38px;
+    height: 38px;
+    min-height: 38px;
+  }
+
+  body[data-style="glass"][data-theme="dark"] #main-area.main-area .main-header .header-icon-btn,
+  body[data-style="glass"][data-theme="dark"] #main-area.main-area .main-header .myday-wrapup-chip {
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.20),
+      0 4px 14px -6px rgba(0, 0, 0, 0.55);
+  }
+
+  body[data-style="glass"][data-theme="dark"] #main-area.main-area .main-header .myday-wrapup-chip {
+    background: radial-gradient(circle at 35% 30%, rgba(243, 189, 105, 0.24), rgba(217, 130, 32, 0.09));
+    border-color: var(--studio-amber-rim);
+    color: var(--studio-amber-strong);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 232, 185, 0.34),
+      0 0 18px -4px rgba(243, 189, 105, 0.38);
+  }
+
+  body[data-style="glass"] .north-star-block {
+    padding: 14px 16px;
+    gap: 5px;
+  }
+
+  body[data-style="glass"][data-theme="dark"] .myday-mits-section {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+
+  /* Wave 2 Mobile: Strict 1-Line MIT Subline & Comfortable Triage Pills */
+  body[data-style="glass"][data-theme="dark"] .mit-card-pills {
+    flex-wrap: nowrap;
+    overflow: hidden;
+    gap: 8px;
+    margin-top: 3px;
+  }
+
+  body[data-style="glass"][data-theme="dark"] .mit-pill.is-time .ui-inline-ic,
+  body[data-style="glass"][data-theme="dark"] .mit-pill.is-area {
+    display: none;
+  }
+
+  body[data-style="glass"][data-theme="dark"] .mit-card-actions {
+    opacity: 0.62;
+  }
+
+  body[data-style="glass"][data-theme="dark"] .myday-triage-actions {
+    justify-content: flex-start;
+    gap: 6px;
+    margin-top: 6px;
+  }
+
+  body[data-style="glass"][data-theme="dark"] .triage-dec-btn {
+    min-height: 30px;
+    padding: 5px 11px;
+  }
+
+  body[data-style="glass"] .add-task-section.mobile-sheet-open .add-task-card {
+    background: var(--glass-popover-bg);
+    backdrop-filter: blur(32px) saturate(180%);
+    -webkit-backdrop-filter: blur(32px) saturate(180%);
+  }
+
+  body[data-style="glass"] .cal-mobile-month-card,
+  body[data-style="glass"] .cal-mobile-agenda,
+  body[data-style="glass"] .wp-mobile-grid-toggle {
+    background: var(--glass-matte-bg);
+    border-color: var(--glass-border);
+    box-shadow: inset 0 1px 0 var(--glass-rim-top), 0 8px 22px -12px rgba(15, 23, 42, 0.16);
+  }
+
+  /* Single-sheet frosted glass surface for grouped regular tasks (<= 768px) */
+  body[data-style="glass"] .myday-ops-section {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+
+  body[data-style="glass"] .task-group-list {
+    background: var(--glass-matte-bg);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    border: 1px solid var(--glass-border);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow:
+      inset 0 1px 0 var(--glass-rim-top),
+      inset 0 -1px 0 var(--glass-rim-bottom),
+      0 8px 24px -14px rgba(15, 23, 42, 0.16);
+  }
+
+  body[data-style="glass"][data-theme="dark"] .task-group-list {
+    box-shadow:
+      inset 0 1px 0 var(--glass-rim-top),
+      inset 0 -1px 0 var(--glass-rim-bottom),
+      0 10px 28px -14px rgba(0, 0, 0, 0.48);
+  }
+
+  body[data-style="glass"] .task-group-list .task-row,
+  body[data-style="glass"] .myday-ops-list .task-row {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  body[data-style="glass"] .task-group-list .task-row:hover {
+    background: var(--glass-capsule-bg);
+  }
+
+  body[data-style="glass"] .task-group-list .task-row.selected {
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+  }
+
+  body[data-style="glass"] .task-group-list .task-row + .task-row::before {
+    background: var(--glass-border-subtle);
+  }
+
+  /* Preserve elevated card contrast for 3 MITs against flat operational sheet */
+  body[data-style="glass"] .mit-slot-card.is-filled {
+    border-radius: 16px;
+    box-shadow:
+      inset 0 1px 0 var(--glass-rim-top),
+      0 6px 20px -10px rgba(15, 23, 42, 0.18);
+  }
+
+  body[data-style="glass"][data-theme="dark"] .mit-slot-card.is-filled {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.22),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.28),
+      0 10px 26px -12px rgba(0, 0, 0, 0.62);
+  }
+
+  body[data-style="glass"] .mit-slot-card:not(.is-filled) {
+    border-radius: 16px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5B. WAVE 3 — LIFE CANVAS, VISION BOARD & STUDIO (Dark Obsidian Glass)
+   -------------------------------------------------------------------------- */
+/* Suggestions panel cards on Dark Obsidian Glass */
+body[data-style="glass"][data-theme="dark"] .suggestion-item {
+  background: var(--glass-matte-bg);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 15px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+body[data-style="glass"][data-theme="dark"] .suggestion-add-btn {
+  background: linear-gradient(145deg, rgba(98, 150, 240, 0.28) 0%, rgba(62, 108, 198, 0.22) 100%);
+  border: 1px solid rgba(144, 188, 255, 0.52);
+  color: #dcebff;
+  box-shadow: inset 0 1px 0 rgba(220, 238, 255, 0.28);
+}
+
+body[data-style="glass"][data-theme="dark"] .suggestion-dismiss-btn {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(210, 222, 242, 0.78);
+}
+
+/* Unified Single-Sheet Glass for 3 Focus Areas & Resources (eliminates nested double-boxes) */
+body[data-style="glass"][data-theme="dark"] .focus-resources-strip {
+  background: var(--glass-matte-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  padding: 0;
+  gap: 0;
+  margin: 0 0 16px;
+  overflow: hidden;
+  box-shadow:
+    inset 0 1px 0 var(--glass-rim-top),
+    inset 0 -1px 0 var(--glass-rim-bottom),
+    0 12px 30px -16px rgba(0, 0, 0, 0.60);
+}
+
+body[data-style="glass"][data-theme="dark"] .focus-resources-pills {
+  gap: 0;
+  width: 100%;
+}
+
+body[data-style="glass"][data-theme="dark"] .focus-resource-pill {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  position: relative;
+}
+
+body[data-style="glass"][data-theme="dark"] .focus-resource-pill + .focus-resource-pill {
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+body[data-style="glass"][data-theme="dark"] .focus-resource-pill:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+body[data-style="glass"][data-theme="dark"] .focus-resource-pill.is-active-filter {
+  background: linear-gradient(180deg, rgba(243, 189, 105, 0.14) 0%, rgba(243, 189, 105, 0.05) 100%);
+  box-shadow: inset 0 0 0 1px rgba(243, 189, 105, 0.36);
+}
+
+body[data-style="glass"][data-theme="dark"] .focus-resource-pill-main {
+  padding: 12px 15px;
+  gap: 4px;
+}
+
+body[data-style="glass"][data-theme="dark"] .focus-resource-pill-title {
+  font-size: 13.5px;
+  font-weight: 650;
+  color: #f4f7fd;
+}
+
+body[data-style="glass"][data-theme="dark"] .focus-resource-pill-sub {
+  font-size: 12px;
+  line-height: 1.44;
+  color: rgba(196, 210, 234, 0.76);
+  -webkit-line-clamp: 2;
+}
+
+body[data-style="glass"][data-theme="dark"] .focus-resource-edit-btn {
+  top: 9px;
+  right: 9px;
+  color: rgba(196, 210, 234, 0.52);
+}
+
+body[data-style="glass"][data-theme="dark"] .focus-resource-edit-btn:hover {
+  background: rgba(255, 255, 255, 0.10);
+  color: #ffffff;
+}
+
+body[data-style="glass"][data-theme="dark"] .recommended-goals-indicator {
+  margin: 0 14px 10px auto;
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: rgba(206, 218, 240, 0.84);
+}
+
+body[data-style="glass"][data-theme="dark"] .recommended-goals-indicator.is-amber {
+  background: rgba(243, 189, 105, 0.14);
+  border-color: rgba(243, 189, 105, 0.36);
+  color: var(--studio-amber-strong);
+}
+
+@media (max-width: 768px) {
+  body[data-style="glass"][data-theme="dark"] .focus-resources-pills {
+    flex-direction: column;
+  }
+
+  body[data-style="glass"][data-theme="dark"] .focus-resource-pill {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+
+  body[data-style="glass"][data-theme="dark"] .focus-resource-pill + .focus-resource-pill {
+    border-left: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+}
+
+/* Vision Board Goal Cards — Atmospheric Cover Fade into Obsidian Glass */
+body[data-style="glass"][data-theme="dark"] .vision-card {
+  border-radius: 18px;
+  background: var(--glass-matte-bg);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 14px 34px -16px rgba(0, 0, 0, 0.68);
+}
+
+body[data-style="glass"][data-theme="dark"] .vision-card:hover {
+  border-color: color-mix(in srgb, var(--goal-color, var(--studio-amber)) 52%, rgba(255, 255, 255, 0.22));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 18px 40px -16px rgba(0, 0, 0, 0.78);
+}
+
+body[data-style="glass"][data-theme="dark"] .vision-card-scrim {
+  background: linear-gradient(
+    to top,
+    rgba(11, 16, 28, 0.94) 0%,
+    rgba(11, 16, 28, 0.56) 46%,
+    rgba(11, 16, 28, 0.14) 100%
+  );
+}
+
+body[data-style="glass"][data-theme="dark"] .vision-area-pill {
+  background: rgba(11, 16, 28, 0.54);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+body[data-style="glass"][data-theme="dark"] .vision-area-pill.is-focus-pill {
+  border-color: var(--studio-amber-rim);
+  background: rgba(28, 24, 18, 0.64);
+  color: var(--studio-amber-strong);
+}
+
+body[data-style="glass"][data-theme="dark"] .vision-progress-ring {
+  background: rgba(10, 15, 26, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+body[data-style="glass"][data-theme="dark"] .vision-progress-ring .vpr-text {
+  font-variant-numeric: tabular-nums;
+}
+
+body[data-style="glass"][data-theme="dark"] .vision-card-footer {
+  background: rgba(14, 20, 33, 0.88);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 11px 14px;
+}
+
+body[data-style="glass"][data-theme="dark"] .vision-chip {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  color: rgba(212, 224, 244, 0.84);
+}
+
+body[data-style="glass"][data-theme="dark"] .vision-chip.is-habit {
+  background: rgba(52, 211, 153, 0.12);
+  border-color: rgba(52, 211, 153, 0.26);
+  color: #a7f3d0;
+}
+
+/* Defer to Next Season Accordion Strip */
+body[data-style="glass"][data-theme="dark"] .deferred-goals-shelf {
+  border-radius: 16px;
+  border: 1px dashed rgba(255, 255, 255, 0.18);
+  background: rgba(16, 22, 35, 0.58);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+body[data-style="glass"][data-theme="dark"] .deferred-goals-summary:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+body[data-style="glass"][data-theme="dark"] .deferred-goals-list {
+  border-top-color: rgba(255, 255, 255, 0.08);
+}
+
+body[data-style="glass"][data-theme="dark"] .deferred-goal-row {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+}
+
+/* Life Canvas Studio Modal (2-Stage Guided Workspace on Obsidian Glass) */
+body[data-style="glass"][data-theme="dark"] .lc-studio-overlay {
+  background: rgba(4, 7, 14, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+body[data-style="glass"][data-theme="dark"] .lc-studio-shell {
+  background: linear-gradient(165deg, #0b111f 0%, #0f172a 54%, #090e1a 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 28px 72px rgba(0, 0, 0, 0.78);
+}
+
+body[data-style="glass"][data-theme="dark"] .lc-studio-header,
+body[data-style="glass"][data-theme="dark"] .lc-studio-footer {
+  background: rgba(12, 18, 31, 0.86);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-color: rgba(255, 255, 255, 0.09);
+}
+
+body[data-style="glass"][data-theme="dark"] .lc-studio-stepper {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.11);
+}
+
+body[data-style="glass"][data-theme="dark"] .lc-step-btn.active {
+  background: linear-gradient(180deg, rgba(108, 152, 236, 0.34) 0%, rgba(64, 104, 188, 0.24) 100%);
+  border: 1px solid rgba(164, 202, 255, 0.36);
+  color: #f4f8ff;
+  box-shadow: inset 0 1px 0 rgba(214, 234, 255, 0.30);
+}
+
+body[data-style="glass"][data-theme="dark"] .lc-prompt-card,
+body[data-style="glass"][data-theme="dark"] .lc-stage2-card,
+body[data-style="glass"][data-theme="dark"] .lc-recall-rail {
+  background: var(--glass-matte-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    0 12px 30px -16px rgba(0, 0, 0, 0.56);
+}
+
+body[data-style="glass"][data-theme="dark"] .lc-autogrow-textarea,
+body[data-style="glass"][data-theme="dark"] .lc-resource-editor-input {
+  background: rgba(8, 12, 22, 0.62);
+  border-color: rgba(255, 255, 255, 0.11);
+  color: #eef4ff;
+}
+
+body[data-style="glass"][data-theme="dark"] .lc-autogrow-textarea:focus,
+body[data-style="glass"][data-theme="dark"] .lc-resource-editor-input:focus {
+  border-color: var(--studio-amber-rim);
+  box-shadow: 0 0 0 2px rgba(243, 189, 105, 0.14);
+}
+
+/* Studio 6 Life Areas: Golden Warm Rim for 3 Selected Focus Areas vs Calm Slate for Maintenance */
+body[data-style="glass"][data-theme="dark"] .lc-focus-area-tile {
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.035);
+}
+
+body[data-style="glass"][data-theme="dark"] .lc-focus-area-tile.is-selected {
+  border: 1px solid var(--studio-amber-rim);
+  background: linear-gradient(155deg, rgba(243, 189, 105, 0.16) 0%, rgba(217, 130, 32, 0.05) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 232, 185, 0.24),
+    0 8px 22px -12px rgba(243, 189, 105, 0.34);
+}
+
+body[data-style="glass"][data-theme="dark"] .lc-focus-area-tile.is-selected .lc-focus-area-check {
+  color: var(--studio-amber-strong);
+}
+
+body[data-style="glass"][data-theme="dark"] .lc-studio-goals-group {
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.10);
+}
+
+body[data-style="glass"][data-theme="dark"] .lc-studio-goals-group.is-out-of-focus {
+  border-style: dashed;
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+body[data-style="glass"][data-theme="dark"] .lc-studio-goal-item {
+  border-radius: 12px;
+  background: rgba(20, 27, 42, 0.78);
+  border-color: rgba(255, 255, 255, 0.10);
+}
+
+body[data-style="glass"][data-theme="dark"] .lc-recall-card {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+body[data-style="glass"][data-theme="dark"] .lc-studio-footer .primary-btn {
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(243, 189, 105, 0.26) 0%, rgba(217, 130, 32, 0.16) 100%);
+  border: 1px solid var(--studio-amber-rim);
+  color: var(--studio-amber-strong);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 236, 198, 0.36),
+    0 0 22px -6px rgba(243, 189, 105, 0.42);
+}
+
+body[data-style="glass"][data-theme="dark"] .lc-studio-footer .primary-btn:hover {
+  background: linear-gradient(180deg, rgba(243, 189, 105, 0.36) 0%, rgba(217, 130, 32, 0.24) 100%);
+  color: #fff8eb;
+}
+
+/* --------------------------------------------------------------------------
+   5C. WAVE 3B — QUARTER / MONTH / WEEK GOAL CARDS (Unified Dark Obsidian Glass)
+   -------------------------------------------------------------------------- */
+body[data-style="glass"][data-theme="dark"] .goal-card,
+body[data-style="glass"][data-theme="dark"] .main-area.has-custom-bg .goal-card {
+  background: var(--glass-matte-bg);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-left: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 20px;
+  padding: 16px 18px;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--goal-color, var(--accent)) 42%, rgba(255, 255, 255, 0.22)),
+    inset 0 -1px 0 var(--glass-rim-bottom),
+    0 14px 34px -16px rgba(0, 0, 0, 0.66);
+}
+
+body[data-style="glass"][data-theme="dark"] .goal-card:hover {
+  border-color: color-mix(in srgb, var(--goal-color, var(--accent)) 44%, rgba(255, 255, 255, 0.18));
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--goal-color, var(--accent)) 56%, rgba(255, 255, 255, 0.26)),
+    0 18px 40px -16px rgba(0, 0, 0, 0.76);
+}
+
+body[data-style="glass"][data-theme="dark"] .goal-card-icon {
+  background: color-mix(in srgb, var(--goal-color, var(--accent)) 18%, rgba(255, 255, 255, 0.05));
+  border: 1px solid color-mix(in srgb, var(--goal-color, var(--accent)) 34%, rgba(255, 255, 255, 0.12));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+body[data-style="glass"][data-theme="dark"] .goal-card-title {
+  color: #f4f7fd;
+}
+
+body[data-style="glass"][data-theme="dark"] .goal-card-why {
+  color: rgba(196, 210, 234, 0.78);
+}
+
+body[data-style="glass"][data-theme="dark"] .goal-area-pill {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  color: rgba(214, 224, 242, 0.86);
+}
+
+body[data-style="glass"][data-theme="dark"] .goal-card-actions {
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+body[data-style="glass"][data-theme="dark"] .goal-pct-badge {
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 11px;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid color-mix(in srgb, var(--goal-color, var(--accent)) 38%, transparent);
+}
+
+/* Signature Indigo AI Glow for AI Roadmap & Spark buttons */
+body[data-style="glass"][data-theme="dark"] .ai-spark-btn,
+body[data-style="glass"][data-theme="dark"] .goal-ai-btn {
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 11px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(139, 114, 255, 0.22) 0%, rgba(92, 74, 196, 0.14) 100%);
+  border: 1px solid var(--studio-ai-rim);
+  color: #e4dcff;
+  box-shadow:
+    inset 0 1px 0 rgba(226, 218, 255, 0.28),
+    var(--studio-ai-glow);
+}
+
+body[data-style="glass"][data-theme="dark"] .ai-spark-btn:hover,
+body[data-style="glass"][data-theme="dark"] .goal-ai-btn:hover {
+  background: linear-gradient(180deg, rgba(150, 126, 255, 0.32) 0%, rgba(104, 84, 212, 0.22) 100%);
+  color: #ffffff;
+}
+
+body[data-style="glass"][data-theme="dark"] .goal-small-btn,
+body[data-style="glass"][data-theme="dark"] .goal-tier-add-btn {
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.065);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(226, 234, 250, 0.90);
+}
+
+body[data-style="glass"][data-theme="dark"] .goal-small-btn:hover,
+body[data-style="glass"][data-theme="dark"] .goal-tier-add-btn:hover {
+  background: rgba(255, 255, 255, 0.13);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+}
+
+/* De-boxed Sub-sections & Milestones inside Goal Card */
+body[data-style="glass"][data-theme="dark"] .goal-sub-section {
+  background: rgba(8, 12, 22, 0.44);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 15px;
+  padding: 12px 13px;
+}
+
+body[data-style="glass"][data-theme="dark"] .goal-compass-band {
+  background: linear-gradient(90deg, rgba(243, 189, 105, 0.11) 0%, rgba(8, 12, 22, 0.44) 100%);
+  border-left: 2.5px solid var(--studio-amber-rim);
+}
+
+.goal-sub-section-header > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+body[data-style="glass"][data-theme="dark"] .subgoal-item {
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 13px;
+  padding: 11px 12px;
+}
+
+body[data-style="glass"][data-theme="dark"] .subgoal-item:hover {
+  background: rgba(255, 255, 255, 0.055);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+body[data-style="glass"][data-theme="dark"] .subgoal-metric-row {
+  background: rgba(8, 12, 22, 0.56);
+  border-color: rgba(255, 255, 255, 0.11);
+}
+
+body[data-style="glass"][data-theme="dark"] .metric-step-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #eef4ff;
+}
+
+body[data-style="glass"][data-theme="dark"] .subgoal-metric-val,
+body[data-style="glass"][data-theme="dark"] .subgoal-pct {
+  font-variant-numeric: tabular-nums;
+}
+
+body[data-style="glass"][data-theme="dark"] .goal-progress-bar::-webkit-progress-bar,
+body[data-style="glass"][data-theme="dark"] .subgoal-progress-bar::-webkit-progress-bar {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+/* --------------------------------------------------------------------------
+   5D. WAVE 4 — REFLECTION DIARY, EVENING WRAP-UP, REVIEWS & YEAR IN PIXELS
+   (Dark Obsidian Glass)
+   -------------------------------------------------------------------------- */
+/* Daily Desk: Tactile Stationery Papers floating on Obsidian Glass + Refined Buttons */
+body[data-style="glass"][data-theme="dark"] .sticky-note {
+  border-radius: 18px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 18px 40px -14px rgba(0, 0, 0, 0.68),
+    0 2px 8px rgba(0, 0, 0, 0.32);
+}
+
+body[data-style="glass"][data-theme="dark"] .diary-btn {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(232, 240, 255, 0.92);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+body[data-style="glass"][data-theme="dark"] .diary-btn:hover {
+  background: rgba(255, 255, 255, 0.13);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+}
+
+body[data-style="glass"][data-theme="dark"] .diary-btn.primary {
+  background: linear-gradient(180deg, rgba(96, 146, 236, 0.85) 0%, rgba(56, 100, 190, 0.85) 100%);
+  border-color: rgba(164, 202, 255, 0.44);
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(224, 238, 255, 0.38),
+    0 6px 20px -6px rgba(64, 122, 232, 0.48);
+}
+
+body[data-style="glass"][data-theme="dark"] .diary-btn.tonal {
+  background: rgba(102, 148, 232, 0.18);
+  border-color: rgba(144, 188, 255, 0.32);
+  color: #d6e6ff;
+}
+
+body[data-style="glass"][data-theme="dark"] .diary-wrapup-hdr-btn {
+  background: radial-gradient(circle at 30% 28%, rgba(243, 189, 105, 0.22), rgba(217, 130, 32, 0.08));
+  border-color: var(--studio-amber-rim);
+  color: var(--studio-amber-strong);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 232, 185, 0.30),
+    0 0 18px -5px rgba(243, 189, 105, 0.34);
+}
+
+body[data-style="glass"][data-theme="dark"] .drawer-item-row,
+body[data-style="glass"][data-theme="dark"] .diary-search-hit:not(.is-paper) {
+  background: rgba(20, 27, 42, 0.78);
+  border-color: rgba(255, 255, 255, 0.10);
+}
+
+/* Evening Wrap-up Sanctuary Card */
+body[data-style="glass"][data-theme="dark"] .evening-wrapup-card {
+  background: linear-gradient(166deg, rgba(24, 30, 48, 0.86) 0%, rgba(13, 18, 31, 0.92) 100%);
+  border: 1px solid rgba(243, 189, 105, 0.30);
+  border-radius: 20px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 230, 182, 0.24),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.32),
+    0 18px 42px -16px rgba(0, 0, 0, 0.72),
+    0 0 28px -12px rgba(243, 189, 105, 0.22);
+}
+
+body[data-style="glass"][data-theme="dark"] .ew-title {
+  color: #f8fafc;
+}
+
+body[data-style="glass"][data-theme="dark"] .ew-title .ui-svg {
+  color: var(--studio-amber);
+}
+
+body[data-style="glass"][data-theme="dark"] .ew-summary-strip {
+  background: rgba(255, 255, 255, 0.045);
+  border-color: rgba(255, 255, 255, 0.09);
+  border-radius: 12px;
+  color: rgba(214, 224, 242, 0.86);
+  font-variant-numeric: tabular-nums;
+}
+
+body[data-style="glass"][data-theme="dark"] .ew-gp-chip {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.09);
+  color: rgba(214, 224, 242, 0.84);
+}
+
+body[data-style="glass"][data-theme="dark"] .ew-gp-chip:hover {
+  background: rgba(243, 189, 105, 0.11);
+  border-color: rgba(243, 189, 105, 0.34);
+  color: #fff5e0;
+}
+
+body[data-style="glass"][data-theme="dark"] .ew-body-textarea {
+  background: rgba(8, 12, 22, 0.62);
+  border-color: rgba(255, 255, 255, 0.11);
+  color: #eef4ff;
+}
+
+body[data-style="glass"][data-theme="dark"] .ew-body-textarea:focus {
+  border-color: var(--studio-amber-rim);
+  box-shadow: 0 0 0 2px rgba(243, 189, 105, 0.14);
+}
+
+body[data-style="glass"][data-theme="dark"] .ew-lesson-box {
+  background: linear-gradient(135deg, rgba(243, 189, 105, 0.14) 0%, rgba(217, 130, 32, 0.05) 100%);
+  border: 1px solid rgba(243, 189, 105, 0.34);
+  border-radius: 14px;
+}
+
+body[data-style="glass"][data-theme="dark"] .ew-lesson-textarea {
+  background: rgba(8, 12, 22, 0.56);
+  border-color: rgba(243, 189, 105, 0.24);
+  color: #fff5e4;
+}
+
+body[data-style="glass"][data-theme="dark"] .ew-mits-date-pill {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: rgba(214, 224, 242, 0.84);
+}
+
+body[data-style="glass"][data-theme="dark"] .ew-carryover-chip {
+  background: rgba(243, 189, 105, 0.12);
+  border-color: rgba(243, 189, 105, 0.34);
+  color: var(--studio-amber-strong);
+}
+
+/* Tiered Reviews (Weekly / Monthly / Quarterly / Yearly) & Weekly Planner */
+body[data-style="glass"][data-theme="dark"] .weekly-ritual-stepper {
+  background: var(--glass-matte-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+body[data-style="glass"][data-theme="dark"] .weekly-step-btn {
+  border-radius: 12px;
+  color: rgba(196, 210, 234, 0.78);
+}
+
+body[data-style="glass"][data-theme="dark"] .weekly-step-btn.active {
+  background: linear-gradient(180deg, rgba(139, 114, 255, 0.28) 0%, rgba(92, 74, 196, 0.18) 100%);
+  border-color: var(--studio-ai-rim);
+  color: #f0ebff;
+  box-shadow:
+    inset 0 1px 0 rgba(226, 218, 255, 0.30),
+    var(--studio-ai-glow);
+}
+
+body[data-style="glass"][data-theme="dark"] .weekly-step-btn.active .weekly-step-num {
+  background: #8b72ff;
+  color: #ffffff;
+}
+
+body[data-style="glass"][data-theme="dark"] .review-sheet,
+body[data-style="glass"][data-theme="dark"] .wheel-disclosure,
+body[data-style="glass"][data-theme="dark"] .alignment-mirror-card,
+body[data-style="glass"][data-theme="dark"] .mm-review-strip,
+body[data-style="glass"][data-theme="dark"] .exec-summary-details,
+body[data-style="glass"][data-theme="dark"] .material-card:not(.is-paper),
+body[data-style="glass"][data-theme="dark"] .wp-section-card,
+body[data-style="glass"][data-theme="dark"] .wp-compass-box {
+  background: var(--glass-matte-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -1px 0 var(--glass-rim-bottom),
+    0 12px 30px -16px rgba(0, 0, 0, 0.60);
+}
+
+body[data-style="glass"][data-theme="dark"] .wp-section-card.is-must-win,
+body[data-style="glass"][data-theme="dark"] .wp-compass-box {
+  border-color: var(--studio-amber-rim);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 230, 182, 0.22),
+    var(--studio-amber-glow);
+}
+
+body[data-style="glass"][data-theme="dark"] .wheel-rollup-bar,
+body[data-style="glass"][data-theme="dark"] .wheel-trend-wrap,
+body[data-style="glass"][data-theme="dark"] .sheet-plan-row,
+body[data-style="glass"][data-theme="dark"] .wp-compass-goal-item {
+  background: rgba(8, 12, 22, 0.48);
+  border: 1px solid rgba(255, 255, 255, 0.085);
+}
+
+body[data-style="glass"][data-theme="dark"] .sheet-textarea,
+body[data-style="glass"][data-theme="dark"] .lite-md-wrap.is-sheet .lite-md-rendered,
+body[data-style="glass"][data-theme="dark"] .wheel-area-note-inp {
+  background: rgba(8, 12, 22, 0.58);
+  border-color: rgba(255, 255, 255, 0.10);
+  color: #eef4ff;
+}
+
+body[data-style="glass"][data-theme="dark"] .sheet-textarea:focus,
+body[data-style="glass"][data-theme="dark"] .lite-md-wrap.is-sheet .lite-md-rendered:hover {
+  background: rgba(12, 18, 32, 0.78);
+  border-color: rgba(156, 136, 255, 0.45);
+}
+
+body[data-style="glass"][data-theme="dark"] .am-bar {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+body[data-style="glass"][data-theme="dark"] .am-main {
+  color: var(--studio-amber-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature Indigo AI Glow for Review AI Draft & Co-Coach Synthesis */
+body[data-style="glass"][data-theme="dark"] #btn-ai-draft {
+  background: linear-gradient(180deg, rgba(139, 114, 255, 0.24) 0%, rgba(92, 74, 196, 0.15) 100%);
+  border: 1px solid var(--studio-ai-rim);
+  color: #ece6ff;
+  box-shadow:
+    inset 0 1px 0 rgba(226, 218, 255, 0.30),
+    var(--studio-ai-glow);
+}
+
+body[data-style="glass"][data-theme="dark"] #btn-ai-draft:hover {
+  background: linear-gradient(180deg, rgba(152, 128, 255, 0.34) 0%, rgba(104, 84, 212, 0.24) 100%);
+  color: #ffffff;
+}
+
+body[data-style="glass"][data-theme="dark"] .ai-draft-banner {
+  background: linear-gradient(160deg, rgba(139, 114, 255, 0.16) 0%, rgba(20, 27, 42, 0.84) 100%);
+  border: 1px solid var(--studio-ai-rim);
+  box-shadow:
+    inset 0 1px 0 rgba(226, 218, 255, 0.22),
+    var(--studio-ai-glow);
+}
+
+body[data-style="glass"][data-theme="dark"] .ai-draft-row,
+body[data-style="glass"][data-theme="dark"] .ai-draft-mood-note,
+body[data-style="glass"][data-theme="dark"] .ai-draft-questions {
+  background: rgba(10, 15, 26, 0.66);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+body[data-style="glass"][data-theme="dark"] .ai-draft-pattern-note {
+  background: linear-gradient(90deg, rgba(243, 189, 105, 0.14) 0%, rgba(10, 15, 26, 0.66) 100%);
+  border-left-color: var(--studio-amber);
+}
+
+body[data-style="glass"][data-theme="dark"] .ai-coach-q-btn {
+  border-color: var(--studio-ai-rim);
+  color: #d8cfff;
+}
+
+body[data-style="glass"][data-theme="dark"] .ai-coach-q-btn:hover {
+  background: var(--studio-ai-soft);
+  color: #ffffff;
+}
+
+/* Year in Pixels & 12-Month Mood Meter Balance (Stained-Glass Mosaic on Dark Obsidian) */
+body[data-style="glass"][data-theme="dark"] .diary-card {
+  border-radius: 20px;
+  box-shadow:
+    inset 0 1px 0 var(--glass-rim-top),
+    inset 0 -1px 0 var(--glass-rim-bottom),
+    0 14px 36px -16px rgba(0, 0, 0, 0.68);
+}
+
+body[data-style="glass"][data-theme="dark"] .pixel-month-lbl {
+  background: rgba(17, 23, 37, 0.94);
+  color: rgba(206, 218, 240, 0.84);
+  font-variant-numeric: tabular-nums;
+}
+
+body[data-style="glass"][data-theme="dark"] .pixel-day-num {
+  font-variant-numeric: tabular-nums;
+  color: rgba(174, 190, 218, 0.64);
+}
+
+body[data-style="glass"][data-theme="dark"] .pixel-cell:not(.filled) {
+  border-radius: 4.5px;
+  background: rgba(255, 255, 255, 0.045);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+body[data-style="glass"][data-theme="dark"] .pixel-cell.filled {
+  border-radius: 4.5px;
+}
+
+body[data-style="glass"][data-theme="dark"] .pixel-cell.filled[data-q="red"] {
+  background: var(--mm-red);
+  border-color: var(--mm-red);
+  color: var(--mm-red);
+  box-shadow: 0 0 8px -2px currentColor;
+}
+body[data-style="glass"][data-theme="dark"] .pixel-cell.filled[data-q="yellow"] {
+  background: var(--mm-yellow);
+  border-color: var(--mm-yellow);
+  color: var(--mm-yellow);
+  box-shadow: 0 0 8px -2px currentColor;
+}
+body[data-style="glass"][data-theme="dark"] .pixel-cell.filled[data-q="blue"] {
+  background: var(--mm-blue);
+  border-color: var(--mm-blue);
+  color: var(--mm-blue);
+  box-shadow: 0 0 8px -2px currentColor;
+}
+body[data-style="glass"][data-theme="dark"] .pixel-cell.filled[data-q="green"] {
+  background: var(--mm-green);
+  border-color: var(--mm-green);
+  color: var(--mm-green);
+  box-shadow: 0 0 8px -2px currentColor;
+}
+
+body[data-style="glass"][data-theme="dark"] .month-stacked-bar {
+  height: 11px;
+  background: rgba(255, 255, 255, 0.075);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+/* --------------------------------------------------------------------------
+   5E. LIGHT FROST GLASS — FULL SYSTEM PARITY (Waves 1–4 for Light Theme)
+   Crisp porcelain-ice frosted glass · Editorial contrast · Zero visual noise
+   -------------------------------------------------------------------------- */
+body[data-style="glass"][data-theme="light"] {
+  --glass-island-bg: rgba(248, 251, 255, 0.56);
+  --glass-sidebar-bg: rgba(246, 250, 255, 0.56);
+  --glass-hero-bg: rgba(255, 252, 246, 0.80);
+  --glass-matte-bg: rgba(255, 255, 255, 0.78);
+  --glass-matte-hover: rgba(255, 255, 255, 0.92);
+  --glass-capsule-bg: rgba(255, 255, 255, 0.62);
+  --glass-capsule-hover: rgba(255, 255, 255, 0.88);
+  --glass-header-bg: rgba(248, 251, 255, 0.62);
+  --glass-border: rgba(255, 255, 255, 0.78);
+  --glass-border-subtle: rgba(15, 23, 42, 0.075);
+  --glass-rim-top: rgba(255, 255, 255, 0.98);
+  --glass-rim-bottom: rgba(15, 23, 42, 0.05);
+  --glass-shadow-island: 0 20px 48px -18px rgba(15, 23, 42, 0.14), 0 4px 14px -4px rgba(15, 23, 42, 0.06), 0 0 0 1px rgba(15, 23, 42, 0.06);
+  background-color: transparent;
+}
+
+body[data-style="glass"][data-theme="light"].has-ambient-wallpaper {
+  --glass-scrim: rgba(244, 248, 255, 0.12);
+  --glass-sidebar-bg: rgba(248, 251, 255, 0.44);
+  --glass-island-bg: rgba(250, 252, 255, 0.46);
+  --glass-matte-bg: rgba(255, 255, 255, 0.76);
+  --glass-header-bg: rgba(250, 252, 255, 0.50);
+}
+
+body[data-style="glass"][data-theme="light"]::before {
+  background-image:
+    radial-gradient(ellipse 72% 62% at 10% 8%, rgba(116, 174, 255, 0.40), transparent 62%),
+    radial-gradient(ellipse 62% 54% at 90% 12%, rgba(248, 192, 122, 0.34), transparent 60%),
+    radial-gradient(ellipse 74% 58% at 50% 96%, rgba(150, 196, 246, 0.36), transparent 64%),
+    linear-gradient(158deg, #e1eaf8 0%, #f1eae0 50%, #dce7f6 100%);
+}
+
+body[data-style="glass"][data-theme="light"].has-ambient-wallpaper::before {
+  background-image: var(--app-ambient-bg);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transform: scale(1.02);
+}
+
+/* Light Glass floating composer, segmented tabs, background swatch & timeline hint */
+body[data-style="glass"][data-theme="light"] .add-task-card {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(22px) saturate(175%);
+  -webkit-backdrop-filter: blur(22px) saturate(175%);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 0 0 1px rgba(15, 23, 42, 0.06),
+    0 14px 32px -12px rgba(15, 23, 42, 0.18);
+}
+
+body[data-style="glass"][data-theme="light"] .popover-tabs {
+  background: rgba(15, 23, 42, 0.055);
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  border-radius: 10px;
+  padding: 3px;
+}
+
+body[data-style="glass"][data-theme="light"] .popover-tab.active {
+  background: #ffffff;
+  color: #0f172a;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px -1px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(15, 23, 42, 0.06);
+}
+
+body[data-style="glass"][data-theme="light"] .bg-swatch.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px var(--accent);
+}
+
+body[data-style="glass"][data-theme="light"] .bg-swatch.default-swatch {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(116, 174, 255, 0.45), transparent 60%),
+    radial-gradient(circle at 82% 24%, rgba(248, 192, 122, 0.38), transparent 58%),
+    linear-gradient(155deg, #e1eaf8 0%, #f1eae0 52%, #dce7f6 100%);
+}
+
+body[data-style="glass"][data-theme="light"] #main-area.main-area.has-custom-bg .my-day-section-label,
+body[data-style="glass"][data-theme="light"] #main-area.main-area.has-custom-bg .myday-ops-label {
+  color: #475569;
+  text-shadow: none;
+}
+
+body[data-style="glass"][data-theme="light"] #main-area.main-area.has-custom-bg .toolbar-hint {
+  background: rgba(255, 255, 255, 0.76);
+  color: #475569;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  text-shadow: none;
+}
+
+/* Wave 1 Light: Header Orbs, Wrap-up Champagne Glow & Reflect Nav Tint */
+body[data-style="glass"][data-theme="light"] .myday-wrapup-chip,
+body[data-style="glass"][data-theme="light"] #main-area.main-area.has-custom-bg .myday-wrapup-chip,
+body[data-style="glass"][data-theme="light"] .diary-wrapup-hdr-btn {
+  background: linear-gradient(145deg, rgba(255, 248, 234, 0.94) 0%, rgba(252, 237, 208, 0.80) 100%);
+  border-color: rgba(201, 122, 40, 0.36);
+  color: #9a5409;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 4px 14px -6px rgba(201, 122, 40, 0.26);
+}
+
+body[data-style="glass"][data-theme="light"] .suggestions-badge {
+  border-color: #ffffff;
+  background: #e11d48;
+  box-shadow: 0 2px 6px rgba(225, 29, 72, 0.34);
+}
+
+body[data-style="glass"][data-theme="light"] .nav-item.active {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(240, 246, 255, 0.84) 100%);
+  border-color: rgba(37, 100, 207, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    0 4px 12px -6px rgba(15, 23, 42, 0.14);
+}
+
+/* Wave 2 Light: Elevated MITs, Flat Subline, Triage & Compass HUD */
+body[data-style="glass"][data-theme="light"] .north-star-block,
+body[data-style="glass"][data-theme="light"] .life-canvas-invite-banner,
+body[data-style="glass"][data-theme="light"] .wp-must-win-section {
+  background: linear-gradient(158deg, rgba(255, 253, 248, 0.94) 0%, rgba(255, 247, 235, 0.84) 100%);
+  border-color: rgba(201, 122, 40, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 10px 26px -14px rgba(184, 107, 20, 0.22);
+}
+
+body[data-style="glass"][data-theme="light"] .north-star-title-input {
+  color: #0f172a;
+  font-weight: 600;
+  font-size: clamp(19px, 2.3vw, 25px);
+  line-height: 1.38;
+}
+
+body[data-style="glass"][data-theme="light"] .north-star-subtitle-input {
+  color: #475569;
+  font-style: normal;
+  font-size: 13.5px;
+  line-height: 1.48;
+}
+
+body[data-style="glass"][data-theme="light"] .myday-mits-section {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.56) 0%, rgba(248, 250, 255, 0.44) 100%);
+  border-color: rgba(201, 122, 40, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 8px 24px -14px rgba(15, 23, 42, 0.10);
+}
+
+body[data-style="glass"][data-theme="light"] .mit-slot-card.is-filled {
+  background: rgba(255, 255, 255, 0.90);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    0 6px 20px -10px rgba(15, 23, 42, 0.14);
+}
+
+body[data-style="glass"][data-theme="light"] .mit-slot-card.is-filled:hover {
+  background: #ffffff;
+  border-color: rgba(201, 122, 40, 0.36);
+}
+
+body[data-style="glass"][data-theme="light"] .mit-slot-card:not(.is-filled) {
+  background: rgba(255, 255, 255, 0.44);
+  border: 1.5px dashed rgba(15, 23, 42, 0.18);
+}
+
+body[data-style="glass"][data-theme="light"] .mit-slot-card:not(.is-filled):hover {
+  background: rgba(255, 255, 255, 0.72);
+  border-color: var(--studio-amber-rim);
+}
+
+body[data-style="glass"][data-theme="light"] .mit-rank-badge:not(.is-empty):not(.is-done) {
+  background: linear-gradient(145deg, #3b82f6 0%, #2563eb 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    0 2px 8px -2px rgba(37, 99, 235, 0.42);
+}
+
+body[data-style="glass"][data-theme="light"] .mit-rank-badge.is-empty {
+  background: transparent;
+  border: 1.5px dashed rgba(15, 23, 42, 0.24);
+  color: #64748b;
+}
+
+body[data-style="glass"][data-theme="light"] .mit-focus-toggle-btn {
+  background: rgba(255, 255, 255, 0.80);
+  border-color: rgba(15, 23, 42, 0.10);
+  color: #334155;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96);
+}
+
+body[data-style="glass"][data-theme="light"] .mit-card-title {
+  color: #0f172a;
+  font-weight: 600;
+}
+
+body[data-style="glass"][data-theme="light"] .mit-card-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin-top: 4px;
+}
+
+body[data-style="glass"][data-theme="light"] .mit-pill {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.38;
+  color: #64748b;
+}
+
+body[data-style="glass"][data-theme="light"] .mit-pill.is-time {
+  order: 1;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+  color: #475569;
+}
+
+body[data-style="glass"][data-theme="light"] .mit-pill.is-goal {
+  order: 2;
+  background: transparent;
+  color: #475569;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body[data-style="glass"][data-theme="light"] .mit-pill.is-goal .ui-inline-ic {
+  color: var(--studio-amber);
+}
+
+body[data-style="glass"][data-theme="light"] .mit-pill.is-steps {
+  order: 3;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+  color: #64748b;
+}
+
+body[data-style="glass"][data-theme="light"] .mit-pill.is-area {
+  order: 4;
+  color: var(--studio-amber-strong);
+  font-weight: 500;
+}
+
+body[data-style="glass"][data-theme="light"] .myday-triage-strip {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 16px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 6px 18px -12px rgba(15, 23, 42, 0.14);
+}
+
+body[data-style="glass"][data-theme="light"] .myday-triage-summary {
+  padding: 10px 14px;
+  color: #0f172a;
+}
+
+body[data-style="glass"][data-theme="light"] .myday-triage-review-btn {
+  background: rgba(15, 23, 42, 0.05);
+  border-color: rgba(15, 23, 42, 0.10);
+  color: #334155;
+}
+
+body[data-style="glass"][data-theme="light"] .myday-triage-compass-bar {
+  padding: 10px 14px;
+  background: linear-gradient(90deg, rgba(217, 130, 32, 0.09) 0%, rgba(255, 252, 245, 0.5) 100%);
+  border-top: 1px solid rgba(201, 122, 40, 0.20);
+}
+
+body[data-style="glass"][data-theme="light"] .triage-dec-btn {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.035);
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  color: #334155;
+}
+
+body[data-style="glass"][data-theme="light"] .triage-dec-btn.is-focus {
+  background: rgba(217, 130, 32, 0.10);
+  border-color: rgba(201, 122, 40, 0.30);
+  color: #9a5409;
+}
+
+body[data-style="glass"][data-theme="light"] .triage-dec-btn.is-no {
+  background: rgba(220, 38, 38, 0.07);
+  border-color: rgba(220, 38, 38, 0.24);
+  color: #b91c1c;
+}
+
+body[data-style="glass"][data-theme="light"] #life-compass-popover,
+body[data-style="glass"][data-theme="light"] .life-compass-popover {
+  background: linear-gradient(168deg, rgba(255, 255, 255, 0.97) 0%, rgba(252, 249, 244, 0.96) 100%);
+  border: 1px solid rgba(201, 122, 40, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    var(--studio-amber-glow),
+    var(--glass-shadow-float);
+}
+
+body[data-style="glass"][data-theme="light"] .lc-compass-focus-item {
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, rgba(217, 130, 32, 0.09) 0%, rgba(255, 255, 255, 0.65) 100%);
+  border: 1px solid rgba(201, 122, 40, 0.26);
+}
+
+body[data-style="glass"][data-theme="light"] .lc-compass-link-btn {
+  border-radius: 999px;
+}
+
+/* Wave 3 & 3B Light: Suggestions, 3 Focus Sheet, Vision Cards, Goal Cards & Studio */
+body[data-style="glass"][data-theme="light"] .suggestion-item {
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 15px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96);
+}
+
+body[data-style="glass"][data-theme="light"] .focus-resources-strip {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 18px;
+  padding: 0;
+  gap: 0;
+  margin: 0 0 16px;
+  overflow: hidden;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 8px 24px -14px rgba(15, 23, 42, 0.14);
+}
+
+body[data-style="glass"][data-theme="light"] .focus-resources-pills {
+  gap: 0;
+  width: 100%;
+}
+
+body[data-style="glass"][data-theme="light"] .focus-resource-pill {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+body[data-style="glass"][data-theme="light"] .focus-resource-pill + .focus-resource-pill {
+  border-left: 1px solid rgba(15, 23, 42, 0.075);
+}
+
+body[data-style="glass"][data-theme="light"] .focus-resource-pill:hover {
+  background: rgba(15, 23, 42, 0.025);
+}
+
+body[data-style="glass"][data-theme="light"] .focus-resource-pill.is-active-filter {
+  background: linear-gradient(180deg, rgba(217, 130, 32, 0.10) 0%, rgba(217, 130, 32, 0.03) 100%);
+  box-shadow: inset 0 0 0 1px rgba(201, 122, 40, 0.30);
+}
+
+body[data-style="glass"][data-theme="light"] .focus-resource-pill-main {
+  padding: 12px 15px;
+  gap: 4px;
+}
+
+body[data-style="glass"][data-theme="light"] .focus-resource-pill-title {
+  font-size: 13.5px;
+  font-weight: 650;
+  color: #0f172a;
+}
+
+body[data-style="glass"][data-theme="light"] .focus-resource-pill-sub {
+  font-size: 12px;
+  line-height: 1.44;
+  color: #475569;
+  -webkit-line-clamp: 2;
+}
+
+body[data-style="glass"][data-theme="light"] .recommended-goals-indicator {
+  margin: 0 14px 10px auto;
+}
+
+body[data-style="glass"][data-theme="light"] .vision-card {
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.90);
+  border: 1px solid rgba(15, 23, 42, 0.085);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 10px 26px -14px rgba(15, 23, 42, 0.16);
+}
+
+body[data-style="glass"][data-theme="light"] .vision-card-footer {
+  background: rgba(255, 255, 255, 0.92);
+  border-top: 1px solid rgba(15, 23, 42, 0.055);
+}
+
+/* Luminous Pastel Glass Vision Cards & Detail Hero (Light Theme, no-cover only) */
+body[data-style="glass"][data-theme="light"] .vision-card.no-cover .vision-card-hero,
+body[data-style="glass"][data-theme="light"] .vision-detail-hero:not(.has-cover) {
+  background: linear-gradient(
+    148deg,
+    color-mix(in srgb, var(--goal-color, var(--accent)) 20%, #ffffff) 0%,
+    color-mix(in srgb, var(--goal-color, var(--accent)) 9%, #f8fafc) 56%,
+    color-mix(in srgb, var(--goal-color, var(--accent)) 22%, #eef3fb) 100%
+  ) !important;
+}
+
+body[data-style="glass"][data-theme="light"] .vision-card.no-cover .vision-card-scrim,
+body[data-style="glass"][data-theme="light"] .vision-detail-hero:not(.has-cover) .vision-card-scrim {
+  background: linear-gradient(
+    to top,
+    rgba(255, 255, 255, 0.90) 0%,
+    rgba(255, 255, 255, 0.30) 48%,
+    rgba(255, 255, 255, 0.04) 100%
+  );
+}
+
+body[data-style="glass"][data-theme="light"] .vision-card.no-cover .vision-card-title,
+body[data-style="glass"][data-theme="light"] .vision-detail-hero:not(.has-cover) .vision-detail-title {
+  color: #0f172a;
+  text-shadow: none;
+}
+
+body[data-style="glass"][data-theme="light"] .vision-card.no-cover .vision-card-why,
+body[data-style="glass"][data-theme="light"] .vision-detail-hero:not(.has-cover) .vision-detail-why {
+  color: #334155;
+  text-shadow: none;
+}
+
+body[data-style="glass"][data-theme="light"] .vision-card.no-cover .vision-area-pill,
+body[data-style="glass"][data-theme="light"] .vision-detail-hero:not(.has-cover) .vision-area-pill {
+  background: rgba(255, 255, 255, 0.80);
+  color: #1e293b;
+  border: 1px solid rgba(15, 23, 42, 0.09);
+  text-shadow: none;
+}
+
+body[data-style="glass"][data-theme="light"] .vision-card.no-cover .vision-area-pill.is-focus-pill {
+  background: rgba(255, 248, 234, 0.90);
+  color: #9a5409;
+  border-color: rgba(201, 122, 40, 0.34);
+}
+
+body[data-style="glass"][data-theme="light"] .vision-card.no-cover .vision-progress-ring,
+body[data-style="glass"][data-theme="light"] .vision-detail-hero:not(.has-cover) .vision-progress-ring {
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(15, 23, 42, 0.09);
+}
+
+body[data-style="glass"][data-theme="light"] .vision-card.no-cover .vision-progress-ring .vpr-track,
+body[data-style="glass"][data-theme="light"] .vision-detail-hero:not(.has-cover) .vision-progress-ring .vpr-track {
+  stroke: rgba(15, 23, 42, 0.12);
+}
+
+body[data-style="glass"][data-theme="light"] .vision-card.no-cover .vision-progress-ring .vpr-fill,
+body[data-style="glass"][data-theme="light"] .vision-detail-hero:not(.has-cover) .vision-progress-ring .vpr-fill {
+  stroke: var(--goal-color, var(--accent));
+}
+
+body[data-style="glass"][data-theme="light"] .vision-card.no-cover .vision-progress-ring .vpr-text,
+body[data-style="glass"][data-theme="light"] .vision-detail-hero:not(.has-cover) .vision-progress-ring .vpr-text {
+  color: #0f172a;
+  text-shadow: none;
+}
+
+body[data-style="glass"][data-theme="light"] .vision-card.no-cover .vision-edit-btn,
+body[data-style="glass"][data-theme="light"] .vision-detail-card:has(.vision-detail-hero:not(.has-cover)) > .vision-detail-close-btn {
+  background: rgba(255, 255, 255, 0.82);
+  color: #1e293b;
+  border: 1px solid rgba(15, 23, 42, 0.10);
+}
+
+body[data-style="glass"][data-theme="light"] .vision-card.no-cover .vision-edit-btn:hover,
+body[data-style="glass"][data-theme="light"] .vision-detail-card:has(.vision-detail-hero:not(.has-cover)) > .vision-detail-close-btn:hover {
+  background: #ffffff;
+}
+
+body[data-style="glass"][data-theme="light"] .vision-card.no-cover .vision-card-watermark {
+  opacity: 0.09;
+}
+
+body[data-style="glass"][data-theme="light"] .vision-reflect-btn {
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  color: #1e293b;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96);
+}
+
+body[data-style="glass"][data-theme="light"] .vision-reflect-btn:hover {
+  background: color-mix(in srgb, var(--accent) 10%, #ffffff);
+  border-color: color-mix(in srgb, var(--accent) 38%, transparent);
+  color: var(--accent-text);
+}
+
+body[data-style="glass"][data-theme="light"] .deferred-goals-shelf {
+  border-radius: 16px;
+  border: 1px dashed rgba(15, 23, 42, 0.18);
+  background: rgba(255, 255, 255, 0.68);
+}
+
+body[data-style="glass"][data-theme="light"] .goal-card,
+body[data-style="glass"][data-theme="light"] .main-area.has-custom-bg .goal-card {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(15, 23, 42, 0.085);
+  border-left: 1px solid rgba(15, 23, 42, 0.085);
+  border-radius: 20px;
+  padding: 16px 18px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 10px 28px -14px rgba(15, 23, 42, 0.14);
+}
+
+body[data-style="glass"][data-theme="light"] .goal-card-actions {
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+body[data-style="glass"][data-theme="light"] .goal-pct-badge {
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+body[data-style="glass"][data-theme="light"] .ai-spark-btn,
+body[data-style="glass"][data-theme="light"] .goal-ai-btn {
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 11px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(99, 83, 220, 0.13) 0%, rgba(99, 83, 220, 0.07) 100%);
+  border: 1px solid var(--studio-ai-rim);
+  color: #4f3ec9;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    var(--studio-ai-glow);
+}
+
+body[data-style="glass"][data-theme="light"] .goal-small-btn,
+body[data-style="glass"][data-theme="light"] .goal-tier-add-btn {
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(15, 23, 42, 0.11);
+  color: #334155;
+}
+
+body[data-style="glass"][data-theme="light"] .goal-sub-section {
+  background: rgba(241, 245, 251, 0.72);
+  border: 1px solid rgba(15, 23, 42, 0.065);
+  border-radius: 15px;
+  padding: 12px 13px;
+}
+
+body[data-style="glass"][data-theme="light"] .subgoal-item {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(15, 23, 42, 0.07);
+  border-radius: 13px;
+}
+
+body[data-style="glass"][data-theme="light"] .metric-step-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+body[data-style="glass"][data-theme="light"] .lc-studio-shell {
+  background: linear-gradient(165deg, #f4f7fc 0%, #f8f5ef 52%, #eef3fa 100%);
+  border: 1px solid rgba(255, 255, 255, 0.80);
+}
+
+body[data-style="glass"][data-theme="light"] .lc-prompt-card,
+body[data-style="glass"][data-theme="light"] .lc-stage2-card,
+body[data-style="glass"][data-theme="light"] .lc-recall-rail {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 18px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96), 0 8px 22px -14px rgba(15, 23, 42, 0.12);
+}
+
+body[data-style="glass"][data-theme="light"] .lc-focus-area-tile.is-selected {
+  border-color: rgba(201, 122, 40, 0.42);
+  background: linear-gradient(155deg, rgba(255, 248, 234, 0.95) 0%, rgba(252, 238, 212, 0.62) 100%);
+}
+
+body[data-style="glass"][data-theme="light"] .lc-studio-footer .primary-btn {
+  border-radius: 999px;
+  background: linear-gradient(180deg, #c97a28 0%, #b46517 100%);
+  border: 1px solid rgba(201, 122, 40, 0.55);
+  color: #ffffff;
+  box-shadow: 0 6px 18px -6px rgba(184, 107, 20, 0.42);
+}
+
+/* Wave 4 Light: Evening Wrap-up, Reviews, AI Draft & Year in Pixels */
+body[data-style="glass"][data-theme="light"] .evening-wrapup-card {
+  background: linear-gradient(166deg, rgba(255, 253, 249, 0.94) 0%, rgba(255, 248, 238, 0.88) 100%);
+  border: 1px solid rgba(201, 122, 40, 0.30);
+  border-radius: 20px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 12px 30px -14px rgba(184, 107, 20, 0.18);
+}
+
+body[data-style="glass"][data-theme="light"] .ew-title .ui-svg {
+  color: var(--studio-amber);
+}
+
+body[data-style="glass"][data-theme="light"] .ew-summary-strip {
+  background: rgba(255, 255, 255, 0.78);
+  border-color: rgba(15, 23, 42, 0.08);
+  font-variant-numeric: tabular-nums;
+}
+
+body[data-style="glass"][data-theme="light"] .weekly-ritual-stepper {
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(15, 23, 42, 0.085);
+  border-radius: 16px;
+}
+
+body[data-style="glass"][data-theme="light"] .weekly-step-btn.active {
+  background: linear-gradient(180deg, rgba(99, 83, 220, 0.14) 0%, rgba(99, 83, 220, 0.08) 100%);
+  border-color: var(--studio-ai-rim);
+  color: #4f3ec9;
+}
+
+body[data-style="glass"][data-theme="light"] .weekly-step-btn.active .weekly-step-num {
+  background: #6353dc;
+  color: #ffffff;
+}
+
+body[data-style="glass"][data-theme="light"] .review-sheet,
+body[data-style="glass"][data-theme="light"] .wheel-disclosure,
+body[data-style="glass"][data-theme="light"] .alignment-mirror-card,
+body[data-style="glass"][data-theme="light"] .mm-review-strip,
+body[data-style="glass"][data-theme="light"] .exec-summary-details,
+body[data-style="glass"][data-theme="light"] .material-card:not(.is-paper),
+body[data-style="glass"][data-theme="light"] .wp-section-card,
+body[data-style="glass"][data-theme="light"] .wp-compass-box {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(15, 23, 42, 0.085);
+  border-radius: 18px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 10px 26px -14px rgba(15, 23, 42, 0.14);
+}
+
+body[data-style="glass"][data-theme="light"] .wp-section-card.is-must-win,
+body[data-style="glass"][data-theme="light"] .wp-compass-box {
+  border-color: rgba(201, 122, 40, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 10px 26px -14px rgba(184, 107, 20, 0.18);
+}
+
+body[data-style="glass"][data-theme="light"] #btn-ai-draft {
+  background: linear-gradient(180deg, rgba(99, 83, 220, 0.14) 0%, rgba(99, 83, 220, 0.08) 100%);
+  border: 1px solid var(--studio-ai-rim);
+  color: #4f3ec9;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.86),
+    var(--studio-ai-glow);
+}
+
+body[data-style="glass"][data-theme="light"] .ai-draft-banner {
+  background: linear-gradient(160deg, rgba(99, 83, 220, 0.10) 0%, rgba(255, 255, 255, 0.92) 100%);
+  border: 1px solid var(--studio-ai-rim);
+}
+
+/* Light Year in Pixels: Crisp Frosted White Card + Full-Color Filled Pixels */
+body[data-style="glass"][data-theme="light"] .diary-card {
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(15, 23, 42, 0.085);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 10px 26px -14px rgba(15, 23, 42, 0.14);
+}
+
+body[data-style="glass"][data-theme="light"] .pixel-month-lbl {
+  background: rgba(255, 255, 255, 0.94);
+  font-variant-numeric: tabular-nums;
+}
+
+body[data-style="glass"][data-theme="light"] .pixel-cell:not(.filled) {
+  border-radius: 4.5px;
+  background: rgba(15, 23, 42, 0.045);
+  border-color: rgba(15, 23, 42, 0.085);
+}
+
+body[data-style="glass"][data-theme="light"] .pixel-cell.filled {
+  border-radius: 4.5px;
+}
+
+body[data-style="glass"][data-theme="light"] .pixel-cell.filled[data-q="red"] {
+  background: var(--mm-red);
+  border-color: var(--mm-red);
+}
+body[data-style="glass"][data-theme="light"] .pixel-cell.filled[data-q="yellow"] {
+  background: var(--mm-yellow);
+  border-color: var(--mm-yellow);
+}
+body[data-style="glass"][data-theme="light"] .pixel-cell.filled[data-q="blue"] {
+  background: var(--mm-blue);
+  border-color: var(--mm-blue);
+}
+body[data-style="glass"][data-theme="light"] .pixel-cell.filled[data-q="green"] {
+  background: var(--mm-green);
+  border-color: var(--mm-green);
+}
+
+body[data-style="glass"][data-theme="light"] .month-stacked-bar {
+  height: 11px;
+  background: rgba(15, 23, 42, 0.06);
+}
+
+/* Light Mobile Overrides (<= 768px) */
+@media (max-width: 768px) {
+  body[data-style="glass"][data-theme="light"] #main-area.main-area .main-header .header-icon-btn,
+  body[data-style="glass"][data-theme="light"] #main-area.main-area .main-header .myday-wrapup-chip {
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid rgba(15, 23, 42, 0.085);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.96),
+      0 4px 12px -6px rgba(15, 23, 42, 0.14);
+  }
+
+  body[data-style="glass"][data-theme="light"] #main-area.main-area .main-header .myday-wrapup-chip {
+    background: linear-gradient(145deg, rgba(255, 248, 234, 0.94) 0%, rgba(252, 237, 208, 0.82) 100%);
+    border-color: rgba(201, 122, 40, 0.36);
+    color: #9a5409;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.94),
+      0 4px 12px -6px rgba(201, 122, 40, 0.24);
+  }
+
+  body[data-style="glass"][data-theme="light"] .mobile-nav-btn[data-mobile-nav="reflect"].active {
+    background: rgba(99, 83, 220, 0.13);
+    color: #4f3ec9;
+  }
+
+  body[data-style="glass"][data-theme="light"] .mobile-nav-btn[data-mobile-nav="reflect"].active .mobile-nav-icon {
+    color: #5b4bd6;
+  }
+
+  body[data-style="glass"][data-theme="light"] .myday-mits-section {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+
+  body[data-style="glass"][data-theme="light"] .mit-card-pills {
+    flex-wrap: nowrap;
+    overflow: hidden;
+    gap: 8px;
+    margin-top: 3px;
+  }
+
+  body[data-style="glass"][data-theme="light"] .mit-pill.is-time .ui-inline-ic,
+  body[data-style="glass"][data-theme="light"] .mit-pill.is-area {
+    display: none;
+  }
+
+  body[data-style="glass"][data-theme="light"] .myday-triage-actions {
+    justify-content: flex-start;
+    gap: 6px;
+    margin-top: 6px;
+  }
+
+  body[data-style="glass"][data-theme="light"] .triage-dec-btn {
+    min-height: 30px;
+    padding: 5px 11px;
+  }
+
+  body[data-style="glass"][data-theme="light"] .focus-resources-pills {
+    flex-direction: column;
+  }
+
+  body[data-style="glass"][data-theme="light"] .focus-resource-pill {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+
+  body[data-style="glass"][data-theme="light"] .focus-resource-pill + .focus-resource-pill {
+    border-left: none;
+    border-top: 1px solid rgba(15, 23, 42, 0.075);
+  }
 }
 
 /* --------------------------------------------------------------------------

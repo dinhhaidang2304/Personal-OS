@@ -145,7 +145,7 @@
 
   function getCopy() {
     const lang = getLang();
-    const base = COPY[lang] || COPY.vi;
+    const base = COPY[lang] || COPY.en;
     const steps = base.steps.map((st, i) => (i === 0 ? { ...st, body: `${st.body} ${storageNote(lang)}` } : st));
     return { ...base, steps };
   }

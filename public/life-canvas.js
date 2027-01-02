@@ -67,7 +67,7 @@
   }
 
   function getLang() {
-    return (window.TodoI18n && window.TodoI18n.getLang()) || "vi";
+    return (window.TodoI18n && window.TodoI18n.getLang()) || (document.documentElement.lang === "vi" ? "vi" : "en");
   }
 
   function L(vi, en) {
@@ -190,7 +190,7 @@
   function getFocusGuidingQuestion() {
     const cp = (getAppState().coachingPrompts || {}).life_canvas_ahead || {};
     const customQ = String(cp.focus_question || "").trim();
-    return customQ || DEFAULT_FOCUS_QUESTION[getLang()] || DEFAULT_FOCUS_QUESTION.vi;
+    return customQ || DEFAULT_FOCUS_QUESTION[getLang()] || DEFAULT_FOCUS_QUESTION.en;
   }
 
   async function saveLookbackPromptsConfig(nextCfg) {
@@ -785,7 +785,7 @@
       const cleanOverrides = {};
       for (const def of DEFAULT_LOOKBACK_PROMPTS) {
         const val = String(localOverrides[def.id] || "").trim();
-        const defTxt = def[getLang()] || def.vi;
+        const defTxt = def[getLang()] || def.en;
         if (val && val !== defTxt) cleanOverrides[def.id] = val;
       }
       const cleanCustom = localCustom.filter((c) => String(c.label || "").trim());
@@ -1569,6 +1569,20 @@
     pop.appendChild(foot);
   }
 
+  function positionCompassPopover(pop, btn) {
+    if (!pop || !btn) return;
+    pop.style.right = "auto";
+    const rect = btn.getBoundingClientRect();
+    const pad = 12;
+    const availH = Math.max(280, window.innerHeight - (rect.bottom + 8) - 16);
+    pop.style.maxHeight = `${Math.min(700, availH)}px`;
+    const popRect = pop.getBoundingClientRect();
+    const left = Math.max(pad, Math.min(rect.right - popRect.width, window.innerWidth - popRect.width - pad));
+    const top = Math.max(pad, Math.min(rect.bottom + 8, window.innerHeight - popRect.height - pad));
+    pop.style.left = `${Math.round(left)}px`;
+    pop.style.top = `${Math.round(top)}px`;
+  }
+
   function toggleCompassPopover(anchorEl) {
     const pop = document.getElementById("life-compass-popover");
     const btn = anchorEl || document.getElementById("btn-life-compass");
@@ -1579,18 +1593,18 @@
       return;
     }
 
+    if (pop.parentElement !== document.body) {
+      document.body.appendChild(pop);
+    }
+    st.compassAnchorEl = btn;
+
     renderCompassPopover();
     pop.classList.remove("hidden");
     st.compassOpen = true;
     btn.classList.add("active");
     btn.setAttribute("aria-expanded", "true");
 
-    const rect = btn.getBoundingClientRect();
-    const popRect = pop.getBoundingClientRect();
-    const left = Math.max(10, Math.min(rect.right - popRect.width, window.innerWidth - popRect.width - 10));
-    const top = Math.min(rect.bottom + 8, window.innerHeight - popRect.height - 10);
-    pop.style.left = `${left}px`;
-    pop.style.top = `${Math.max(10, top)}px`;
+    positionCompassPopover(pop, btn);
   }
 
   // -------------------------------------------------------------------------
@@ -1659,6 +1673,14 @@
     window.addEventListener("personalos:lang-changed", () => {
       if (st.studioOpen) renderStudioModal();
       if (st.compassOpen) renderCompassPopover();
+    });
+    window.addEventListener("resize", () => {
+      if (!st.compassOpen) return;
+      const pop = document.getElementById("life-compass-popover");
+      const btn = st.compassAnchorEl || document.getElementById("btn-life-compass");
+      if (pop && btn && !pop.classList.contains("hidden")) {
+        positionCompassPopover(pop, btn);
+      }
     });
   }
 

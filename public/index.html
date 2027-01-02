@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="./liquid-glass.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
 </head>
-<body data-theme="light" data-accent="blue">
+<body data-theme="light" data-accent="blue" data-style="glass">
   <!-- Hidden SVG Filter for Zoho Notebook Tactile Paper Grain (Zero external image!) -->
   <svg width="0" height="0" style="position:absolute;width:0;height:0;pointer-events:none" aria-hidden="true">
     <filter id="paper-grain-filter" x="0%" y="0%" width="100%" height="100%">
@@ -80,7 +80,7 @@
       <nav class="sidebar-nav" aria-label="Task lists">
         <!-- Smart Lists -->
         <ul class="nav-list" id="smart-lists">
-          <li>
+          <li class="smart-item-my-day">
             <button class="nav-item active" data-view="my-day">
               <span class="nav-icon sun-icon" aria-hidden="true">
                 <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
@@ -92,7 +92,7 @@
               <span class="nav-count" data-count="my-day"></span>
             </button>
           </li>
-          <li>
+          <li class="smart-item-important">
             <button class="nav-item" data-view="important">
               <span class="nav-icon star-icon" aria-hidden="true">
                 <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
@@ -103,7 +103,7 @@
               <span class="nav-count" data-count="important"></span>
             </button>
           </li>
-          <li>
+          <li class="smart-item-planned">
             <button class="nav-item" data-view="planned">
               <span class="nav-icon calendar-icon" aria-hidden="true">
                 <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -115,16 +115,41 @@
               <span class="nav-count" data-count="planned"></span>
             </button>
           </li>
-          <li>
+          <li class="smart-item-tasks">
             <button class="nav-item" data-view="tasks">
               <span class="nav-icon home-icon" aria-hidden="true">
                 <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M3.2 9.4L10 3.4l6.8 6"/>
-                  <path d="M5.2 8.2v8.3h9.6V8.2"/>
+                  <path d="M3.2 10.6L5.3 4.5h9.4l2.1 6.1v4.4a1.5 1.5 0 01-1.5 1.5H4.7a1.5 1.5 0 01-1.5-1.5z"/>
+                  <path d="M3.2 10.6h3.6l1.3 2h3.8l1.3-2h3.6"/>
                 </svg>
               </span>
-              <span class="nav-label" id="nav-label-tasks">Tác vụ</span>
+              <span class="nav-label" id="nav-label-tasks">Hộp thư đến</span>
               <span class="nav-count" data-count="tasks"></span>
+            </button>
+          </li>
+          <li class="smart-item-calendar">
+            <button class="nav-item" data-view="calendar">
+              <span class="nav-icon calendar-icon" aria-hidden="true">
+                <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4.2" width="14" height="12.8" rx="2"/>
+                  <path d="M3 8.2h14M6.8 2.5v2.8M13.2 2.5v2.8"/>
+                </svg>
+              </span>
+              <span class="nav-label" id="nav-label-calendar">Lịch</span>
+              <span class="nav-count" data-count="calendar"></span>
+            </button>
+          </li>
+          <li class="smart-item-projects">
+            <button class="nav-item" data-view="projects">
+              <span class="nav-icon report-icon" aria-hidden="true">
+                <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+                  <rect x="3" y="3.5" width="3.8" height="11" rx="1"/>
+                  <rect x="8.1" y="3.5" width="3.8" height="8" rx="1"/>
+                  <rect x="13.2" y="3.5" width="3.8" height="13" rx="1"/>
+                </svg>
+              </span>
+              <span class="nav-label" id="nav-label-projects">Dự án</span>
+              <span class="nav-count" data-count="projects"></span>
             </button>
           </li>
           <li>
@@ -138,7 +163,7 @@
               <span class="nav-count" data-count="weekly-report"></span>
             </button>
           </li>
-          <li>
+          <li class="smart-item-goals">
             <button class="nav-item" data-view="goals">
               <span class="nav-icon goal-icon" aria-hidden="true">
                 <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -309,15 +334,51 @@
               </div>
             </div>
 
-            <!-- Sort, Filter & Group Dropdown -->
+            <!-- Sort, Filter & Group Dropdown (+ Unified View Mode on Desktop) -->
             <div class="dropdown-wrap" id="sort-wrap">
-              <button id="btn-sort" class="header-icon-btn" title="Sắp xếp, lọc & nhóm" aria-label="Sort, filter & group" aria-haspopup="true" aria-expanded="false">
+              <button id="btn-sort" class="header-icon-btn" title="Chế độ xem, sắp xếp & lọc" aria-label="View, sort, filter & group" aria-haspopup="true" aria-expanded="false">
                 <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M6.5 4v12M4 13.5L6.5 16 9 13.5M13.5 16V4M11 6.5L13.5 4 16 6.5"/>
+                  <path d="M3.5 6h13M3.5 10h13M3.5 14h13"/>
+                  <circle cx="7" cy="6" r="1.6" fill="var(--bg-card)"/>
+                  <circle cx="13" cy="10" r="1.6" fill="var(--bg-card)"/>
+                  <circle cx="8.5" cy="14" r="1.6" fill="var(--bg-card)"/>
                 </svg>
                 <span id="sort-active-dot" class="btn-active-dot hidden"></span>
               </button>
               <div id="sort-menu" class="popover-menu view-controls-popover hidden" role="menu">
+                <div class="vc-view-mode-block" id="vc-view-mode-block">
+                  <div class="popover-section-title" id="vc-view-mode-title">Chế độ xem</div>
+                  <div class="vc-view-mode-grid" role="group" aria-label="View mode">
+                    <button type="button" class="vc-view-btn view-mode-opt active" data-view-mode="list" role="menuitem">
+                      <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                        <path d="M4 5.5h12M4 10h12M4 14.5h12"/>
+                      </svg>
+                      <span id="vc-tab-label-list">Danh sách</span>
+                    </button>
+                    <button type="button" class="vc-view-btn view-mode-opt" data-view-mode="board" role="menuitem">
+                      <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+                        <rect x="3" y="3.5" width="3.8" height="11" rx="1"/>
+                        <rect x="8.1" y="3.5" width="3.8" height="8" rx="1"/>
+                        <rect x="13.2" y="3.5" width="3.8" height="13" rx="1"/>
+                      </svg>
+                      <span id="vc-tab-label-board">Bảng</span>
+                    </button>
+                    <button type="button" class="vc-view-btn view-mode-opt" data-view-mode="calendar" role="menuitem">
+                      <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4.2" width="14" height="12.8" rx="2"/>
+                        <path d="M3 8.2h14M6.8 2.5v2.8M13.2 2.5v2.8"/>
+                      </svg>
+                      <span id="vc-tab-label-calendar">Lịch</span>
+                    </button>
+                    <button type="button" class="vc-view-btn view-mode-opt" data-view-mode="timeline" role="menuitem">
+                      <svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+                        <path d="M3.5 5.5h7M6.5 10h9M4.5 14.5h6"/>
+                      </svg>
+                      <span id="vc-tab-label-timeline">Tiến độ</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="popover-divider vc-view-mode-divider"></div>
                 <div class="popover-tabs popover-tabs-3" role="tablist">
                   <button type="button" class="popover-tab active" data-vc-tab="sort" id="vc-tab-sort" role="tab" aria-selected="true">
                     <span id="vc-tab-sort-label">Sắp xếp</span>
@@ -374,9 +435,9 @@
 
                   <div class="popover-section-title" id="filter-sec-flags">Nhanh</div>
                   <div class="vctrl-chip-grid" data-filter-group="flags">
-                    <button type="button" class="vctrl-chip" data-filter-flag="important" id="filter-flag-important">★ Quan trọng</button>
-                    <button type="button" class="vctrl-chip" data-filter-flag="recurring" id="filter-flag-recurring">🔁 Lặp lại</button>
-                    <button type="button" class="vctrl-chip" data-filter-flag="has_deadline" id="filter-flag-has_deadline"><svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><circle cx="10" cy="10" r="4"/><circle cx="10" cy="10" r="1.4" fill="currentColor" stroke="none"/></svg> Có Deadline</button>
+                    <button type="button" class="vctrl-chip" data-filter-flag="important" id="filter-flag-important">★ Important</button>
+                    <button type="button" class="vctrl-chip" data-filter-flag="recurring" id="filter-flag-recurring"><svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 6.5H6.8a3.3 3.3 0 00-3.3 3.3v.4"/><path d="M13 4l2.5 2.5L13 9"/><path d="M4.5 13.5h8.7a3.3 3.3 0 003.3-3.3v-.4"/><path d="M7 16l-2.5-2.5L7 11"/></svg> Recurring</button>
+                    <button type="button" class="vctrl-chip" data-filter-flag="has_deadline" id="filter-flag-has_deadline"><svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><circle cx="10" cy="10" r="4"/><circle cx="10" cy="10" r="1.4" fill="currentColor" stroke="none"/></svg> Has hard deadline</button>
                   </div>
                 </div>
 
@@ -723,6 +784,7 @@
 
         <!-- Compact Properties (Progressive Disclosure) -->
         <section class="detail-section detail-props-section detail-props-compact">
+          <div class="detail-section-label detail-schedule-label" id="detail-schedule-label">Lịch & Thời gian</div>
           <!-- When Summary Row (Start + End + Time + Duration combined) -->
           <div class="prop-item detail-when-item" id="detail-when-item">
             <div class="prop-row detail-when-row">
@@ -1105,7 +1167,7 @@
         <section class="settings-section">
           <div class="settings-section-title" id="settings-sec-appearance">Giao diện</div>
           <div class="settings-card">
-            <div class="settings-row">
+            <div class="settings-row hidden" id="settings-style-row" aria-hidden="true">
               <div class="settings-row-info">
                 <strong id="settings-style-label">Phong cách thiết kế</strong>
                 <p class="muted-small" id="settings-style-desc">Chuyển đổi tức thì giữa Fluent 2, Material 3 và Liquid Glass.</p>

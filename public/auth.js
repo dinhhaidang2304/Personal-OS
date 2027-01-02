@@ -107,7 +107,7 @@
       const val = I18n.t(key);
       if (val && val !== key) return val;
     }
-    const lang = document.documentElement.lang === "en" ? "en" : "vi";
+    const lang = window.TodoI18n ? window.TodoI18n.getLang() : (document.documentElement.lang === "vi" ? "vi" : "en");
     return lang === "en" ? (fallbackEn || fallbackVi || key) : (fallbackVi || key);
   }
 
@@ -213,7 +213,7 @@
       );
     }
     if (g.langBtn) {
-      const lang = window.TodoI18n ? window.TodoI18n.getLang() : (document.documentElement.lang || "vi");
+      const lang = window.TodoI18n ? window.TodoI18n.getLang() : (document.documentElement.lang === "vi" ? "vi" : "en");
       g.langBtn.textContent = lang === "en" ? "VI" : "EN";
     }
   }
@@ -734,7 +734,7 @@
   function mountDemoBanner(ttlSeconds) {
     if (document.getElementById("demo-mode-banner")) return;
     const mins = Math.max(1, Math.round((Number(ttlSeconds) || 1800) / 60));
-    const isEn = document.documentElement.lang === "en";
+    const isEn = window.TodoI18n ? window.TodoI18n.getLang() === "en" : (document.documentElement.lang !== "vi");
 
     const style = document.createElement("style");
     style.id = "demo-mode-banner-style";

@@ -1176,7 +1176,13 @@
         .sort((a, b) => b[1] - a[1])
         .slice(0, 6)
         .map(([label, count]) => ({ label, count }));
+      const totalMoods = quadCounts.yellow + quadCounts.green + quadCounts.red + quadCounts.blue;
       const moodSummary = {
+        yellow: quadCounts.yellow,
+        green: quadCounts.green,
+        red: quadCounts.red,
+        blue: quadCounts.blue,
+        total: totalMoods,
         total_notes: notesInPeriod.length,
         total_days: new Set(notesInPeriod.map((n) => n.date)).size,
         quadrant_counts: quadCounts,
@@ -1433,7 +1439,7 @@
             status: g.status,
             sub_goals_total: sgs.length,
             sub_goals_done: doneSgs,
-            progress_pct: sgs.length ? Math.round((doneSgs / sgs.length) * 100) : (g.status === "completed" ? 100 : 0)
+            progress_pct: g.status === "completed" ? 100 : (sgs.length ? Math.round((doneSgs / sgs.length) * 100) : 0)
           };
         });
 

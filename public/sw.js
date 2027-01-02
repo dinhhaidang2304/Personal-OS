@@ -1,4 +1,4 @@
-const CACHE_NAME = "local-todo-v83";
+const CACHE_NAME = "local-todo-v100";
 const STATIC_ASSETS = [
   "./",
   "./index.html",

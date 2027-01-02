@@ -49,11 +49,20 @@ from storage_backend import (
     StoreError,
     compute_next_recurrence_date,
     compute_primary_remind_at,
+    deserialize_area_resources,
+    deserialize_coaching_prompts,
+    deserialize_focus_areas,
+    deserialize_lookback,
+    empty_lookback,
     fetch_ics_text_from_url,
     is_valid_view_key,
     mask_api_key,
     mask_ics_url,
+    normalize_area_resources,
+    normalize_coaching_prompts,
     normalize_filter_by,
+    normalize_focus_areas,
+    normalize_lookback,
     normalize_recurrence,
     normalize_reminders,
     normalize_scheduled_time,
@@ -61,7 +70,10 @@ from storage_backend import (
     parse_duration_minutes,
     parse_external_calendars_env,
     parse_iso_date_opt,
+    resolve_mit_fields,
+    sanitize_mit_for_import,
     shift_reminders_date,
+    year_vision_has_content,
 )
 
 MAX_BATCH_OPS = 400
@@ -170,6 +182,7 @@ def _doc_to_task(doc_id: str, data: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(rec, dict):
         rec = None
     dur = data.get("duration_minutes")
+    mit_date, mit_rank = sanitize_mit_for_import(data.get("mit_date"), data.get("mit_rank"))
     return {
         "id": tid,
         "list_id": data.get("list_id"),
@@ -191,6 +204,8 @@ def _doc_to_task(doc_id: str, data: dict[str, Any]) -> dict[str, Any]:
         "duration_minutes": int(dur) if dur is not None else None,
         "scheduled_time": data.get("scheduled_time"),
         "recurrence": rec,
+        "mit_date": mit_date,
+        "mit_rank": mit_rank,
         "note": str(data.get("note") or ""),
         "position": int(data.get("position", 0)),
         "created_at": str(data.get("created_at") or ""),
@@ -287,15 +302,26 @@ def _doc_to_year_vision(year: int, data: dict[str, Any] | None) -> dict[str, Any
             "year": int(year),
             "north_star": "",
             "subtitle": "",
+            "focus_areas": [],
+            "area_resources": {},
+            "lookback": empty_lookback(),
             "updated_at": "",
             "exists": False,
         }
+    ns = str(data.get("north_star") or "")
+    sub = str(data.get("subtitle") or "")
+    focus_areas = deserialize_focus_areas(data.get("focus_areas"))
+    area_resources = deserialize_area_resources(data.get("area_resources"))
+    lookback = deserialize_lookback(data.get("lookback"))
     return {
         "year": int(data.get("year") or year),
-        "north_star": str(data.get("north_star") or ""),
-        "subtitle": str(data.get("subtitle") or ""),
+        "north_star": ns,
+        "subtitle": sub,
+        "focus_areas": focus_areas,
+        "area_resources": area_resources,
+        "lookback": lookback,
         "updated_at": str(data.get("updated_at") or ""),
-        "exists": True,
+        "exists": year_vision_has_content(ns, sub, focus_areas, area_resources, lookback),
     }
 
 
@@ -595,17 +621,32 @@ class FirestoreBackend(storage_backend.StorageBackend):
         return (os.environ.get("UNSPLASH_ACCESS_KEY") or "").strip()
 
     def get_settings(self) -> dict[str, Any]:
+        settings = self._get_app_settings_doc()
         return {
             "has_unsplash_key": bool(self.get_unsplash_access_key()),
             "managed_via_secret_manager": True,
+            "coaching_prompts": deserialize_coaching_prompts(settings.get("coaching_prompts")),
         }
 
     def update_settings(self, payload: dict[str, Any], *, client_id: str | None = None) -> dict[str, Any]:
-        if "unsplash_access_key" in payload:
+        if "unsplash_access_key" in payload or "gemini_api_key" in payload or "api_key" in payload:
             raise StoreError(
                 HTTPStatus.FORBIDDEN,
-                "Unsplash API key is managed via Secret Manager in cloud mode",
+                "API keys are managed via Secret Manager in cloud mode",
             )
+        if "coaching_prompts" in payload:
+            cur_settings = self._get_app_settings_doc()
+            cur_prompts = deserialize_coaching_prompts(cur_settings.get("coaching_prompts"))
+            next_prompts = normalize_coaching_prompts(
+                payload.get("coaching_prompts"),
+                existing=cur_prompts,
+                merge_scopes=True,
+            )
+            self._meta_doc("app_settings").set(
+                {"coaching_prompts": next_prompts, "updated_at": now_iso()},
+                merge=True,
+            )
+            self.touch_sync_state("settings", client_id=client_id)
         return self.get_settings()
 
     def get_ai_config(self) -> dict[str, Any]:
@@ -775,6 +816,7 @@ class FirestoreBackend(storage_backend.StorageBackend):
         custom_emos = settings.get("diary_custom_emotions")
         if not isinstance(custom_emos, list):
             custom_emos = []
+        coaching_prompts = deserialize_coaching_prompts(settings.get("coaching_prompts"))
 
         return {
             "folders": self._fetch_all_folders(),
@@ -788,6 +830,7 @@ class FirestoreBackend(storage_backend.StorageBackend):
             "view_prefs": view_prefs,
             "view_settings": view_settings,
             "has_unsplash_key": bool(self.get_unsplash_access_key()),
+            "coaching_prompts": coaching_prompts,
             "diary_meta": {
                 "today": today_iso,
                 "today_quadrant": (today_data.get("primary_quadrant") or "") if today_data else "",
@@ -805,7 +848,7 @@ class FirestoreBackend(storage_backend.StorageBackend):
         diary_notes = [_doc_to_diary_note(s.id, _snap_dict(s)) for s in self._col("diary_notes").stream()]
         diary_notes.sort(key=lambda n: (n["date"], n["sort_order"]))
         return {
-            "version": 11,
+            "version": 12,
             "exported_at": now_iso(),
             "folders": data["folders"],
             "lists": data["lists"],
@@ -816,6 +859,7 @@ class FirestoreBackend(storage_backend.StorageBackend):
             "wheel_reviews": data["wheel_reviews"],
             "view_prefs": data["view_prefs"],
             "view_settings": data["view_settings"],
+            "coaching_prompts": data["coaching_prompts"],
             "diary_days": diary_days,
             "diary_notes": diary_notes,
             "diary_custom_emotions": data["diary_meta"]["custom_emotions"],
@@ -914,13 +958,13 @@ class FirestoreBackend(storage_backend.StorageBackend):
                         "period_key": p_key,
                         "scores": wr.get("scores") if isinstance(wr.get("scores"), dict) else {},
                         "wins": str(wr.get("wins") or ""),
-                        "improvements": str(wr.get("improvements") or ""),
+                        "improvements": str(wr.get("improvements") or "")[:20000],
                         "lessons": str(wr.get("lessons") or ""),
                         "action_items": wr.get("action_items") if isinstance(wr.get("action_items"), list) else [],
                         "highlights_md": str(wr.get("highlights_md") or ""),
                         "lessons_md": str(wr.get("lessons_md") or ""),
                         "prev_focus_review": wr.get("prev_focus_review") if isinstance(wr.get("prev_focus_review"), list) else [],
-                        "next_focus": wr.get("next_focus") if isinstance(wr.get("next_focus"), list) else [],
+                        "next_focus": reviews_service._sanitize_focus_list(wr.get("next_focus")) if isinstance(wr.get("next_focus"), list) else [],
                         "use_custom_scores": bool(wr.get("use_custom_scores", True)),
                         "ai_draft": wr.get("ai_draft") if isinstance(wr.get("ai_draft"), dict) else None,
                         "created_at": str(wr.get("created_at") or ts),
@@ -1136,6 +1180,13 @@ class FirestoreBackend(storage_backend.StorageBackend):
 
         # Tasks (with embedded steps)
         inserted_tasks = 0
+        seen_mit_slots: set[tuple[str, int]] = set()
+        if mode == "merge":
+            for snap in self._col("tasks").stream():
+                sd = _snap_dict(snap)
+                smd, smr = sanitize_mit_for_import(sd.get("mit_date"), sd.get("mit_rank"))
+                if smd is not None and smr is not None:
+                    seen_mit_slots.add((smd, smr))
         for idx, t in enumerate(tasks_in):
             if not isinstance(t, dict):
                 raise StoreError(HTTPStatus.BAD_REQUEST, "Each task item must be an object")
@@ -1197,6 +1248,12 @@ class FirestoreBackend(storage_backend.StorageBackend):
                     }
                 )
             clean_steps.sort(key=lambda s: (s["position"], s["created_at"]))
+            mit_date, mit_rank = sanitize_mit_for_import(t.get("mit_date"), t.get("mit_rank"))
+            if mit_date is not None and mit_rank is not None:
+                if (mit_date, mit_rank) in seen_mit_slots:
+                    mit_date, mit_rank = None, None
+                else:
+                    seen_mit_slots.add((mit_date, mit_rank))
             ops.append(
                 (
                     "set",
@@ -1233,6 +1290,8 @@ class FirestoreBackend(storage_backend.StorageBackend):
                         "duration_minutes": parse_duration_minutes(t.get("duration_minutes")),
                         "scheduled_time": normalize_scheduled_time(t.get("scheduled_time")),
                         "recurrence": normalize_recurrence(t.get("recurrence")),
+                        "mit_date": mit_date,
+                        "mit_rank": mit_rank,
                         "note": str(t.get("note") or ""),
                         "position": int(t.get("position", idx)),
                         "created_at": str(t.get("created_at") or ts),
@@ -1271,9 +1330,38 @@ class FirestoreBackend(storage_backend.StorageBackend):
                         "year": yr_int,
                         "north_star": str(yv.get("north_star") or "").strip()[:300],
                         "subtitle": str(yv.get("subtitle") or "").strip()[:500],
+                        "focus_areas": deserialize_focus_areas(yv.get("focus_areas")),
+                        "area_resources": deserialize_area_resources(yv.get("area_resources")),
+                        "lookback": deserialize_lookback(yv.get("lookback")),
                         "updated_at": str(yv.get("updated_at") or ts),
                     },
                     False,
+                )
+            )
+
+        # Coaching prompts (non-secret in meta/app_settings)
+        if "coaching_prompts" in payload and isinstance(payload.get("coaching_prompts"), dict):
+            cur_cp = (
+                deserialize_coaching_prompts(self._get_app_settings_doc().get("coaching_prompts"))
+                if mode == "merge"
+                else {}
+            )
+            clean_cp = deserialize_coaching_prompts({**cur_cp, **payload["coaching_prompts"]})
+            ops.append(
+                (
+                    "set",
+                    self._meta_doc("app_settings"),
+                    {"coaching_prompts": clean_cp, "updated_at": ts},
+                    True,
+                )
+            )
+        elif mode == "replace":
+            ops.append(
+                (
+                    "set",
+                    self._meta_doc("app_settings"),
+                    {"coaching_prompts": {}, "updated_at": ts},
+                    True,
                 )
             )
 
@@ -1638,6 +1726,27 @@ class FirestoreBackend(storage_backend.StorageBackend):
             return None
         return _doc_to_task(snap.id, _snap_dict(snap))
 
+    def _clear_mit_slot_conflict(
+        self,
+        mit_date: str | None,
+        mit_rank: int | None,
+        exclude_task_id: str,
+        ts: str,
+    ) -> None:
+        if mit_date is None or mit_rank is None:
+            return
+        matches = list(_query_where(self._col("tasks"), "mit_date", "==", mit_date).stream())
+        ops: list[tuple[str, Any, dict[str, Any] | None, bool]] = []
+        for snap in matches:
+            if snap.id == exclude_task_id:
+                continue
+            d = _snap_dict(snap)
+            _, rk = sanitize_mit_for_import(d.get("mit_date"), d.get("mit_rank"))
+            if rk == mit_rank:
+                ops.append(("update", snap.reference, {"mit_date": None, "mit_rank": None, "updated_at": ts}, False))
+        if ops:
+            self._commit_ops(ops)
+
     def create_task(self, payload: dict[str, Any], *, client_id: str | None = None) -> dict[str, Any]:
         title = str(payload.get("title", "")).strip()
         if not title:
@@ -1690,10 +1799,13 @@ class FirestoreBackend(storage_backend.StorageBackend):
         else:
             remind_at = str(payload["remind_at"]) if payload.get("remind_at") is not None else None
         recurrence = normalize_recurrence(payload.get("recurrence"))
+        mit_date, mit_rank = resolve_mit_fields(payload, is_create=True)
         note = str(payload.get("note") or "")
         task_id = str(uuid.uuid4())
         ts = now_iso()
         completed_at = ts if completed else None
+
+        self._clear_mit_slot_conflict(mit_date, mit_rank, task_id, ts)
 
         existing_positions = [int(_snap_dict(s).get("position", 0)) for s in self._col("tasks").stream()]
         min_pos = min(existing_positions, default=0)
@@ -1720,6 +1832,8 @@ class FirestoreBackend(storage_backend.StorageBackend):
             "duration_minutes": duration_minutes,
             "scheduled_time": scheduled_time,
             "recurrence": recurrence,
+            "mit_date": mit_date,
+            "mit_rank": mit_rank,
             "note": note,
             "position": position,
             "created_at": ts,
@@ -1849,6 +1963,18 @@ class FirestoreBackend(storage_backend.StorageBackend):
         if "recurrence" in payload:
             cur["recurrence"] = normalize_recurrence(payload["recurrence"])
 
+        if "mit_date" in payload or "mit_rank" in payload:
+            cur_md, cur_mr = sanitize_mit_for_import(cur.get("mit_date"), cur.get("mit_rank"))
+            new_md, new_mr = resolve_mit_fields(
+                payload,
+                existing_date=cur_md,
+                existing_rank=cur_mr,
+                is_create=False,
+            )
+            self._clear_mit_slot_conflict(new_md, new_mr, task_id, ts)
+            cur["mit_date"] = new_md
+            cur["mit_rank"] = new_mr
+
         if "sub_goal_id" in payload:
             new_sg = payload["sub_goal_id"]
             if new_sg is not None:
@@ -1937,6 +2063,7 @@ class FirestoreBackend(storage_backend.StorageBackend):
         completed_step_ids = [s["id"] for s in steps if s["completed"]]
 
         old_reminders = cur.get("reminders") if isinstance(cur.get("reminders"), list) else None
+        old_md, old_mr = sanitize_mit_for_import(cur.get("mit_date"), cur.get("mit_rank"))
         previous_state: dict[str, Any] = {
             "start_date": cur.get("start_date"),
             "end_date": cur.get("end_date"),
@@ -1944,6 +2071,8 @@ class FirestoreBackend(storage_backend.StorageBackend):
             "remind_at": cur.get("remind_at"),
             "reminders": old_reminders,
             "my_day_date": cur.get("my_day_date"),
+            "mit_date": old_md,
+            "mit_rank": old_mr,
             "status": cur.get("status") or "todo",
             "completed": bool(cur.get("completed", False)),
             "completed_at": cur.get("completed_at"),
@@ -2018,6 +2147,8 @@ class FirestoreBackend(storage_backend.StorageBackend):
         cur["remind_at"] = new_remind_at
         cur["reminders"] = new_reminders
         cur["my_day_date"] = new_my_day
+        cur["mit_date"] = None
+        cur["mit_rank"] = None
         cur["steps"] = steps
         cur["step_ids"] = [s["id"] for s in steps]
         cur["updated_at"] = ts
@@ -2052,6 +2183,7 @@ class FirestoreBackend(storage_backend.StorageBackend):
         steps = _sort_steps(cur.get("steps") or [], task_id)
         completed_step_ids = [s["id"] for s in steps if s["completed"]]
 
+        old_md_f, old_mr_f = sanitize_mit_for_import(cur.get("mit_date"), cur.get("mit_rank"))
         previous_state: dict[str, Any] = {
             "start_date": cur.get("start_date"),
             "end_date": cur.get("end_date"),
@@ -2059,6 +2191,8 @@ class FirestoreBackend(storage_backend.StorageBackend):
             "remind_at": cur.get("remind_at"),
             "reminders": cur.get("reminders") if isinstance(cur.get("reminders"), list) else None,
             "my_day_date": cur.get("my_day_date"),
+            "mit_date": old_md_f,
+            "mit_rank": old_mr_f,
             "status": cur.get("status") or "todo",
             "completed": bool(cur.get("completed", False)),
             "completed_at": cur.get("completed_at"),
@@ -2111,6 +2245,11 @@ class FirestoreBackend(storage_backend.StorageBackend):
         cur["my_day_date"] = payload.get("my_day_date")
         if "recurrence" in payload:
             cur["recurrence"] = normalize_recurrence(payload["recurrence"])
+        if "mit_date" in payload or "mit_rank" in payload:
+            r_md, r_mr = sanitize_mit_for_import(payload.get("mit_date"), payload.get("mit_rank"))
+            self._clear_mit_slot_conflict(r_md, r_mr, task_id, ts)
+            cur["mit_date"] = r_md
+            cur["mit_rank"] = r_mr
 
         step_ids_to_check = {str(sid) for sid in (payload.get("completed_step_ids") or [])}
         steps = _sort_steps(cur.get("steps") or [], task_id)
@@ -2311,10 +2450,39 @@ class FirestoreBackend(storage_backend.StorageBackend):
 
     def upsert_year_vision(self, year: int, payload: dict[str, Any], *, client_id: str | None = None) -> dict[str, Any]:
         yr = int(year)
+        cur = self.get_year_vision(yr)
+        ns = (
+            str(payload.get("north_star") or "").strip()[:300]
+            if "north_star" in payload
+            else cur["north_star"]
+        )
+        sub = (
+            str(payload.get("subtitle") or "").strip()[:500]
+            if "subtitle" in payload
+            else cur["subtitle"]
+        )
+        focus_areas = (
+            normalize_focus_areas(payload.get("focus_areas"))
+            if "focus_areas" in payload
+            else cur["focus_areas"]
+        )
+        area_resources = (
+            normalize_area_resources(payload.get("area_resources"))
+            if "area_resources" in payload
+            else cur["area_resources"]
+        )
+        lookback = (
+            normalize_lookback(payload.get("lookback"), existing=cur["lookback"])
+            if "lookback" in payload
+            else cur["lookback"]
+        )
         doc = {
             "year": yr,
-            "north_star": str(payload.get("north_star") or "").strip()[:300],
-            "subtitle": str(payload.get("subtitle") or "").strip()[:500],
+            "north_star": ns,
+            "subtitle": sub,
+            "focus_areas": focus_areas,
+            "area_resources": area_resources,
+            "lookback": lookback,
             "updated_at": now_iso(),
         }
         self._col("year_visions").document(str(yr)).set(doc)
@@ -2796,13 +2964,13 @@ class FirestoreBackend(storage_backend.StorageBackend):
             "period_key": p_key,
             "scores": clean_scores,
             "wins": str(payload["wins"])[:2000] if "wins" in payload else (cur_obj["wins"] if cur_obj else ""),
-            "improvements": str(payload["improvements"])[:2000] if "improvements" in payload else (cur_obj["improvements"] if cur_obj else ""),
+            "improvements": str(payload["improvements"])[:20000] if "improvements" in payload else (cur_obj["improvements"] if cur_obj else ""),
             "lessons": str(payload["lessons"])[:2000] if "lessons" in payload else (cur_obj["lessons"] if cur_obj else ""),
             "action_items": clean_actions,
             "highlights_md": str(payload["highlights_md"])[:40000] if "highlights_md" in payload else (cur_obj["highlights_md"] if cur_obj else ""),
             "lessons_md": str(payload["lessons_md"])[:20000] if "lessons_md" in payload else (cur_obj["lessons_md"] if cur_obj else ""),
             "prev_focus_review": payload["prev_focus_review"] if isinstance(payload.get("prev_focus_review"), list) else (cur_obj["prev_focus_review"] if cur_obj else []),
-            "next_focus": payload["next_focus"] if isinstance(payload.get("next_focus"), list) else (cur_obj["next_focus"] if cur_obj else []),
+            "next_focus": reviews_service._sanitize_focus_list(payload["next_focus"]) if "next_focus" in payload else (cur_obj["next_focus"] if cur_obj else []),
             "use_custom_scores": bool(payload["use_custom_scores"]) if "use_custom_scores" in payload else (cur_obj["use_custom_scores"] if cur_obj else True),
             "ai_draft": payload["ai_draft"] if isinstance(payload.get("ai_draft"), dict) else (cur_obj["ai_draft"] if cur_obj else None),
             "created_at": cur_obj["created_at"] if cur_obj and cur_obj["created_at"] else ts,

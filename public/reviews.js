@@ -170,8 +170,8 @@
     const lang = D().isEn() ? "en" : "vi";
     return defaults.map((def) => ({
       id: def.id,
-      label: String(overrides[def.id] || def[lang] || def.vi),
-      defaultLabel: String(def[lang] || def.vi),
+      label: String(overrides[def.id] || def[lang] || def.en),
+      defaultLabel: String(def[lang] || def.en),
       hidden: hidden.has(def.id)
     }));
   }
@@ -509,6 +509,29 @@
   // -------------------------------------------------------------------------
   // Effective Score Helpers for Wheel of Life (Rollup vs Custom Override)
   // -------------------------------------------------------------------------
+  const CAL_SVG = `<svg class="meta-svg-ic" viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`;
+  const EN_SHORT_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+  function formatDurationShort(mins) {
+    const m = Math.round(Number(mins) || 0);
+    if (m <= 0) return "";
+    const en = D().isEn();
+    if (m >= 60 && m % 60 === 0) return `${m / 60}${en ? "h" : "g"}`;
+    if (m > 60) return `${Math.floor(m / 60)}${en ? "h" : "g"}${m % 60}${en ? "m" : "p"}`;
+    return `${m}${en ? "m" : "p"}`;
+  }
+
+  function hasRealScoreForArea(bundle, areaId) {
+    const rev = bundle.review || {};
+    const autoRoll = bundle.auto_rollup_scores || {};
+    const useCustom = bundle.period_type === "week" || Boolean(rev.use_custom_scores);
+    if (useCustom && rev.scores && rev.scores[areaId] && rev.scores[areaId].score != null) return true;
+    if (!useCustom && autoRoll[areaId] && autoRoll[areaId].score != null) return true;
+    if (rev.scores && rev.scores[areaId] && rev.scores[areaId].score != null) return true;
+    if (autoRoll[areaId] && autoRoll[areaId].score != null) return true;
+    return false;
+  }
+
   function getEffectiveScoreForArea(bundle, areaId) {
     const rev = bundle.review || {};
     const autoRoll = bundle.auto_rollup_scores || {};
@@ -596,7 +619,12 @@
 
     const labels = series.map((pt, idx) => {
       const x = (series.length > 1 ? padX + idx * stepX : w / 2).toFixed(1);
-      return `<text x="${x}" y="${h - 4}" text-anchor="middle" class="wheel-trend-axis">${esc(pt.label)}</text>`;
+      let lbl = pt.label || "";
+      if (pt.period_type === "month" && /^\d{4}-\d{2}$/.test(String(pt.period_key || ""))) {
+        const mo = Number(String(pt.period_key).slice(5, 7));
+        if (mo >= 1 && mo <= 12) lbl = s.isEn() ? EN_SHORT_MONTHS[mo - 1] : `T${mo}`;
+      }
+      return `<text x="${x}" y="${h - 4}" text-anchor="middle" class="wheel-trend-axis">${esc(lbl)}</text>`;
     }).join("");
 
     const dots = validPts.map((p) => `
@@ -666,9 +694,10 @@
     }
 
     const NS = "http://www.w3.org/2000/svg";
-    const size = 380, cx = 190, cy = 190, maxR = 118, n = axes.length;
+    const vbX = -56, vbY = -10, vbW = 492, vbH = 402;
+    const cx = 190, cy = 190, maxR = 112, n = axes.length;
     const svg = document.createElementNS(NS, "svg");
-    svg.setAttribute("viewBox", `0 0 ${size} ${size}`);
+    svg.setAttribute("viewBox", `${vbX} ${vbY} ${vbW} ${vbH}`);
     svg.setAttribute("class", "wheel-svg");
 
     const ang = (i) => -Math.PI / 2 + (i * 2 * Math.PI) / n;
@@ -753,7 +782,7 @@
       const badge = listHost.querySelector(`[data-wdelta="${i}"]`);
       if (!badge) return;
       const pv = prevScores[axes[i].id];
-      if (pv == null) {
+      if (pv == null || !hasRealScoreForArea(bundle, axes[i].id)) {
         badge.textContent = "";
         badge.className = "wheel-delta-badge";
         return;
@@ -788,8 +817,8 @@
     const scoreFromEvt = (e, i) => {
       const r = svg.getBoundingClientRect();
       if (!r.width) return axes[i].score;
-      const sx = ((e.clientX - r.left) / r.width) * size;
-      const sy = ((e.clientY - r.top) / r.height) * size;
+      const sx = vbX + ((e.clientX - r.left) / r.width) * vbW;
+      const sy = vbY + ((e.clientY - r.top) / r.height) * vbH;
       const proj = (sx - cx) * Math.cos(ang(i)) + (sy - cy) * Math.sin(ang(i));
       return Math.max(1, Math.min(10, Math.round((proj / maxR) * 10)));
     };
@@ -825,22 +854,44 @@
       dots.push(c);
       svg.appendChild(c);
 
-      const a = ang(i), lr = maxR + 25;
+      const a = ang(i), lr = maxR + 22;
       const lx = cx + lr * Math.cos(a);
       const ly = cy + lr * Math.sin(a);
       const anc = Math.abs(Math.cos(a)) < 0.22 ? "middle" : (Math.cos(a) > 0 ? "start" : "end");
 
+      const fullLbl = `${ax.isFocus ? "★ " : ""}${ax.icon} ${ax.name.split(" / ")[0]}`;
+      let lines = [fullLbl];
+      if (fullLbl.length > 18) {
+        const mid = Math.floor(fullLbl.length / 2);
+        const spBefore = fullLbl.lastIndexOf(" ", mid + 3);
+        const spAfter = fullLbl.indexOf(" ", Math.max(4, mid - 3));
+        const splitAt = (spBefore > 4) ? spBefore : (spAfter > 4 ? spAfter : -1);
+        if (splitAt > 0) {
+          lines = [fullLbl.slice(0, splitAt).trim(), fullLbl.slice(splitAt + 1).trim()];
+        }
+      }
+
       const lbl = document.createElementNS(NS, "text");
       lbl.setAttribute("x", lx.toFixed(1));
-      lbl.setAttribute("y", (ly - 2).toFixed(1));
+      lbl.setAttribute("y", (ly - (lines.length > 1 ? 8 : 2)).toFixed(1));
       lbl.setAttribute("text-anchor", anc);
       lbl.setAttribute("class", "wheel-axis-label" + (ax.isFocus ? " is-focus-axis" : ""));
-      lbl.textContent = `${ax.isFocus ? "★ " : ""}${ax.icon} ${ax.name.split(" / ")[0]}`;
+      if (lines.length === 1) {
+        lbl.textContent = lines[0];
+      } else {
+        lines.forEach((lnTxt, li) => {
+          const ts = document.createElementNS(NS, "tspan");
+          ts.setAttribute("x", lx.toFixed(1));
+          if (li > 0) ts.setAttribute("dy", "12.5");
+          ts.textContent = lnTxt;
+          lbl.appendChild(ts);
+        });
+      }
       svg.appendChild(lbl);
 
       const sl = document.createElementNS(NS, "text");
       sl.setAttribute("x", lx.toFixed(1));
-      sl.setAttribute("y", (ly + 11).toFixed(1));
+      sl.setAttribute("y", (ly + (lines.length > 1 ? 17 : 11)).toFixed(1));
       sl.setAttribute("text-anchor", anc);
       sl.setAttribute("class", "wheel-axis-score");
       sl.style.fill = ax.colorHex;
@@ -1054,18 +1105,20 @@
     const goalRowsHtml = displayGoals.slice(0, 6).map((g) => {
       const sgs = g.sub_goals || [];
       const done = sgs.filter((x) => x.completed).length;
-      const pct = sgs.length ? Math.round((done / sgs.length) * 100) : (g.status === "completed" ? 100 : 0);
+      const pct = g.status === "completed" ? 100 : (sgs.length ? Math.round((done / sgs.length) * 100) : 0);
       const aObj = areas.find((a) => a.id === g.area);
       return `
         <div class="compass-goal-row">
-          <div class="compass-goal-main">
-            <span class="compass-goal-icon">${esc(g.icon || "🎯")}</span>
-            <span class="compass-goal-title">${esc(g.title)}</span>
-            ${aObj ? `<span class="compass-goal-area">${esc(aObj.icon)} ${esc(s.getAreaLabel(aObj))}</span>` : ""}
+          <div class="compass-goal-line1">
+            <div class="compass-goal-main">
+              <span class="compass-goal-icon">${esc(g.icon || "🎯")}</span>
+              <span class="compass-goal-title">${esc(g.title)}</span>
+            </div>
+            <strong class="compass-goal-pct">${g.status === "completed" ? "✓ 100%" : `${pct}%`}</strong>
           </div>
-          <div class="compass-goal-prog">
+          <div class="compass-goal-line2">
+            ${aObj ? `<span class="compass-goal-area">${esc(aObj.icon)} ${esc(s.getAreaLabel(aObj))}</span>` : `<span class="compass-goal-area"></span>`}
             <div class="compass-prog-track"><div class="compass-prog-fill" style="width:${pct}%"></div></div>
-            <strong>${pct}%</strong>
           </div>
         </div>
       `;
@@ -1075,10 +1128,14 @@
       const tag = sg.horizon_type === "month" && sg.horizon_month
         ? (s.isEn() ? `M${sg.horizon_month}` : `Th${sg.horizon_month}`)
         : (sg.horizon_quarter ? `Q${sg.horizon_quarter}` : "");
+      const titleLow = String(sg.title || "").trim().toLowerCase();
+      const tagLow = tag.toLowerCase();
+      const hasDupTag = Boolean(tag && (titleLow.startsWith(`${tagLow}:`) || titleLow.startsWith(`${tagLow} `) || titleLow.startsWith(`${tagLow}-`)));
+      const metaPrefix = tag && !hasDupTag ? `${esc(tag)} · ` : "";
       return `
         <div class="compass-ms-row ${sg.completed ? "is-done" : ""}">
-          <span>${sg.completed ? "✓" : "○"} ${esc(sg.title)}</span>
-          <span class="compass-ms-meta">${tag ? `${esc(tag)} · ` : ""}${esc(goal.icon || "🎯")} ${esc(goal.title)}</span>
+          <span class="compass-ms-title">${sg.completed ? "✓" : "○"} ${esc(sg.title)}</span>
+          <span class="compass-ms-meta">${metaPrefix}${esc(goal.icon || "🎯")} ${esc(goal.title)}</span>
         </div>
       `;
     }).join("");
@@ -1125,12 +1182,14 @@
     nav.innerHTML = `
       <button type="button" role="tab" aria-selected="${rState.weeklyStep === "review"}" class="weekly-step-btn ${rState.weeklyStep === "review" ? "active" : ""}" data-wstep="review">
         <span class="weekly-step-num">1</span>
-        <span class="weekly-step-txt">${esc(T("revWeeklyStep1", `Nhìn lại Tuần (${periodKey})`, `Weekly Review (${periodKey})`, periodKey))}</span>
+        <span class="weekly-step-txt weekly-step-txt-full">${esc(T("revWeeklyStep1", `Nhìn lại Tuần (${periodKey})`, `Weekly Review (${periodKey})`, periodKey))}</span>
+        <span class="weekly-step-txt weekly-step-txt-short">${esc(s.L("Nhìn lại", "Reflect"))}</span>
       </button>
       <button type="button" role="tab" aria-selected="${rState.weeklyStep === "plan"}" class="weekly-step-btn ${rState.weeklyStep === "plan" ? "active" : ""}" data-wstep="plan">
         <span class="weekly-step-num">2</span>
-        <span class="weekly-step-txt">${esc(T("revWeeklyStep2", `Lên Kế hoạch trên Lịch (${bundle.next_key})`, `Plan on Calendar (${bundle.next_key})`, bundle.next_key))}</span>
-        <span class="weekly-step-badge ${mwCount >= 3 ? "is-full" : ""}">${mwCount}/3 Must-Win</span>
+        <span class="weekly-step-txt weekly-step-txt-full">${esc(T("revWeeklyStep2", `Lên Kế hoạch trên Lịch (${bundle.next_key})`, `Plan on Calendar (${bundle.next_key})`, bundle.next_key))}</span>
+        <span class="weekly-step-txt weekly-step-txt-short">${esc(s.L("Lên lịch", "Plan"))}</span>
+        <span class="weekly-step-badge ${mwCount >= 3 ? "is-full" : ""}">${mwCount}/3</span>
       </button>
     `;
     nav.querySelectorAll("[data-wstep]").forEach((btn) => {
@@ -1310,7 +1369,7 @@
       const durTxt = s.isEn() ? `${dur}m` : `${dur}p`;
       return `
         <span class="wp-sched-chip">
-          <span>📅 ${esc(formatShortDayLabel(d))} ${esc(tk.scheduled_time)} · ${durTxt}</span>
+          <span>${CAL_SVG} ${esc(formatShortDayLabel(d))} ${esc(tk.scheduled_time)} · ${durTxt}</span>
           <button type="button" class="wp-unsched-btn" data-wp-unsched="${esc(tk.id)}" title="${esc(s.L("Tháo khỏi lưới giờ", "Remove from time-grid"))}">×</button>
         </span>
       `;
@@ -1325,6 +1384,36 @@
       if (a) return `<span class="wp-meta-pill">${esc(a.icon)} ${esc(s.getAreaLabel(a))}</span>`;
       return "";
     };
+
+    // Early-period 1-tap "Jump to recently ended period" banner (Month / Quarter / Year)
+    if (!rev.exists && bundle.prev_key && (periodType === "month" || periodType === "quarter" || periodType === "year")) {
+      const todayIso = String(s.TODAY || "");
+      const tYr = Number(todayIso.slice(0, 4)) || 0;
+      const tMo = Number(todayIso.slice(5, 7)) || 0;
+      const tDay = Number(todayIso.slice(8, 10)) || 0;
+      const curMoKey = todayIso.slice(0, 7);
+      const curQKey = `${tYr}-Q${Math.ceil(tMo / 3)}`;
+      const isEarlyWindow =
+        (periodType === "month" && periodKey === curMoKey && tDay <= 10) ||
+        (periodType === "quarter" && periodKey === curQKey && ((tMo - 1) % 3 === 0) && tDay <= 15) ||
+        (periodType === "year" && periodKey === String(tYr) && tMo === 1);
+      if (isEarlyWindow) {
+        const prevHdr = formatPeriodHeaderInfo(periodType, bundle.prev_key);
+        const prevLabel = prevHdr?.title || bundle.prev_key;
+        const recentBanner = document.createElement("div");
+        recentBanner.className = "rev-recent-ended-banner";
+        recentBanner.innerHTML = `
+          <span>⏪ ${esc(s.L("Kỳ vừa khép lại:", "Recently ended:"))} <strong>${esc(prevLabel)}</strong></span>
+          <button type="button" class="rev-recent-ended-btn" id="btn-rev-jump-recent">${esc(s.L("Mở tổng kết →", "Review now →"))}</button>
+        `;
+        root.appendChild(recentBanner);
+        recentBanner.querySelector("#btn-rev-jump-recent")?.addEventListener("click", async () => {
+          await flushReviewSave();
+          s.state.reviewCursors[periodType] = bundle.prev_key;
+          await s.loadAndRenderReflectionMode();
+        });
+      }
+    }
 
     const split = document.createElement("div");
     split.className = "weekly-plan-split";
@@ -1429,7 +1518,7 @@
                       ${renderGoalAreaPill(it, tk)}
                       ${isSched
                         ? formatScheduleChip(tk)
-                        : (tk ? `<span class="wp-drag-hint">⇢ ${esc(T("wpDragPrimeHint", "Kéo vào khung giờ ưu tiên", "Drag into prime time slot"))}</span>` : "")}
+                        : (tk ? `<button type="button" class="wp-touch-sched-btn" data-wp-touch-sched="${esc(tk.id)}">${CAL_SVG} ${esc(s.L("Chọn ngày/giờ", "Schedule"))}</button><span class="wp-drag-hint">⇢ ${esc(T("wpDragPrimeHint", "Kéo vào khung giờ ưu tiên", "Drag into prime time slot"))}</span>` : "")}
                     </div>
                   </div>
                 `;
@@ -1472,7 +1561,7 @@
                     </div>
                     <div class="wp-card-meta">
                       ${renderGoalAreaPill(it, tk)}
-                      ${tk ? `<span class="wp-drag-hint">⇢ ${esc(s.L("Kéo vào khung giờ trống", "Drag to open slot"))}</span>` : ""}
+                      ${tk ? `<button type="button" class="wp-touch-sched-btn" data-wp-touch-sched="${esc(tk.id)}">${CAL_SVG} ${esc(s.L("Chọn ngày/giờ", "Schedule"))}</button><span class="wp-drag-hint">⇢ ${esc(s.L("Kéo vào khung giờ trống", "Drag to open slot"))}</span>` : ""}
                     </div>
                   </div>
                 `;
@@ -1481,7 +1570,7 @@
 
         ${maintScheduled.length ? `
           <details class="wp-sub-disclosure">
-            <summary>📅 ${esc(s.L(`Đã xếp giờ trên lịch (${maintScheduled.length})`, `Scheduled on grid (${maintScheduled.length})`))}</summary>
+            <summary>${CAL_SVG} ${esc(s.L(`Đã xếp giờ trên lịch (${maintScheduled.length})`, `Scheduled on grid (${maintScheduled.length})`))}</summary>
             <div class="wp-card-list" style="margin-top:6px">
               ${maintScheduled.map((entry) => {
                 const tk = entry.task;
@@ -1534,8 +1623,10 @@
     `;
 
     // ---------------- RIGHT COLUMN: Capacity Bar + 7-Day Time-Grid ----------------
+    const isMobilePlan = window.innerWidth <= 768;
+    const showPlanGrid = !isMobilePlan || Boolean(rState.mobilePlanGridOpen);
     const calCol = document.createElement("section");
-    calCol.className = "weekly-plan-cal-col";
+    calCol.className = "weekly-plan-cal-col" + (showPlanGrid ? " is-grid-open" : " is-grid-collapsed");
     calCol.innerHTML = `
       <div class="weekly-capacity-bar ${capTone}">
         <div class="wp-cap-top">
@@ -1556,7 +1647,12 @@
           <span class="wp-cap-buffer-mark" title="${esc(s.L("Ngưỡng ~70% (chừa 30% khoảng thở)", "~70% threshold (30% buffer)"))}"></span>
         </div>
       </div>
-      <div class="wp-timegrid-host" id="wp-timegrid-host"></div>
+      <button type="button" class="wp-mobile-grid-toggle" id="btn-wp-toggle-grid" aria-expanded="${showPlanGrid ? "true" : "false"}">
+        <span>${s.SVGS.reviewWeek}</span>
+        <span>${esc(showPlanGrid ? T("mobileWpHideGrid", "Thu gọn lưới lịch 7 ngày", "Hide 7-day calendar grid") : T("mobileWpShowGrid", "Xem lưới lịch 7 ngày", "Show 7-day calendar grid"))}</span>
+        <span class="wp-mobile-grid-chev">${s.SVGS.chevronDown}</span>
+      </button>
+      <div class="wp-timegrid-host ${showPlanGrid ? "" : "hidden"}" id="wp-timegrid-host"></div>
     `;
 
     split.append(tray, calCol);
@@ -1823,6 +1919,51 @@
       });
     });
 
+    // Touch-friendly quick Date + Time schedule popover for Must-Win / Maintenance cards
+    tray.querySelectorAll("[data-wp-touch-sched]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const tid = btn.dataset.wpTouchSched;
+        const tk = taskById.get(tid);
+        if (!tk) return;
+        const weekDays = Array.from({ length: 7 }, (_, i) => addDaysIsoLocal(nextStart, i));
+        const defDate = (tk.start_date && tk.start_date >= nextStart && tk.start_date <= nextEnd) ? tk.start_date : nextStart;
+        const defTime = tk.scheduled_time || "09:00";
+        const pop = document.createElement("div");
+        pop.style.cssText = "display:flex;flex-direction:column;gap:8px;min-width:210px";
+        pop.innerHTML = `
+          <div style="font-size:12px;font-weight:700;color:var(--text-primary)">${CAL_SVG} ${esc(s.L("Đặt lịch tuần tới", "Schedule next week"))}</div>
+          <div style="display:flex;flex-wrap:wrap;gap:4px">
+            ${weekDays.map((wd) => `<button type="button" class="diary-btn ${wd === defDate ? "primary" : ""}" data-qs-day="${wd}" style="padding:3px 7px;font-size:11.5px">${esc(formatShortDayLabel(wd))}</button>`).join("")}
+          </div>
+          <div style="display:flex;align-items:center;gap:6px">
+            <input type="time" class="goal-text-input" data-qs-time value="${esc(defTime)}" style="flex:1;padding:5px 8px;font-size:12.5px" />
+            <button type="button" class="diary-btn primary" data-qs-save style="padding:5px 11px;font-size:12px">${esc(s.L("Lưu", "Save"))}</button>
+          </div>
+        `;
+        let pickedDay = defDate;
+        pop.querySelectorAll("[data-qs-day]").forEach((dBtn) => {
+          dBtn.addEventListener("click", () => {
+            pickedDay = dBtn.dataset.qsDay;
+            pop.querySelectorAll("[data-qs-day]").forEach((b) => b.classList.toggle("primary", b === dBtn));
+          });
+        });
+        pop.querySelector("[data-qs-save]").addEventListener("click", async () => {
+          const tm = pop.querySelector("[data-qs-time]").value || "09:00";
+          s.closePortal();
+          await br?.updateTask?.(tid, {
+            start_date: pickedDay,
+            end_date: pickedDay,
+            due_date: pickedDay,
+            scheduled_time: tm,
+            duration_minutes: tk.duration_minutes || 60
+          });
+          rerenderPlan();
+        });
+        s.openPortal(btn, pop);
+      });
+    });
+
     // Unschedule from grid (scheduled_time: null)
     tray.querySelectorAll("[data-wp-unsched]").forEach((btn) => {
       btn.addEventListener("click", async (e) => {
@@ -1947,16 +2088,47 @@
       });
     });
 
-    // Mount live 7-day Time-Grid for nextStart..nextEnd
-    const gridHost = calCol.querySelector("#wp-timegrid-host");
-    if (gridHost && br?.mountWeeklyPlanTimeGrid) {
-      br.mountWeeklyPlanTimeGrid(gridHost, {
-        weekStartIso: nextStart,
-        mustWinTaskIds,
-        onAfterMutate: () => {
-          rerenderPlan();
+    // Mobile collapsible 7-day Time-Grid toggle
+    const mountGridNow = () => {
+      const gridHost = calCol.querySelector("#wp-timegrid-host");
+      if (gridHost && br?.mountWeeklyPlanTimeGrid) {
+        br.mountWeeklyPlanTimeGrid(gridHost, {
+          weekStartIso: nextStart,
+          mustWinTaskIds,
+          onAfterMutate: () => {
+            rerenderPlan();
+          }
+        });
+      }
+    };
+
+    const toggleGridBtn = calCol.querySelector("#btn-wp-toggle-grid");
+    if (toggleGridBtn) {
+      toggleGridBtn.addEventListener("click", () => {
+        rState.mobilePlanGridOpen = !rState.mobilePlanGridOpen;
+        const gridHost = calCol.querySelector("#wp-timegrid-host");
+        const isOpen = Boolean(rState.mobilePlanGridOpen);
+        calCol.classList.toggle("is-grid-open", isOpen);
+        calCol.classList.toggle("is-grid-collapsed", !isOpen);
+        toggleGridBtn.setAttribute("aria-expanded", String(isOpen));
+        const lblSpan = toggleGridBtn.querySelector("span:nth-child(2)");
+        if (lblSpan) {
+          lblSpan.textContent = isOpen
+            ? T("mobileWpHideGrid", "Thu gọn lưới lịch 7 ngày", "Hide 7-day calendar grid")
+            : T("mobileWpShowGrid", "Xem lưới lịch 7 ngày", "Show 7-day calendar grid");
+        }
+        if (gridHost) {
+          gridHost.classList.toggle("hidden", !isOpen);
+          if (isOpen && !gridHost.childElementCount) {
+            mountGridNow();
+          }
         }
       });
+    }
+
+    // Mount live 7-day Time-Grid immediately on Desktop (or when expanded on Mobile)
+    if (showPlanGrid) {
+      mountGridNow();
     }
   }
 
@@ -2057,7 +2229,16 @@
     const focusAreaIds = compassVision.focus_areas || [];
     const wheelSummaryText = computeWheelSummaryLabel(bundle, areas, focusAreaIds);
     const ex = bundle.execution_summary || {};
-    const ms = bundle.mood_summary || { yellow: 0, green: 0, red: 0, blue: 0, total: 0 };
+    const rawMs = bundle.mood_summary || {};
+    const qSrc = rawMs.quadrant_counts || rawMs;
+    const ms = {
+      yellow: Number(rawMs.yellow ?? qSrc.yellow ?? 0) || 0,
+      green: Number(rawMs.green ?? qSrc.green ?? 0) || 0,
+      red: Number(rawMs.red ?? qSrc.red ?? 0) || 0,
+      blue: Number(rawMs.blue ?? qSrc.blue ?? 0) || 0,
+      total: Number(rawMs.total ?? 0) || 0
+    };
+    if (!ms.total) ms.total = ms.yellow + ms.green + ms.red + ms.blue;
     const hdrInfo = formatPeriodHeaderInfo(periodType, periodKey);
 
     // Quick Reset Banner (Weekly Nhịp 1 when previous week was empty & current week unsaved)
@@ -2097,6 +2278,36 @@
         rState.dismissedQuickResetKeys.add(periodKey);
         qrBanner.remove();
       });
+    }
+
+    // Early-period 1-tap "Jump to recently ended period" banner (Month / Quarter / Year)
+    if (!rev.exists && bundle.prev_key && (periodType === "month" || periodType === "quarter" || periodType === "year")) {
+      const todayIso = String(s.TODAY || "");
+      const tYr = Number(todayIso.slice(0, 4)) || 0;
+      const tMo = Number(todayIso.slice(5, 7)) || 0;
+      const tDay = Number(todayIso.slice(8, 10)) || 0;
+      const curMoKey = todayIso.slice(0, 7);
+      const curQKey = `${tYr}-Q${Math.ceil(tMo / 3)}`;
+      const isEarlyWindow =
+        (periodType === "month" && periodKey === curMoKey && tDay <= 10) ||
+        (periodType === "quarter" && periodKey === curQKey && ((tMo - 1) % 3 === 0) && tDay <= 15) ||
+        (periodType === "year" && periodKey === String(tYr) && tMo === 1);
+      if (isEarlyWindow) {
+        const prevHdr = formatPeriodHeaderInfo(periodType, bundle.prev_key);
+        const prevLabel = prevHdr?.title || bundle.prev_key;
+        const recentBanner = document.createElement("div");
+        recentBanner.className = "rev-recent-ended-banner";
+        recentBanner.innerHTML = `
+          <span>⏪ ${esc(s.L("Kỳ vừa khép lại:", "Recently ended:"))} <strong>${esc(prevLabel)}</strong></span>
+          <button type="button" class="rev-recent-ended-btn" id="btn-rev-jump-recent">${esc(s.L("Mở tổng kết →", "Review now →"))}</button>
+        `;
+        root.appendChild(recentBanner);
+        recentBanner.querySelector("#btn-rev-jump-recent")?.addEventListener("click", async () => {
+          await flushReviewSave();
+          s.state.reviewCursors[periodType] = bundle.prev_key;
+          await s.loadAndRenderReflectionMode();
+        });
+      }
     }
 
     const split = document.createElement("div");
@@ -2167,7 +2378,13 @@
         </summary>
         <div class="exec-summary-body">
           ${(ex.completed_tasks || []).length
-            ? ex.completed_tasks.slice(0, 20).map((tk) => `<div>✓ <strong>${esc(tk.title)}</strong>${tk.duration_minutes ? ` · ${tk.duration_minutes}p` : ""}</div>`).join("")
+            ? ex.completed_tasks.slice(0, 20).map((tk) => {
+                const durStr = formatDurationShort(tk.duration_minutes);
+                const rawDt = String(tk.completed_at || tk.date || "").slice(0, 10);
+                const dtStr = /^\d{4}-\d{2}-\d{2}$/.test(rawDt) ? `${rawDt.slice(8, 10)}/${rawDt.slice(5, 7)}/${rawDt.slice(0, 4)}` : "";
+                const metaParts = [dtStr, durStr].filter(Boolean).join(" · ");
+                return `<div>✓ <strong>${esc(tk.title)}</strong>${metaParts ? ` <span style="color:var(--text-muted)">· ${esc(metaParts)}</span>` : ""}</div>`;
+              }).join("")
             : `<div>${esc(s.L("Chưa có công việc hoàn thành trong kỳ.", "No completed tasks in this period."))}</div>`}
           ${(ex.goals_progress || []).length
             ? `<div style="margin-top:6px;padding-top:6px;border-top:1px dashed var(--border-subtle);display:flex;flex-direction:column;gap:4px">
@@ -2213,25 +2430,27 @@
             : `<div class="yr-goals-list">
                 ${curYrGoals.map((g) => {
                   const gArea = areas.find((a) => a.id === (g.area || g.area_id));
-                  const pullTxt = `${g.icon || "🎯"} ${g.title} (${g.progress_pct}%)${g.why ? ` — ${g.why}` : ""}`;
+                  const isDoneGoal = g.status === "completed";
+                  const pctDisplay = isDoneGoal ? 100 : (g.progress_pct ?? 0);
+                  const pullTxt = `${g.icon || "🎯"} ${g.title} (${pctDisplay}%)${g.why ? ` — ${g.why}` : ""}`;
                   return `
                     <div class="yr-goal-row-card">
                       ${revGoalThumbHtml(g, 44, areas)}
                       <div class="yr-goal-row-info">
-                        <div class="yr-goal-row-top">
-                          <strong class="yr-goal-row-title">${esc(g.title)}</strong>
-                          ${gArea ? `<span class="note-meta-pill">${esc(gArea.icon)} ${esc(s.getAreaLabel(gArea))}</span>` : ""}
-                          <span class="yr-goal-pct-pill">${g.progress_pct}%</span>
-                        </div>
+                        <strong class="yr-goal-row-title">${esc(g.title)}</strong>
+                        ${gArea ? `<div class="yr-goal-row-meta"><span class="note-meta-pill">${esc(gArea.icon)} ${esc(s.getAreaLabel(gArea))}</span></div>` : ""}
                         ${g.why ? `<div class="yr-goal-row-why">${esc(g.why)}</div>` : ""}
                       </div>
-                      <button type="button" class="material-pull-btn" data-pull-target="highlights" data-pull-txt="${esc(pullTxt)}">→ ${esc(s.L("Pull", "Pull"))}</button>
+                      <div class="yr-goal-row-right">
+                        <span class="yr-goal-pct-pill ${isDoneGoal ? "is-done" : ""}">${isDoneGoal ? esc(s.L("✓ Hoàn thành", "✓ Completed")) : `${pctDisplay}%`}</span>
+                        <button type="button" class="material-pull-btn" data-pull-target="highlights" data-pull-txt="${esc(pullTxt)}">→ ${esc(s.L("Pull", "Pull"))}</button>
+                      </div>
                     </div>
                   `;
                 }).join("")}
               </div>`}
         </div>
-        <div class="yr-sub-head" style="margin-bottom:8px">📅 ${esc(s.L("QUARTERLY REVIEWS", "QUARTERLY REVIEWS"))}</div>
+        <div class="yr-sub-head" style="margin-bottom:8px">${CAL_SVG} ${esc(s.L("QUARTERLY REVIEWS", "QUARTERLY REVIEWS"))}</div>
       `;
     }
     cards.forEach((c) => {
@@ -2503,7 +2722,7 @@
       ${periodType === "week" ? `
         <div class="weekly-next-step-cta">
           <div class="weekly-next-cta-info">
-            <strong>🗓️ ${esc(T("revWeeklyNextCtaTitle", `Sẵn sàng khóa lịch tuần tới (${bundle.next_key})?`, `Ready to time-block next week (${bundle.next_key})?`, bundle.next_key))}</strong>
+            <strong>${CAL_SVG} ${esc(T("revWeeklyNextCtaTitle", `Sẵn sàng khóa lịch tuần tới (${bundle.next_key})?`, `Ready to time-block next week (${bundle.next_key})?`, bundle.next_key))}</strong>
             <span>${esc(
               mwCount > 0
                 ? s.L(`Đã chọn ${mwCount}/3 Must-Win · Sang Nhịp 2 để kéo-thả trực tiếp lên lưới lịch 7 ngày.`, `${mwCount}/3 Must-Wins picked · Switch to Phase 2 to drag onto the 7-day calendar.`)
@@ -2551,32 +2770,47 @@
               </div>
 
               <div class="yr-seed-goals-wrap">
-                <div class="yr-seed-goals-top">
-                  <span class="yr-seed-ns-lbl">${s.SVGS.target} ${esc(s.L(`${nextYr} Vision Goals`, `${nextYr} Vision Goals`))} (${nyg.filter((g) => g.status !== "deferred").length})</span>
-                  <button type="button" class="diary-btn tonal" id="btn-yr-seed-add-goal" style="padding:4px 11px;font-size:12px">+ ${esc(s.L(`Thêm Vision Goal (${nextYr})`, `Add Vision Goal (${nextYr})`))}</button>
-                </div>
-                <div class="yr-seed-goals-list">
-                  ${nyg.length === 0
-                    ? `<div class="yr-goals-empty">${esc(s.L(`Chưa gieo mục tiêu nào cho năm ${nextYr}. Bấm "+ Thêm Vision Goal" để bắt đầu.`, `No vision goals seeded for ${nextYr} yet. Click "+ Add Vision Goal" to start.`))}</div>`
-                    : nyg.map((g) => {
-                        const areaObj = areas.find((a) => a.id === (g.area || g.area_id));
-                        const sgTxt = (g.sub_goals_summary || []).slice(0, 2).join(" · ");
-                        const isDef = g.status === "deferred";
-                        return `
-                          <button type="button" class="yr-seed-goal-row ${isDef ? "is-deferred" : ""}" data-seed-edit-goal="${esc(g.id)}">
-                            ${revGoalThumbHtml(g, 36, areas)}
-                            <div class="yr-seed-goal-info">
-                              <div class="yr-seed-goal-title-row">
-                                <strong>${esc(g.title)}</strong>
-                                ${isDef ? `<span class="note-meta-pill is-deferred-pill">${s.SVGS.sprout} ${esc(s.L("Để dành mùa sau", "Next season"))}</span>` : ""}
-                                ${areaObj ? `<span class="note-meta-pill">${esc(areaObj.icon)} ${esc(s.getAreaLabel(areaObj))}</span>` : ""}
-                              </div>
-                              ${sgTxt ? `<div class="yr-seed-goal-sub">${esc(sgTxt)}</div>` : (g.why ? `<div class="yr-seed-goal-sub" style="font-style:italic">${esc(g.why)}</div>` : "")}
-                            </div>
-                          </button>
-                        `;
-                      }).join("")}
-                </div>
+                ${(() => {
+                  const activeNyg = nyg.filter((g) => g.status !== "deferred");
+                  const deferredNyg = nyg.filter((g) => g.status === "deferred");
+                  const renderSeedGoalRow = (g) => {
+                    const areaObj = areas.find((a) => a.id === (g.area || g.area_id));
+                    const sgTxt = (g.sub_goals_summary || []).slice(0, 2).join(" · ");
+                    const isDef = g.status === "deferred";
+                    return `
+                      <button type="button" class="yr-seed-goal-row ${isDef ? "is-deferred" : ""}" data-seed-edit-goal="${esc(g.id)}">
+                        ${revGoalThumbHtml(g, 36, areas)}
+                        <div class="yr-seed-goal-info">
+                          <div class="yr-seed-goal-title-row">
+                            <strong>${esc(g.title)}</strong>
+                            ${isDef ? `<span class="note-meta-pill is-deferred-pill">${s.SVGS.sprout} ${esc(s.L("Để dành mùa sau", "Next season"))}</span>` : ""}
+                            ${areaObj ? `<span class="note-meta-pill">${esc(areaObj.icon)} ${esc(s.getAreaLabel(areaObj))}</span>` : ""}
+                          </div>
+                          ${sgTxt ? `<div class="yr-seed-goal-sub">${esc(sgTxt)}</div>` : (g.why ? `<div class="yr-seed-goal-sub" style="font-style:italic">${esc(g.why)}</div>` : "")}
+                        </div>
+                      </button>
+                    `;
+                  };
+                  return `
+                    <div class="yr-seed-goals-top">
+                      <span class="yr-seed-ns-lbl">${s.SVGS.target} ${esc(s.L(`${nextYr} Vision Goals`, `${nextYr} Vision Goals`))} (${activeNyg.length}/6)</span>
+                      <button type="button" class="diary-btn tonal" id="btn-yr-seed-add-goal" style="padding:4px 11px;font-size:12px">+ ${esc(s.L(`Thêm Vision Goal (${nextYr})`, `Add Vision Goal (${nextYr})`))}</button>
+                    </div>
+                    <div class="yr-seed-goals-list">
+                      ${activeNyg.length === 0
+                        ? `<div class="yr-goals-empty">${esc(s.L(`Chưa gieo mục tiêu trọng tâm nào cho năm ${nextYr}. Bấm "+ Thêm Vision Goal" để bắt đầu.`, `No active vision goals seeded for ${nextYr} yet. Click "+ Add Vision Goal" to start.`))}</div>`
+                        : activeNyg.map(renderSeedGoalRow).join("")}
+                    </div>
+                    ${deferredNyg.length > 0 ? `
+                      <details class="yr-seed-deferred-details">
+                        <summary>${s.SVGS.sprout} ${esc(s.L(`Để dành mùa sau (${deferredNyg.length})`, `Next season (${deferredNyg.length})`))}</summary>
+                        <div class="yr-seed-deferred-list">
+                          ${deferredNyg.map(renderSeedGoalRow).join("")}
+                        </div>
+                      </details>
+                    ` : ""}
+                  `;
+                })()}
               </div>
             </div>
           </div>

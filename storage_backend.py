@@ -36,7 +36,7 @@ import reviews_service
 ALLOWED_THEMES = {"blue", "purple", "pink", "red", "green", "teal", "orange", "slate"}
 ALLOWED_STATUSES = {"todo", "in_progress", "done"}
 ALLOWED_PRIORITIES = {"none", "low", "medium", "high"}
-ALLOWED_SMART_VIEWS = {"my-day", "important", "planned", "tasks", "weekly-report", "goals"}
+ALLOWED_SMART_VIEWS = {"my-day", "important", "planned", "tasks", "calendar", "projects", "weekly-report", "goals"}
 ALLOWED_VIEW_MODES = {"list", "board", "calendar", "timeline"}
 ALLOWED_SORT_BYS = {"default", "important", "priority", "due_date", "deadline", "title", "created_at"}
 ALLOWED_GROUP_BYS = {"none", "priority", "due_date", "list", "status", "important"}
@@ -74,12 +74,24 @@ def normalize_filter_by(raw: Any) -> dict[str, Any] | None:
     return out or None
 ALLOWED_RECURRENCE_TYPES = {"daily", "weekdays", "weekends", "weekly", "monthly", "monthly_nth", "yearly"}
 ALLOWED_RECURRENCE_BASIS = {"schedule", "completion"}
-ALLOWED_GOAL_STATUSES = {"active", "completed", "archived"}
+ALLOWED_GOAL_STATUSES = {"active", "completed", "archived", "deferred"}
 ALLOWED_GOAL_AREAS = {"career", "health", "finance", "learning", "personal", "creative"}
 ALLOWED_SUBGOAL_KINDS = {"project", "lifestyle"}
 ALLOWED_HORIZON_TYPES = {"year", "quarter", "month"}
 ALLOWED_CADENCE_PERIODS = {"week", "month"}
 ALLOWED_REVIEW_PERIODS = {"week", "month", "quarter", "year"}
+ALLOWED_MIT_RANKS = {1, 2, 3}
+ALLOWED_FOCUS_TIERS = {"must_win", "maintenance"}
+ALLOWED_LOOKBACK_MODES = {"full_year", "mid_year"}
+LOOKBACK_TEXT_KEYS = ("moments", "gratitude", "lessons", "wins", "redo")
+ALLOWED_COACHING_PROMPT_SCOPES = {
+    "life_canvas_lookback",
+    "life_canvas_ahead",
+    "daily_close",
+    "daily_wrapup",
+    "weekly_review",
+    "weekly_plan",
+}
 
 DEFAULT_LIFE_AREAS = [
     ("career", "Sự nghiệp", "💼", "blue"),
@@ -150,6 +162,318 @@ def normalize_scheduled_time(val: Any) -> str | None:
     if not TIME_HHMM_RE.match(s):
         raise StoreError(HTTPStatus.BAD_REQUEST, "scheduled_time must be HH:MM (24h) or null")
     return s
+
+
+def empty_lookback() -> dict[str, Any]:
+    return {
+        "mode": "full_year",
+        "moments": "",
+        "gratitude": "",
+        "lessons": "",
+        "wins": "",
+        "redo": "",
+        "custom_answers": {},
+    }
+
+
+def normalize_focus_areas(raw: Any) -> list[str]:
+    if raw is None or raw == "":
+        return []
+    if isinstance(raw, str):
+        try:
+            raw = json.loads(raw)
+        except json.JSONDecodeError as exc:
+            raise StoreError(HTTPStatus.BAD_REQUEST, "focus_areas must be an array") from exc
+    if not isinstance(raw, list):
+        raise StoreError(HTTPStatus.BAD_REQUEST, "focus_areas must be an array")
+    out: list[str] = []
+    seen: set[str] = set()
+    for item in raw:
+        if item is None or isinstance(item, (dict, list, bool)):
+            continue
+        aid = str(item).strip()[:80]
+        if not aid or aid in seen:
+            continue
+        seen.add(aid)
+        out.append(aid)
+        if len(out) >= 12:
+            break
+    return out
+
+
+def deserialize_focus_areas(raw: Any) -> list[str]:
+    if not raw:
+        return []
+    try:
+        parsed = json.loads(raw) if isinstance(raw, str) else raw
+        return normalize_focus_areas(parsed) if isinstance(parsed, list) else []
+    except Exception:
+        return []
+
+
+def normalize_area_resources(raw: Any) -> dict[str, str]:
+    if raw is None or raw == "":
+        return {}
+    if isinstance(raw, str):
+        try:
+            raw = json.loads(raw)
+        except json.JSONDecodeError as exc:
+            raise StoreError(HTTPStatus.BAD_REQUEST, "area_resources must be an object") from exc
+    if not isinstance(raw, dict):
+        raise StoreError(HTTPStatus.BAD_REQUEST, "area_resources must be an object")
+    out: dict[str, str] = {}
+    for k, v in raw.items():
+        aid = str(k or "").strip()[:80]
+        if not aid or v is None:
+            continue
+        txt = str(v).replace("\r\n", "\n").strip()[:1000]
+        if txt:
+            out[aid] = txt
+        if len(out) >= 32:
+            break
+    return out
+
+
+def deserialize_area_resources(raw: Any) -> dict[str, str]:
+    if not raw:
+        return {}
+    try:
+        parsed = json.loads(raw) if isinstance(raw, str) else raw
+        return normalize_area_resources(parsed) if isinstance(parsed, dict) else {}
+    except Exception:
+        return {}
+
+
+def normalize_lookback(raw: Any, existing: dict[str, Any] | None = None) -> dict[str, Any]:
+    base = empty_lookback()
+    if isinstance(existing, dict):
+        base["mode"] = "mid_year" if existing.get("mode") == "mid_year" else "full_year"
+        for k in LOOKBACK_TEXT_KEYS:
+            base[k] = str(existing.get(k) or "").replace("\r\n", "\n")[:4000]
+        if isinstance(existing.get("custom_answers"), dict):
+            base["custom_answers"] = {
+                str(ck).strip()[:80]: str(cv or "").replace("\r\n", "\n")[:4000]
+                for ck, cv in list(existing["custom_answers"].items())[:30]
+                if str(ck).strip()
+            }
+    if raw is None or raw == "":
+        return empty_lookback()
+    if isinstance(raw, str):
+        try:
+            raw = json.loads(raw)
+        except json.JSONDecodeError as exc:
+            raise StoreError(HTTPStatus.BAD_REQUEST, "lookback must be an object") from exc
+    if not isinstance(raw, dict):
+        raise StoreError(HTTPStatus.BAD_REQUEST, "lookback must be an object")
+
+    if "mode" in raw:
+        m = str(raw.get("mode") or "full_year").strip().lower()
+        base["mode"] = m if m in ALLOWED_LOOKBACK_MODES else "full_year"
+    for k in LOOKBACK_TEXT_KEYS:
+        if k in raw:
+            base[k] = str(raw.get(k) or "").replace("\r\n", "\n")[:4000]
+    if "custom_answers" in raw:
+        ca_raw = raw.get("custom_answers")
+        if ca_raw is None:
+            base["custom_answers"] = {}
+        elif not isinstance(ca_raw, dict):
+            raise StoreError(HTTPStatus.BAD_REQUEST, "lookback.custom_answers must be an object")
+        else:
+            clean_ca: dict[str, str] = {}
+            for ck, cv in ca_raw.items():
+                cid = str(ck or "").strip()[:80]
+                if not cid:
+                    continue
+                txt = str(cv or "").replace("\r\n", "\n")[:4000]
+                if txt.strip():
+                    clean_ca[cid] = txt
+                if len(clean_ca) >= 30:
+                    break
+            base["custom_answers"] = clean_ca
+    return base
+
+
+def deserialize_lookback(raw: Any) -> dict[str, Any]:
+    if not raw:
+        return empty_lookback()
+    try:
+        parsed = json.loads(raw) if isinstance(raw, str) else raw
+        return normalize_lookback(parsed) if isinstance(parsed, dict) else empty_lookback()
+    except Exception:
+        return empty_lookback()
+
+
+def year_vision_has_content(
+    north_star: str,
+    subtitle: str,
+    focus_areas: list[str],
+    area_resources: dict[str, str],
+    lookback: dict[str, Any],
+) -> bool:
+    if north_star.strip() or subtitle.strip():
+        return True
+    if focus_areas:
+        return True
+    if any(str(v).strip() for v in area_resources.values()):
+        return True
+    for k in LOOKBACK_TEXT_KEYS:
+        if str(lookback.get(k) or "").strip():
+            return True
+    ca = lookback.get("custom_answers")
+    if isinstance(ca, dict) and any(str(v).strip() for v in ca.values()):
+        return True
+    return False
+
+
+def _parse_mit_date_strict(val: Any) -> str | None:
+    if val is None or val == "":
+        return None
+    s = str(val).strip()
+    if parse_iso_date_opt(s) is None:
+        raise StoreError(HTTPStatus.BAD_REQUEST, "mit_date must be a valid YYYY-MM-DD date or null")
+    return s
+
+
+def _parse_mit_rank_strict(val: Any) -> int | None:
+    if val is None or val == "":
+        return None
+    if isinstance(val, bool):
+        raise StoreError(HTTPStatus.BAD_REQUEST, "mit_rank must be 1, 2, 3, or null")
+    try:
+        rk = int(val)
+    except (TypeError, ValueError) as exc:
+        raise StoreError(HTTPStatus.BAD_REQUEST, "mit_rank must be 1, 2, 3, or null") from exc
+    if rk not in ALLOWED_MIT_RANKS:
+        raise StoreError(HTTPStatus.BAD_REQUEST, "mit_rank must be 1, 2, 3, or null")
+    return rk
+
+
+def resolve_mit_fields(
+    payload: dict[str, Any],
+    *,
+    existing_date: str | None = None,
+    existing_rank: int | None = None,
+    is_create: bool = False,
+) -> tuple[str | None, int | None]:
+    has_date = "mit_date" in payload
+    has_rank = "mit_rank" in payload
+    if not has_date and not has_rank:
+        return existing_date, existing_rank
+
+    if has_date:
+        mit_date = _parse_mit_date_strict(payload.get("mit_date"))
+        if mit_date is None:
+            # Rule: when mit_date is None, always force mit_rank = None
+            return None, None
+        if has_rank:
+            mit_rank = _parse_mit_rank_strict(payload.get("mit_rank"))
+            if mit_rank is None:
+                raise StoreError(HTTPStatus.BAD_REQUEST, "mit_rank (1..3) is required when mit_date is set")
+            return mit_date, mit_rank
+        if not is_create and existing_rank in ALLOWED_MIT_RANKS:
+            return mit_date, int(existing_rank)
+        raise StoreError(HTTPStatus.BAD_REQUEST, "mit_rank (1..3) is required when mit_date is set")
+
+    # Only mit_rank was sent
+    mit_rank = _parse_mit_rank_strict(payload.get("mit_rank"))
+    if mit_rank is None:
+        return None, None
+    if not is_create and existing_date and parse_iso_date_opt(existing_date) is not None:
+        return existing_date, mit_rank
+    raise StoreError(HTTPStatus.BAD_REQUEST, "mit_date (YYYY-MM-DD) is required when mit_rank is set")
+
+
+def sanitize_mit_for_import(raw_date: Any, raw_rank: Any) -> tuple[str | None, int | None]:
+    try:
+        d = _parse_mit_date_strict(raw_date)
+        r = _parse_mit_rank_strict(raw_rank)
+    except StoreError:
+        return None, None
+    if d is None or r is None:
+        return None, None
+    return d, r
+
+
+def _sanitize_prompt_tree(val: Any, depth: int = 0) -> Any:
+    if depth > 4:
+        return None
+    if val is None or isinstance(val, bool):
+        return val
+    if isinstance(val, (int, float)):
+        return val
+    if isinstance(val, str):
+        return val.replace("\r\n", "\n")[:1000]
+    if isinstance(val, list):
+        out_list = []
+        for item in val[:40]:
+            cleaned = _sanitize_prompt_tree(item, depth + 1)
+            if cleaned is not None:
+                out_list.append(cleaned)
+        return out_list
+    if isinstance(val, dict):
+        out_dict: dict[str, Any] = {}
+        for k, v in list(val.items())[:40]:
+            key = str(k or "").strip()[:80]
+            if not key:
+                continue
+            out_dict[key] = _sanitize_prompt_tree(v, depth + 1)
+        return out_dict
+    return str(val)[:1000]
+
+
+def normalize_coaching_prompts(
+    raw: Any,
+    *,
+    existing: dict[str, Any] | None = None,
+    merge_scopes: bool = False,
+) -> dict[str, Any]:
+    if raw is None:
+        return {}
+    if isinstance(raw, str):
+        if not raw.strip():
+            return {}
+        try:
+            raw = json.loads(raw)
+        except json.JSONDecodeError as exc:
+            raise StoreError(HTTPStatus.BAD_REQUEST, "coaching_prompts must be a JSON object") from exc
+    if not isinstance(raw, dict):
+        raise StoreError(HTTPStatus.BAD_REQUEST, "coaching_prompts must be an object")
+    if not raw:
+        return {}
+
+    out: dict[str, Any] = dict(existing) if (merge_scopes and isinstance(existing, dict)) else {}
+    for scope, cfg in raw.items():
+        sc = str(scope or "").strip()
+        if sc not in ALLOWED_COACHING_PROMPT_SCOPES:
+            raise StoreError(HTTPStatus.BAD_REQUEST, f"Unsupported coaching_prompts scope: {sc}")
+        if cfg is None:
+            out.pop(sc, None)
+            continue
+        if not isinstance(cfg, (dict, list)):
+            raise StoreError(HTTPStatus.BAD_REQUEST, f"coaching_prompts.{sc} must be an object or array")
+        cleaned = _sanitize_prompt_tree(cfg, 1)
+        if cleaned == {} or cleaned == []:
+            out.pop(sc, None)
+        else:
+            out[sc] = cleaned
+    return out
+
+
+def deserialize_coaching_prompts(raw: Any) -> dict[str, Any]:
+    if not raw:
+        return {}
+    try:
+        parsed = json.loads(raw) if isinstance(raw, str) else raw
+        if not isinstance(parsed, dict):
+            return {}
+        out: dict[str, Any] = {}
+        for scope, cfg in parsed.items():
+            sc = str(scope or "").strip()
+            if sc in ALLOWED_COACHING_PROMPT_SCOPES and isinstance(cfg, (dict, list)):
+                out[sc] = _sanitize_prompt_tree(cfg, 1)
+        return out
+    except Exception:
+        return {}
 
 
 MAX_TASK_REMINDERS = 10
@@ -903,6 +1227,9 @@ def init_sqlite_db(db_path: Path) -> None:
                 year INTEGER PRIMARY KEY,
                 north_star TEXT NOT NULL DEFAULT '',
                 subtitle TEXT NOT NULL DEFAULT '',
+                focus_areas_json TEXT NOT NULL DEFAULT '[]',
+                area_resources_json TEXT NOT NULL DEFAULT '{}',
+                lookback_json TEXT NOT NULL DEFAULT '{}',
                 updated_at TEXT NOT NULL
             );
 
@@ -998,6 +1325,8 @@ def init_sqlite_db(db_path: Path) -> None:
                 duration_minutes INTEGER NULL,
                 scheduled_time TEXT NULL,
                 recurrence TEXT NULL,
+                mit_date TEXT NULL,
+                mit_rank INTEGER NULL,
                 note TEXT NOT NULL DEFAULT '',
                 position INTEGER NOT NULL DEFAULT 0,
                 created_at TEXT NOT NULL,
@@ -1051,6 +1380,14 @@ def init_sqlite_db(db_path: Path) -> None:
         if "cover_image" not in goal_cols:
             conn.execute("ALTER TABLE goals ADD COLUMN cover_image TEXT DEFAULT NULL;")
 
+        yv_cols = {row["name"] for row in conn.execute("PRAGMA table_info(year_visions)").fetchall()}
+        if "focus_areas_json" not in yv_cols:
+            conn.execute("ALTER TABLE year_visions ADD COLUMN focus_areas_json TEXT NOT NULL DEFAULT '[]';")
+        if "area_resources_json" not in yv_cols:
+            conn.execute("ALTER TABLE year_visions ADD COLUMN area_resources_json TEXT NOT NULL DEFAULT '{}';")
+        if "lookback_json" not in yv_cols:
+            conn.execute("ALTER TABLE year_visions ADD COLUMN lookback_json TEXT NOT NULL DEFAULT '{}';")
+
         subgoal_cols = {row["name"] for row in conn.execute("PRAGMA table_info(sub_goals)").fetchall()}
         if "current_level" not in subgoal_cols:
             conn.execute("ALTER TABLE sub_goals ADD COLUMN current_level TEXT NOT NULL DEFAULT '';")
@@ -1082,7 +1419,12 @@ def init_sqlite_db(db_path: Path) -> None:
             conn.execute("ALTER TABLE tasks ADD COLUMN goal_id TEXT NULL REFERENCES goals(id) ON DELETE SET NULL;")
         if "sub_goal_id" not in cols:
             conn.execute("ALTER TABLE tasks ADD COLUMN sub_goal_id TEXT NULL REFERENCES sub_goals(id) ON DELETE SET NULL;")
+        if "mit_date" not in cols:
+            conn.execute("ALTER TABLE tasks ADD COLUMN mit_date TEXT NULL;")
+        if "mit_rank" not in cols:
+            conn.execute("ALTER TABLE tasks ADD COLUMN mit_rank INTEGER NULL;")
 
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_tasks_mit_date ON tasks(mit_date);")
         conn.execute("CREATE INDEX IF NOT EXISTS idx_tasks_start_date ON tasks(start_date);")
         conn.execute("CREATE INDEX IF NOT EXISTS idx_tasks_end_date ON tasks(end_date);")
         conn.execute("CREATE INDEX IF NOT EXISTS idx_tasks_deadline ON tasks(deadline);")
@@ -1285,14 +1627,21 @@ def row_to_wheel_review(row: sqlite3.Row) -> dict[str, Any]:
 
 
 def row_to_year_vision(row: sqlite3.Row) -> dict[str, Any]:
+    keys = set(row.keys())
     ns = row["north_star"] or ""
     sub = row["subtitle"] or ""
+    focus_areas = deserialize_focus_areas(row["focus_areas_json"]) if "focus_areas_json" in keys else []
+    area_resources = deserialize_area_resources(row["area_resources_json"]) if "area_resources_json" in keys else {}
+    lookback = deserialize_lookback(row["lookback_json"]) if "lookback_json" in keys else empty_lookback()
     return {
         "year": int(row["year"]),
         "north_star": ns,
         "subtitle": sub,
+        "focus_areas": focus_areas,
+        "area_resources": area_resources,
+        "lookback": lookback,
         "updated_at": row["updated_at"],
-        "exists": bool(ns.strip() or sub.strip()),
+        "exists": year_vision_has_content(ns, sub, focus_areas, area_resources, lookback),
     }
 
 
@@ -1320,6 +1669,10 @@ def row_to_goal(
 
 
 def row_to_task(row: sqlite3.Row, steps: list[dict[str, Any]] | None = None) -> dict[str, Any]:
+    keys = set(row.keys())
+    raw_mit_date = row["mit_date"] if "mit_date" in keys else None
+    raw_mit_rank = row["mit_rank"] if "mit_rank" in keys else None
+    mit_date, mit_rank = sanitize_mit_for_import(raw_mit_date, raw_mit_rank)
     return {
         "id": row["id"],
         "list_id": row["list_id"],
@@ -1337,10 +1690,12 @@ def row_to_task(row: sqlite3.Row, steps: list[dict[str, Any]] | None = None) -> 
         "due_date": row["due_date"],
         "deadline": row["deadline"],
         "remind_at": row["remind_at"],
-        "reminders": deserialize_reminders(row["reminders"]) if "reminders" in row.keys() else None,
+        "reminders": deserialize_reminders(row["reminders"]) if "reminders" in keys else None,
         "duration_minutes": int(row["duration_minutes"]) if row["duration_minutes"] is not None else None,
         "scheduled_time": row["scheduled_time"],
         "recurrence": deserialize_recurrence(row["recurrence"]),
+        "mit_date": mit_date,
+        "mit_rank": mit_rank,
         "note": row["note"],
         "position": int(row["position"]),
         "created_at": row["created_at"],
@@ -1449,7 +1804,16 @@ def _sqlite_fetch_all_wheel_reviews(conn: sqlite3.Connection) -> list[dict[str, 
 def _sqlite_fetch_year_vision(conn: sqlite3.Connection, year: int) -> dict[str, Any]:
     row = conn.execute("SELECT * FROM year_visions WHERE year = ?", (int(year),)).fetchone()
     if row is None:
-        return {"year": int(year), "north_star": "", "subtitle": "", "updated_at": "", "exists": False}
+        return {
+            "year": int(year),
+            "north_star": "",
+            "subtitle": "",
+            "focus_areas": [],
+            "area_resources": {},
+            "lookback": empty_lookback(),
+            "updated_at": "",
+            "exists": False,
+        }
     return row_to_year_vision(row)
 
 
@@ -1470,6 +1834,11 @@ def _sqlite_fetch_all_external_calendars(conn: sqlite3.Connection) -> list[dict[
 def _sqlite_get_unsplash_key(conn: sqlite3.Connection) -> str:
     row = conn.execute("SELECT value FROM app_settings WHERE key = 'unsplash_access_key'").fetchone()
     return str(row["value"] or "").strip() if row else ""
+
+
+def _sqlite_get_coaching_prompts(conn: sqlite3.Connection) -> dict[str, Any]:
+    row = conn.execute("SELECT value FROM app_settings WHERE key = 'coaching_prompts'").fetchone()
+    return deserialize_coaching_prompts(row["value"]) if row else {}
 
 
 def _sqlite_get_ai_config(conn: sqlite3.Connection) -> dict[str, Any]:
@@ -1540,6 +1909,7 @@ def _sqlite_fetch_bootstrap(conn: sqlite3.Connection) -> dict[str, Any]:
         "view_prefs": view_prefs,
         "view_settings": view_settings,
         "has_unsplash_key": bool(_sqlite_get_unsplash_key(conn)),
+        "coaching_prompts": _sqlite_get_coaching_prompts(conn),
         "diary_meta": {
             "today": today_iso,
             "today_quadrant": (today_day["primary_quadrant"] or "") if today_day else "",
@@ -1649,7 +2019,8 @@ class SqliteBackend(StorageBackend):
     def get_settings(self) -> dict[str, Any]:
         with self._conn() as conn:
             has_u = bool(_sqlite_get_unsplash_key(conn))
-        return {"has_unsplash_key": has_u}
+            prompts = _sqlite_get_coaching_prompts(conn)
+        return {"has_unsplash_key": has_u, "coaching_prompts": prompts}
 
     def update_settings(self, payload: dict[str, Any], *, client_id: str | None = None) -> dict[str, Any]:
         ts = now_iso()
@@ -1668,9 +2039,26 @@ class SqliteBackend(StorageBackend):
                     )
                 else:
                     conn.execute("DELETE FROM app_settings WHERE key = 'unsplash_access_key'")
+            if "coaching_prompts" in payload:
+                cur_prompts = _sqlite_get_coaching_prompts(conn)
+                raw_cp = payload.get("coaching_prompts")
+                next_prompts = normalize_coaching_prompts(raw_cp, existing=cur_prompts, merge_scopes=True)
+                if next_prompts:
+                    cp_json = json.dumps(next_prompts, ensure_ascii=False, separators=(",", ":"))
+                    conn.execute(
+                        """
+                        INSERT INTO app_settings (key, value, updated_at)
+                        VALUES ('coaching_prompts', ?, ?)
+                        ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at
+                        """,
+                        (cp_json, ts),
+                    )
+                else:
+                    conn.execute("DELETE FROM app_settings WHERE key = 'coaching_prompts'")
             conn.commit()
             has_u = bool(_sqlite_get_unsplash_key(conn))
-        return {"has_unsplash_key": has_u}
+            prompts = _sqlite_get_coaching_prompts(conn)
+        return {"has_unsplash_key": has_u, "coaching_prompts": prompts}
 
     def get_unsplash_access_key(self) -> str:
         with self._conn() as conn:
@@ -1723,7 +2111,7 @@ class SqliteBackend(StorageBackend):
             data = _sqlite_fetch_bootstrap(conn)
             diary_backup = diary_store.export_diary_backup_data(conn)
         return {
-            "version": 11,
+            "version": 12,
             "exported_at": now_iso(),
             "folders": data["folders"],
             "lists": data["lists"],
@@ -1734,6 +2122,7 @@ class SqliteBackend(StorageBackend):
             "wheel_reviews": data["wheel_reviews"],
             "view_prefs": data["view_prefs"],
             "view_settings": data["view_settings"],
+            "coaching_prompts": data["coaching_prompts"],
             "diary_days": diary_backup["diary_days"],
             "diary_notes": diary_backup["diary_notes"],
             "diary_custom_emotions": diary_backup["diary_custom_emotions"],
@@ -1777,6 +2166,22 @@ class SqliteBackend(StorageBackend):
                 conn.execute("DELETE FROM lists")
                 conn.execute("DELETE FROM folders")
                 conn.execute("DELETE FROM view_prefs")
+                conn.execute("DELETE FROM app_settings WHERE key = 'coaching_prompts'")
+
+            if "coaching_prompts" in payload and payload.get("coaching_prompts") is not None:
+                cur_cp = _sqlite_get_coaching_prompts(conn) if mode == "merge" else {}
+                raw_cp = payload.get("coaching_prompts")
+                if isinstance(raw_cp, dict):
+                    clean_cp = deserialize_coaching_prompts({**cur_cp, **raw_cp})
+                    if clean_cp:
+                        conn.execute(
+                            """
+                            INSERT INTO app_settings (key, value, updated_at)
+                            VALUES ('coaching_prompts', ?, ?)
+                            ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at
+                            """,
+                            (json.dumps(clean_cp, ensure_ascii=False, separators=(",", ":")), ts),
+                        )
 
             if isinstance(life_areas_in, list):
                 for a_idx, a in enumerate(life_areas_in):
@@ -1810,7 +2215,8 @@ class SqliteBackend(StorageBackend):
                 s_json = json.dumps(wr.get("scores") if isinstance(wr.get("scores"), dict) else {}, ensure_ascii=False)
                 ai_json = json.dumps(wr.get("action_items") if isinstance(wr.get("action_items"), list) else [], ensure_ascii=False)
                 pfr_json = json.dumps(wr.get("prev_focus_review") if isinstance(wr.get("prev_focus_review"), list) else [], ensure_ascii=False)
-                nf_json = json.dumps(wr.get("next_focus") if isinstance(wr.get("next_focus"), list) else [], ensure_ascii=False)
+                nf_list = reviews_service._sanitize_focus_list(wr.get("next_focus")) if isinstance(wr.get("next_focus"), list) else []
+                nf_json = json.dumps(nf_list, ensure_ascii=False)
                 use_custom = 1 if wr.get("use_custom_scores", True) else 0
                 ad_val = wr.get("ai_draft")
                 ad_json = json.dumps(ad_val, ensure_ascii=False) if isinstance(ad_val, dict) else None
@@ -1828,7 +2234,7 @@ class SqliteBackend(StorageBackend):
                         p_key,
                         s_json,
                         str(wr.get("wins") or ""),
-                        str(wr.get("improvements") or ""),
+                        str(wr.get("improvements") or "")[:20000],
                         str(wr.get("lessons") or ""),
                         ai_json,
                         str(wr.get("highlights_md") or ""),
@@ -2098,6 +2504,12 @@ class SqliteBackend(StorageBackend):
                         scheduled_time=scheduled_time,
                     )
                 recurrence_json = serialize_recurrence(t.get("recurrence"))
+                mit_date, mit_rank = sanitize_mit_for_import(t.get("mit_date"), t.get("mit_rank"))
+                if mit_date is not None and mit_rank is not None:
+                    conn.execute(
+                        "UPDATE tasks SET mit_date = NULL, mit_rank = NULL WHERE mit_date = ? AND mit_rank = ? AND id != ?",
+                        (mit_date, mit_rank, task_id),
+                    )
                 note = str(t.get("note") or "")
                 pos = int(t.get("position", idx))
                 c_at = str(t.get("created_at") or ts)
@@ -2107,15 +2519,15 @@ class SqliteBackend(StorageBackend):
                     INSERT OR REPLACE INTO tasks (
                         id, list_id, goal_id, sub_goal_id, title, status, completed, completed_at,
                         important, priority, my_day_date, start_date, end_date, due_date,
-                        deadline, remind_at, reminders, duration_minutes, scheduled_time, recurrence, note,
-                        position, created_at, updated_at
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                        deadline, remind_at, reminders, duration_minutes, scheduled_time, recurrence,
+                        mit_date, mit_rank, note, position, created_at, updated_at
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                     """,
                     (
                         task_id, list_id, goal_id, sub_goal_id, title, status, completed, completed_at,
                         important, priority, my_day_date, start_date, end_date, due_date,
-                        deadline, remind_at, reminders_json, duration_minutes, scheduled_time, recurrence_json, note,
-                        pos, c_at, u_at,
+                        deadline, remind_at, reminders_json, duration_minutes, scheduled_time, recurrence_json,
+                        mit_date, mit_rank, note, pos, c_at, u_at,
                     ),
                 )
                 inserted_tasks += 1
@@ -2162,13 +2574,26 @@ class SqliteBackend(StorageBackend):
                     continue
                 ns_txt = str(yv.get("north_star") or "").strip()[:300]
                 sub_txt = str(yv.get("subtitle") or "").strip()[:500]
+                fa_list = deserialize_focus_areas(yv.get("focus_areas"))
+                ar_dict = deserialize_area_resources(yv.get("area_resources"))
+                lb_dict = deserialize_lookback(yv.get("lookback"))
                 yv_uat = str(yv.get("updated_at") or ts)
                 conn.execute(
                     """
-                    INSERT OR REPLACE INTO year_visions (year, north_star, subtitle, updated_at)
-                    VALUES (?, ?, ?, ?)
+                    INSERT OR REPLACE INTO year_visions (
+                        year, north_star, subtitle, focus_areas_json, area_resources_json, lookback_json, updated_at
+                    )
+                    VALUES (?, ?, ?, ?, ?, ?, ?)
                     """,
-                    (yr_int, ns_txt, sub_txt, yv_uat),
+                    (
+                        yr_int,
+                        ns_txt,
+                        sub_txt,
+                        json.dumps(fa_list, ensure_ascii=False, separators=(",", ":")),
+                        json.dumps(ar_dict, ensure_ascii=False, separators=(",", ":")),
+                        json.dumps(lb_dict, ensure_ascii=False, separators=(",", ":")),
+                        yv_uat,
+                    ),
                 )
 
             diary_counts = diary_store.import_diary_backup_data(conn, payload, mode=mode)
@@ -2482,6 +2907,7 @@ class SqliteBackend(StorageBackend):
         else:
             remind_at = str(payload["remind_at"]) if payload.get("remind_at") is not None else None
         recurrence_json = serialize_recurrence(payload.get("recurrence"))
+        mit_date, mit_rank = resolve_mit_fields(payload, is_create=True)
         note = str(payload.get("note") or "")
         task_id = str(uuid.uuid4())
         ts = now_iso()
@@ -2499,6 +2925,11 @@ class SqliteBackend(StorageBackend):
             elif goal_id is not None:
                 if conn.execute("SELECT id FROM goals WHERE id = ?", (goal_id,)).fetchone() is None:
                     raise StoreError(HTTPStatus.BAD_REQUEST, "Target goal does not exist")
+            if mit_date is not None and mit_rank is not None:
+                conn.execute(
+                    "UPDATE tasks SET mit_date = NULL, mit_rank = NULL, updated_at = ? WHERE mit_date = ? AND mit_rank = ?",
+                    (ts, mit_date, mit_rank),
+                )
             min_pos_row = conn.execute("SELECT COALESCE(MIN(position), 0) AS m FROM tasks").fetchone()
             position = int(payload.get("position", int(min_pos_row["m"]) - 1))
             conn.execute(
@@ -2506,15 +2937,15 @@ class SqliteBackend(StorageBackend):
                 INSERT INTO tasks (
                     id, list_id, goal_id, sub_goal_id, title, status, completed, completed_at,
                     important, priority, my_day_date, start_date, end_date, due_date,
-                    deadline, remind_at, reminders, duration_minutes, scheduled_time, recurrence, note,
-                    position, created_at, updated_at
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    deadline, remind_at, reminders, duration_minutes, scheduled_time, recurrence,
+                    mit_date, mit_rank, note, position, created_at, updated_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
                     task_id, list_id, goal_id, sub_goal_id, title, status, completed, completed_at,
                     important, priority, my_day_date, start_date, end_date, due_date,
-                    deadline, remind_at, reminders_json, duration_minutes, scheduled_time, recurrence_json, note,
-                    position, ts, ts,
+                    deadline, remind_at, reminders_json, duration_minutes, scheduled_time, recurrence_json,
+                    mit_date, mit_rank, note, position, ts, ts,
                 ),
             )
             conn.commit()
@@ -2677,6 +3108,28 @@ class SqliteBackend(StorageBackend):
                 updates.append("recurrence = ?")
                 values.append(serialize_recurrence(payload["recurrence"]))
 
+            if "mit_date" in payload or "mit_rank" in payload:
+                ex_keys = set(existing.keys())
+                cur_md, cur_mr = sanitize_mit_for_import(
+                    existing["mit_date"] if "mit_date" in ex_keys else None,
+                    existing["mit_rank"] if "mit_rank" in ex_keys else None,
+                )
+                new_mit_date, new_mit_rank = resolve_mit_fields(
+                    payload,
+                    existing_date=cur_md,
+                    existing_rank=cur_mr,
+                    is_create=False,
+                )
+                if new_mit_date is not None and new_mit_rank is not None:
+                    conn.execute(
+                        "UPDATE tasks SET mit_date = NULL, mit_rank = NULL, updated_at = ? WHERE mit_date = ? AND mit_rank = ? AND id != ?",
+                        (ts, new_mit_date, new_mit_rank, task_id),
+                    )
+                updates.append("mit_date = ?")
+                values.append(new_mit_date)
+                updates.append("mit_rank = ?")
+                values.append(new_mit_rank)
+
             if "sub_goal_id" in payload:
                 new_sg = payload["sub_goal_id"]
                 if new_sg is not None:
@@ -2751,6 +3204,11 @@ class SqliteBackend(StorageBackend):
             completed_step_ids = [s["id"] for s in step_rows if s["completed"]]
 
             old_reminders = deserialize_reminders(row["reminders"]) if "reminders" in row.keys() else None
+            row_keys = set(row.keys())
+            old_mit_date, old_mit_rank = sanitize_mit_for_import(
+                row["mit_date"] if "mit_date" in row_keys else None,
+                row["mit_rank"] if "mit_rank" in row_keys else None,
+            )
             previous_state: dict[str, Any] = {
                 "start_date": row["start_date"],
                 "end_date": row["end_date"],
@@ -2758,6 +3216,8 @@ class SqliteBackend(StorageBackend):
                 "remind_at": row["remind_at"],
                 "reminders": old_reminders,
                 "my_day_date": row["my_day_date"],
+                "mit_date": old_mit_date,
+                "mit_rank": old_mit_rank,
                 "status": row["status"],
                 "completed": bool(row["completed"]),
                 "completed_at": row["completed_at"],
@@ -2849,6 +3309,8 @@ class SqliteBackend(StorageBackend):
                     remind_at = ?,
                     reminders = ?,
                     my_day_date = ?,
+                    mit_date = NULL,
+                    mit_rank = NULL,
                     updated_at = ?
                 WHERE id = ?
                 """,
@@ -2881,6 +3343,11 @@ class SqliteBackend(StorageBackend):
             step_rows = conn.execute("SELECT id, completed FROM steps WHERE task_id = ?", (task_id,)).fetchall()
             completed_step_ids = [s["id"] for s in step_rows if s["completed"]]
 
+            row_keys_f = set(row.keys())
+            old_mit_date_f, old_mit_rank_f = sanitize_mit_for_import(
+                row["mit_date"] if "mit_date" in row_keys_f else None,
+                row["mit_rank"] if "mit_rank" in row_keys_f else None,
+            )
             previous_state: dict[str, Any] = {
                 "start_date": row["start_date"],
                 "end_date": row["end_date"],
@@ -2888,6 +3355,8 @@ class SqliteBackend(StorageBackend):
                 "remind_at": row["remind_at"],
                 "reminders": deserialize_reminders(row["reminders"]) if "reminders" in row.keys() else None,
                 "my_day_date": row["my_day_date"],
+                "mit_date": old_mit_date_f,
+                "mit_rank": old_mit_rank_f,
                 "status": row["status"],
                 "completed": bool(row["completed"]),
                 "completed_at": row["completed_at"],
@@ -2972,6 +3441,17 @@ class SqliteBackend(StorageBackend):
             if "recurrence" in payload:
                 set_clauses.append("recurrence = ?")
                 params.append(serialize_recurrence(payload["recurrence"]))
+            if "mit_date" in payload or "mit_rank" in payload:
+                r_md, r_mr = sanitize_mit_for_import(payload.get("mit_date"), payload.get("mit_rank"))
+                if r_md is not None and r_mr is not None:
+                    conn.execute(
+                        "UPDATE tasks SET mit_date = NULL, mit_rank = NULL, updated_at = ? WHERE mit_date = ? AND mit_rank = ? AND id != ?",
+                        (ts, r_md, r_mr, task_id),
+                    )
+                set_clauses.append("mit_date = ?")
+                params.append(r_md)
+                set_clauses.append("mit_rank = ?")
+                params.append(r_mr)
             params.append(task_id)
             conn.execute(f"UPDATE tasks SET {', '.join(set_clauses)} WHERE id = ?", tuple(params))
 
@@ -3131,23 +3611,56 @@ class SqliteBackend(StorageBackend):
             return _sqlite_fetch_year_vision(conn, year)
 
     def upsert_year_vision(self, year: int, payload: dict[str, Any], *, client_id: str | None = None) -> dict[str, Any]:
-        ns = str(payload.get("north_star") or "").strip()[:300]
-        sub = str(payload.get("subtitle") or "").strip()[:500]
+        yr = int(year)
         ts = now_iso()
         with self._conn() as conn:
+            cur = _sqlite_fetch_year_vision(conn, yr)
+            ns = (
+                str(payload.get("north_star") or "").strip()[:300]
+                if "north_star" in payload
+                else cur["north_star"]
+            )
+            sub = (
+                str(payload.get("subtitle") or "").strip()[:500]
+                if "subtitle" in payload
+                else cur["subtitle"]
+            )
+            focus_areas = (
+                normalize_focus_areas(payload.get("focus_areas"))
+                if "focus_areas" in payload
+                else cur["focus_areas"]
+            )
+            area_resources = (
+                normalize_area_resources(payload.get("area_resources"))
+                if "area_resources" in payload
+                else cur["area_resources"]
+            )
+            lookback = (
+                normalize_lookback(payload.get("lookback"), existing=cur["lookback"])
+                if "lookback" in payload
+                else cur["lookback"]
+            )
+            fa_json = json.dumps(focus_areas, ensure_ascii=False, separators=(",", ":"))
+            ar_json = json.dumps(area_resources, ensure_ascii=False, separators=(",", ":"))
+            lb_json = json.dumps(lookback, ensure_ascii=False, separators=(",", ":"))
             conn.execute(
                 """
-                INSERT INTO year_visions (year, north_star, subtitle, updated_at)
-                VALUES (?, ?, ?, ?)
+                INSERT INTO year_visions (
+                    year, north_star, subtitle, focus_areas_json, area_resources_json, lookback_json, updated_at
+                )
+                VALUES (?, ?, ?, ?, ?, ?, ?)
                 ON CONFLICT(year) DO UPDATE SET
                     north_star = excluded.north_star,
                     subtitle = excluded.subtitle,
+                    focus_areas_json = excluded.focus_areas_json,
+                    area_resources_json = excluded.area_resources_json,
+                    lookback_json = excluded.lookback_json,
                     updated_at = excluded.updated_at
                 """,
-                (year, ns, sub, ts),
+                (yr, ns, sub, fa_json, ar_json, lb_json, ts),
             )
             conn.commit()
-            return _sqlite_fetch_year_vision(conn, year)
+            return _sqlite_fetch_year_vision(conn, yr)
 
     def get_goal(self, goal_id: str) -> dict[str, Any] | None:
         with self._conn() as conn:
@@ -3623,14 +4136,20 @@ class SqliteBackend(StorageBackend):
                 })
 
             wins = str(payload["wins"])[:2000] if "wins" in payload else (cur_obj["wins"] if cur_obj else "")
-            improvements = str(payload["improvements"])[:2000] if "improvements" in payload else (cur_obj["improvements"] if cur_obj else "")
+            improvements = str(payload["improvements"])[:20000] if "improvements" in payload else (cur_obj["improvements"] if cur_obj else "")
             lessons = str(payload["lessons"])[:2000] if "lessons" in payload else (cur_obj["lessons"] if cur_obj else "")
             highlights_md = str(payload["highlights_md"])[:40000] if "highlights_md" in payload else (cur_obj["highlights_md"] if cur_obj else "")
             lessons_md = str(payload["lessons_md"])[:20000] if "lessons_md" in payload else (cur_obj["lessons_md"] if cur_obj else "")
             use_custom = bool(payload["use_custom_scores"]) if "use_custom_scores" in payload else (cur_obj["use_custom_scores"] if cur_obj else True)
+            next_focus = (
+                reviews_service._sanitize_focus_list(payload["next_focus"])
+                if "next_focus" in payload
+                else (cur_obj["next_focus"] if cur_obj else [])
+            )
 
             scores_json = json.dumps(clean_scores, ensure_ascii=False, separators=(",", ":"))
             actions_json = json.dumps(clean_actions, ensure_ascii=False, separators=(",", ":"))
+            nf_json = json.dumps(next_focus, ensure_ascii=False, separators=(",", ":"))
 
             if existing is None:
                 wr_id = str(uuid.uuid4())
@@ -3638,10 +4157,10 @@ class SqliteBackend(StorageBackend):
                     """
                     INSERT INTO wheel_reviews (
                         id, period_type, period_key, scores_json, wins, improvements, lessons,
-                        action_items_json, highlights_md, lessons_md, use_custom_scores, created_at, updated_at
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                        action_items_json, highlights_md, lessons_md, next_focus_json, use_custom_scores, created_at, updated_at
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                     """,
-                    (wr_id, p_type, p_key, scores_json, wins, improvements, lessons, actions_json, highlights_md, lessons_md, 1 if use_custom else 0, ts, ts),
+                    (wr_id, p_type, p_key, scores_json, wins, improvements, lessons, actions_json, highlights_md, lessons_md, nf_json, 1 if use_custom else 0, ts, ts),
                 )
             else:
                 conn.execute(
@@ -3649,10 +4168,10 @@ class SqliteBackend(StorageBackend):
                     UPDATE wheel_reviews
                     SET period_key = ?, scores_json = ?, wins = ?, improvements = ?, lessons = ?,
                         action_items_json = ?, highlights_md = ?, lessons_md = ?,
-                        use_custom_scores = ?, updated_at = ?
+                        next_focus_json = ?, use_custom_scores = ?, updated_at = ?
                     WHERE id = ?
                     """,
-                    (p_key, scores_json, wins, improvements, lessons, actions_json, highlights_md, lessons_md, 1 if use_custom else 0, ts, existing["id"]),
+                    (p_key, scores_json, wins, improvements, lessons, actions_json, highlights_md, lessons_md, nf_json, 1 if use_custom else 0, ts, existing["id"]),
                 )
             conn.commit()
             saved = conn.execute(

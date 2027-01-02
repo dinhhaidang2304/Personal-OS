@@ -75,7 +75,11 @@
     moon: `<svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15.8 12.6A6.5 6.5 0 017.4 4.2a6.6 6.6 0 108.4 8.4z"/></svg>`,
     sprout: `<svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 16.8V9.2"/><path d="M10 9.6C10 6.2 7.2 4 3.8 4c0 3.4 2.2 5.6 6.2 5.6z"/><path d="M10 11.4c0-3 2.5-5.2 6.2-5.2 0 3.2-2.2 5.2-6.2 5.2z"/></svg>`,
     journal: `<svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 3.2h9.6a1.4 1.4 0 011.4 1.4v10.8a1.4 1.4 0 01-1.4 1.4H5.2a1.4 1.4 0 01-1.4-1.4V4.6a1.4 1.4 0 011.4-1.4z"/><path d="M7.2 3.2v13.6M9.8 7.2h3.8M9.8 10.4h3.8"/></svg>`,
-    pin: `<svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12.4 3.6l4 4-2.2 2.2.8 3.6-2.4-1.2-3.4 3.4-1.2-1.2 3.4-3.4-1.2-2.4 3.6.8z"/><path d="M6.8 13.2L3.5 16.5"/></svg>`
+    pin: `<svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12.4 3.6l4 4-2.2 2.2.8 3.6-2.4-1.2-3.4 3.4-1.2-1.2 3.4-3.4-1.2-2.4 3.6.8z"/><path d="M6.8 13.2L3.5 16.5"/></svg>`,
+    repeat: `<svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 6.5H6.8a3.3 3.3 0 00-3.3 3.3v.4"/><path d="M13 4l2.5 2.5L13 9"/><path d="M4.5 13.5h8.7a3.3 3.3 0 003.3-3.3v-.4"/><path d="M7 16l-2.5-2.5L7 11"/></svg>`,
+    clock: `<svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M10 6.2v4.1l2.8 1.6"/></svg>`,
+    undo: `<svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 8.5h7.2a4.3 4.3 0 110 8.6H8"/><path d="M7.5 5.5l-3 3 3 3"/></svg>`,
+    close: `<svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg>`
   };
 
   const GOAL_ICONS = ["🎯", "🚀", "🏃", "💪", "💰", "📚", "🧠", "💼", "🌱", "🧘", "🎨", "✈️", "🏡", "⭐", "🔥", "🏆"];
@@ -243,6 +247,7 @@
     boardGroupBy: localStorage.getItem("localTodo.boardGroup") || "status",
     calendarMode: localStorage.getItem("localTodo.calMode") || (window.innerWidth <= 768 ? "day" : "week"),
     calendarCursor: null,
+    calendarSelectedDay: null,
     calListFilter: null,
     calScrollTop: null,
     calSideRailScrollTop: 0,
@@ -271,7 +276,7 @@
     sidebarCollapsed: localStorage.getItem("localTodo.sidebarCollapsed") === "true",
     suggestionsOpen: false,
     theme: localStorage.getItem("localTodo.theme") || "auto",
-    designStyle: localStorage.getItem("localTodo.designStyle") || "material",
+    designStyle: "glass",
     lang: I18n.getLang(),
     soundEnabled: localStorage.getItem("localTodo.sound") !== "false",
     soundStyle: localStorage.getItem("localTodo.soundStyle") || "ding",
@@ -1949,13 +1954,15 @@
     els.btnCloseSidebar.title = t("closeMenu");
     els.btnOpenSidebar.title = t("openMenu");
     if (els.btnCollapseSidebar) els.btnCollapseSidebar.title = t("collapseSidebarTitle");
-    els.searchInput.placeholder = t("searchPlaceholder");
+    els.searchInput.placeholder = window.innerWidth <= 768 ? t("mobileSearchPlaceholder") : t("searchPlaceholder");
     els.btnClearSearch.title = t("clearSearch");
 
     els.navLabelMyDay.textContent = t("smartMyDay");
     els.navLabelImportant.textContent = t("smartImportant");
     els.navLabelPlanned.textContent = t("smartPlanned");
     els.navLabelTasks.textContent = t("smartTasks");
+    if ($("nav-label-calendar")) $("nav-label-calendar").textContent = t("smartCalendar");
+    if ($("nav-label-projects")) $("nav-label-projects").textContent = t("smartProjects");
     if (els.navLabelWeeklyReport) els.navLabelWeeklyReport.textContent = t("smartWeeklyReport");
     if (els.navLabelGoals) els.navLabelGoals.textContent = t("smartGoals");
     const compassBtn = $("btn-life-compass");
@@ -1970,6 +1977,12 @@
     els.btnNewFolder.title = t("newFolderTitle");
     els.settingsBtnLabel.textContent = t("settingsBtn");
     els.btnSettings.title = t("settingsBtn");
+    if ($("settings-sec-update")) $("settings-sec-update").textContent = t("settingsSecUpdate");
+    if ($("btn-check-update") && !$("btn-check-update").disabled) {
+      $("btn-check-update").textContent = t("updateCheckBtn");
+    }
+    if ($("btn-apply-update")) $("btn-apply-update").textContent = t("updateApplyBtn");
+    if ($("btn-banner-update-later")) $("btn-banner-update-later").textContent = t("updateLaterBtn");
 
     const mMyDay = $("mobile-nav-lbl-myday");
     const mPlanned = $("mobile-nav-lbl-planned");
@@ -1988,6 +2001,12 @@
     els.tabLabelBoard.textContent = t("viewBoard");
     els.tabLabelCalendar.textContent = t("viewCalendar");
     els.tabLabelTimeline.textContent = t("viewTimeline");
+    if ($("vc-tab-label-list")) $("vc-tab-label-list").textContent = t("viewList");
+    if ($("vc-tab-label-board")) $("vc-tab-label-board").textContent = t("viewBoard");
+    if ($("vc-tab-label-calendar")) $("vc-tab-label-calendar").textContent = t("viewCalendar");
+    if ($("vc-tab-label-timeline")) $("vc-tab-label-timeline").textContent = t("viewTimeline");
+    if ($("vc-view-mode-title")) $("vc-view-mode-title").textContent = t("viewModeTitle");
+    if ($("detail-schedule-label")) $("detail-schedule-label").textContent = t("detailScheduleLabel");
     if (els.viewModeMenuTitle) els.viewModeMenuTitle.textContent = t("viewModeTitle");
 
     els.btnSuggestions.title = t("suggestionsBtn");
@@ -2025,8 +2044,11 @@
     if ($("filter-due-has_date")) $("filter-due-has_date").textContent = t("filterDueHasDate");
     if ($("filter-due-no_date")) $("filter-due-no_date").textContent = t("filterDueNoDate");
     if ($("filter-flag-important")) $("filter-flag-important").textContent = t("filterFlagImportant");
-    if ($("filter-flag-recurring")) $("filter-flag-recurring").textContent = t("filterFlagRecurring");
-    if ($("filter-flag-has_deadline")) setIconLabel($("filter-flag-has_deadline"), "target", t("filterFlagDeadline"));
+    if ($("filter-flag-recurring")) setIconLabel($("filter-flag-recurring"), "repeat", t("filterFlagRecurring"));
+    if ($("filter-flag-has_deadline")) {
+      setIconLabel($("filter-flag-has_deadline"), "target", t("filterFlagDeadline"));
+      $("filter-flag-has_deadline").title = t("filterFlagDeadlineTitle");
+    }
 
     if ($("group-opt-none")) $("group-opt-none").textContent = t("groupNone");
     if ($("group-opt-priority")) $("group-opt-priority").textContent = t("groupPriority");
@@ -2281,8 +2303,10 @@
 
   function applyThemeAndAccent() {
     const effectiveTheme = resolveEffectiveTheme(state.theme);
+    state.designStyle = "glass";
+    try { localStorage.setItem("localTodo.designStyle", "glass"); } catch (_) {}
     document.body.dataset.theme = effectiveTheme;
-    document.body.dataset.style = state.designStyle || "material";
+    document.body.dataset.style = "glass";
     document.body.style.colorScheme = effectiveTheme;
     document.body.classList.toggle("sidebar-collapsed", Boolean(state.sidebarCollapsed));
     renderSettingsControls();
@@ -2349,9 +2373,9 @@
     const isReflect = document.body.classList.contains("reflection-mode");
     const hasCustomBg = Boolean(els.mainArea && els.mainArea.classList.contains("has-custom-bg"));
     let color = isDarkTheme
-      ? (isGlass ? "#0d1320" : isMaterial ? "#111318" : "#1d1d1f")
-      : (isGlass ? "#eef3fa" : isMaterial ? "#f7f9fc" : "#f3f3f3");
-    if (hasCustomBg && (!isReflect || isGlass)) {
+      ? (isGlass ? "#111622" : isMaterial ? "#111318" : "#1d1d1f")
+      : (isGlass ? "#eef2f8" : isMaterial ? "#f7f9fc" : "#f3f3f3");
+    if (hasCustomBg && !isReflect && !isGlass) {
       const bgId = getCurrentBackgroundId();
       if (bgId && PRESET_THEME_COLORS[bgId]) {
         color = PRESET_THEME_COLORS[bgId];
@@ -2484,6 +2508,12 @@
     if (view === "planned") {
       return state.tasks.filter((task) => !isTaskInArchivedList(task) && Boolean(task.deadline || getTaskEnd(task) || task.start_date || getEarliestStepDeadline(task)));
     }
+    if (view === "calendar") {
+      return state.tasks.filter((task) => !isTaskInArchivedList(task));
+    }
+    if (view === "projects") {
+      return state.tasks.filter((task) => !isTaskInArchivedList(task));
+    }
     if (view === "tasks") {
       return state.tasks.filter((task) => task.list_id === null);
     }
@@ -2500,9 +2530,19 @@
     return state.searchQuery.trim() ? "__search__" : state.activeView;
   }
 
+  function getAllowedViewModes(viewKey = getEffectiveViewKey()) {
+    if (viewKey === "calendar") return ["calendar"];
+    if (viewKey === "projects") return ["board", "timeline"];
+    if (viewKey === "my-day" && window.innerWidth > 768) return ["list"];
+    return ["list", "board", "calendar", "timeline"];
+  }
+
   function getViewMode(viewKey = getEffectiveViewKey()) {
+    const allowed = getAllowedViewModes(viewKey);
+    if (allowed.length === 1) return allowed[0];
     const cfg = state.viewSettings && state.viewSettings[viewKey];
-    return (cfg && cfg.view_mode) || "list";
+    const stored = cfg && cfg.view_mode;
+    return allowed.includes(stored) ? stored : allowed[0];
   }
 
   function getSortBy(viewKey = getEffectiveViewKey()) {
@@ -3315,6 +3355,8 @@
       "my-day": myDayCount,
       important: activeTasksForSmart.filter((task) => !task.completed && task.important).length,
       planned: activeTasksForSmart.filter((task) => !task.completed && Boolean(task.deadline || getTaskEnd(task) || task.start_date || getEarliestStepDeadline(task))).length,
+      calendar: activeTasksForSmart.filter((task) => !task.completed && Boolean(task.deadline || getTaskEnd(task) || task.start_date || getEarliestStepDeadline(task))).length,
+      projects: activeTasksForSmart.filter((task) => !task.completed).length,
       tasks: state.tasks.filter((task) => !task.completed && task.list_id === null).length,
       "weekly-report": weeklyDoneCount,
       goals: (state.goals || []).filter((g) => g.status === "active").length
@@ -3557,10 +3599,17 @@
       timeline: { icon: "viewTimeline", label: "viewTimeline" }
     }[currentViewMode] || { icon: "viewList", label: "viewList" };
 
+    const allowedModes = getAllowedViewModes();
     setTrustedSvg(els.viewModeIcon, viewMeta.icon);
     els.btnViewMode.title = `${t("viewModeTitle")}: ${t(viewMeta.label)}`;
-    els.viewModeMenu.querySelectorAll(".view-mode-opt").forEach((opt) => {
+    document.querySelectorAll(".view-mode-opt").forEach((opt) => {
       opt.classList.toggle("active", opt.dataset.viewMode === currentViewMode);
+    });
+    els.sortMenu.classList.toggle("vc-view-locked", allowedModes.length <= 1);
+    const vcGrid = els.sortMenu.querySelector(".vc-view-mode-grid");
+    if (vcGrid) vcGrid.classList.toggle("vc-cols-2", allowedModes.length === 2);
+    els.sortMenu.querySelectorAll(".view-mode-opt").forEach((opt) => {
+      opt.classList.toggle("hidden", !allowedModes.includes(opt.dataset.viewMode));
     });
 
     els.viewTitle.classList.remove("editable");
@@ -3591,11 +3640,11 @@
     const groupActive = currentGroupBy !== "none";
     const anyCtrlActive = sortActive || filterActive || groupActive;
 
-    const tipParts = [];
+    const tipParts = allowedModes.length > 1 ? [`${t("viewModeTitle")}: ${t(viewMeta.label)}`] : [];
     if (sortActive) tipParts.push(`${t("vcChipSort")}: ${t(sortKeys[currentSortBy] || "sortDefault")}`);
     if (filterActive) tipParts.push(t("vcChipFilter"));
     if (groupActive) tipParts.push(`${t("vcChipGroup")}: ${t(groupKeys[currentGroupBy] || "groupNone")}`);
-    els.btnSort.title = tipParts.length ? `${t("sortBtnTitle")} (${tipParts.join(" · ")})` : t("sortBtnTitle");
+    els.btnSort.title = tipParts.length ? tipParts.join(" · ") : t("sortBtnTitle");
     els.sortActiveDot.classList.toggle("hidden", !anyCtrlActive);
 
     // Sync 3-tab view controls popover
@@ -3642,9 +3691,14 @@
 
     if (q) {
       $("goals-header-controls")?.remove();
+      const isSearchCalAny = currentViewMode === "calendar";
       const isSearchCalTG = currentViewMode === "calendar" && (state.calendarMode === "day" || state.calendarMode === "week");
-      if (!isSearchCalTG) {
+      if (!isSearchCalAny) {
         $("cal-header-controls")?.remove();
+        $("main-header")?.classList.remove("is-cal-unified");
+        $("main-area")?.classList.remove("is-cal-unified");
+      }
+      if (!isSearchCalTG) {
         $("main-header")?.classList.remove("is-cal-timegrid");
         $("main-area")?.classList.remove("is-cal-timegrid");
         closeCalendarQuickAddPopover();
@@ -3659,7 +3713,7 @@
       els.btnListOptions.classList.add("hidden");
       els.addTaskSection.classList.add("hidden");
       if (els.archivedListBanner) els.archivedListBanner.classList.add("hidden");
-      if (isSearchCalTG) renderCalendarHeaderControls();
+      if (isSearchCalAny) renderCalendarHeaderControls();
       return;
     }
 
@@ -3667,10 +3721,24 @@
     const isGoals = state.activeView === "goals";
     const isSpecial = isReport || isGoals;
     const isArchivedCustom = Boolean(customList && customList.archived);
+    const isCalAny = isCalendarViewActive();
     const isCalTimeGrid = isCalendarTimeGridActive();
-    if (!isGoals) $("goals-header-controls")?.remove();
-    if (!isCalTimeGrid) {
+    if (!isGoals) {
+      $("goals-header-controls")?.remove();
+      $("main-header")?.classList.remove("is-goals-view");
+    }
+    if (isGoals) {
+      $("main-header")?.classList.add("is-goals-view");
+      if (window.LifeCanvas && typeof window.LifeCanvas.closeCompassPopover === "function") {
+        window.LifeCanvas.closeCompassPopover();
+      }
+    }
+    if (!isCalAny) {
       $("cal-header-controls")?.remove();
+      $("main-header")?.classList.remove("is-cal-unified");
+      $("main-area")?.classList.remove("is-cal-unified");
+    }
+    if (!isCalTimeGrid) {
       $("main-header")?.classList.remove("is-cal-timegrid");
       $("main-area")?.classList.remove("is-cal-timegrid");
       closeCalendarQuickAddPopover();
@@ -3746,8 +3814,24 @@
       els.btnBgPicker.classList.remove("hidden");
       els.btnListOptions.classList.add("hidden");
       renderBgPickerInto(els.smartBgPicker, state.viewPrefs["planned"], (bgId) => updateSmartViewBg("planned", bgId));
+    } else if (state.activeView === "calendar") {
+      setTrustedSvg(els.viewIcon, "calendar");
+      els.viewTitle.textContent = t("smartCalendar");
+      els.viewSubtitle.textContent = "";
+      els.btnSuggestions.classList.add("hidden");
+      els.btnBgPicker.classList.remove("hidden");
+      els.btnListOptions.classList.add("hidden");
+      renderBgPickerInto(els.smartBgPicker, state.viewPrefs["calendar"], (bgId) => updateSmartViewBg("calendar", bgId));
+    } else if (state.activeView === "projects") {
+      setTrustedSvg(els.viewIcon, "viewBoard");
+      els.viewTitle.textContent = t("smartProjects");
+      els.viewSubtitle.textContent = t("projectsSubtitle");
+      els.btnSuggestions.classList.add("hidden");
+      els.btnBgPicker.classList.remove("hidden");
+      els.btnListOptions.classList.add("hidden");
+      renderBgPickerInto(els.smartBgPicker, state.viewPrefs["projects"], (bgId) => updateSmartViewBg("projects", bgId));
     } else if (state.activeView === "tasks") {
-      setTrustedSvg(els.viewIcon, "home");
+      setTrustedSvg(els.viewIcon, "inbox");
       els.viewTitle.textContent = t("smartTasks");
       els.viewSubtitle.textContent = t("tasksSubtitle");
       els.btnSuggestions.classList.add("hidden");
@@ -3771,7 +3855,7 @@
       renderListOptionsMenu(customList);
     }
 
-    if (isCalTimeGrid) {
+    if (isCalAny) {
       els.viewSubtitle.textContent = "";
       renderCalendarHeaderControls();
     }
@@ -3873,110 +3957,185 @@
     els.draftDeadlineClear.classList.toggle("hidden", !state.draft.deadline);
   }
 
-  function buildTaskMetaItems(task, includeSourceList = true) {
+  const META_ICONS_SVG = {
+    calendar: `<svg class="meta-svg-ic" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`,
+    clock: `<svg class="meta-svg-ic" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>`,
+    bell: `<svg class="meta-svg-ic" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>`,
+    repeat: `<svg class="meta-svg-ic" viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 2 21 6 17 10"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 22 3 18 7 14"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>`,
+    target: `<svg class="meta-svg-ic" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg>`,
+    hourglass: `<svg class="meta-svg-ic" viewBox="0 0 24 24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3c0 4 5 6 5 9s-5 5-5 9M17 3c0 4-5 6-5 9s5 5 5 9"/></svg>`
+  };
+
+  function splitLeadingEmoji(raw) {
+    const s = String(raw || "").trim();
+    const m = s.match(/^((?:[\p{Extended_Pictographic}\u2600-\u27BF]\uFE0F?(?:\u200D[\p{Extended_Pictographic}\u2600-\u27BF]\uFE0F?)*)+)\s+(.*)$/u);
+    return m ? { icon: m[1], label: m[2] } : { icon: "", label: s };
+  }
+
+  function setChipContent(el, text, iconKey, opts = {}) {
+    el.textContent = "";
+    if (opts && opts.title) {
+      el.title = opts.title;
+      el.setAttribute("aria-label", opts.title);
+    }
+    if (opts && opts.listIcon) {
+      const iconSpan = document.createElement("span");
+      iconSpan.className = "meta-list-icon";
+      iconSpan.setAttribute("aria-hidden", "true");
+      iconSpan.textContent = opts.listIcon;
+      el.appendChild(iconSpan);
+    }
+    if (iconKey && META_ICONS_SVG[iconKey]) {
+      const wrap = document.createElement("span");
+      wrap.className = "meta-svg-wrap";
+      wrap.setAttribute("aria-hidden", "true");
+      wrap.innerHTML = META_ICONS_SVG[iconKey];
+      if (wrap.firstElementChild) el.appendChild(wrap.firstElementChild);
+      if (text) {
+        const txtSpan = document.createElement("span");
+        txtSpan.className = opts && opts.ellipsis ? "meta-chip-label" : "meta-chip-text";
+        txtSpan.textContent = text;
+        el.appendChild(txtSpan);
+      }
+    } else if (opts && (opts.ellipsis || opts.listIcon) && text) {
+      const txtSpan = document.createElement("span");
+      txtSpan.className = "meta-chip-label";
+      txtSpan.textContent = text;
+      el.appendChild(txtSpan);
+    } else {
+      el.textContent = text || "";
+    }
+  }
+
+  function buildTaskMetaItems(task, includeSourceList = true, opts = {}) {
     const metaItems = [];
     const today = todayISO();
     const endDate = getTaskEnd(task);
-
-    if (task.priority && task.priority !== "none") {
-      if (task.priority === "high") {
-        metaItems.push({ text: `▲ ${t("priorityHigh")}`, cls: "priority-high" });
-      } else if (task.priority === "medium") {
-        metaItems.push({ text: `● ${t("priorityMedShort")}`, cls: "priority-medium" });
-      } else if (task.priority === "low") {
-        metaItems.push({ text: `▼ ${t("priorityLow")}`, cls: "priority-low" });
-      }
-    }
+    const isTodayContext = !state.searchQuery.trim() && (
+      state.activeView === "my-day" ||
+      (state.activeView === "planned" && opts && opts.groupKey === "today")
+    );
 
     if (getTaskStatus(task) === "in_progress") {
       metaItems.push({ text: `◑ ${t("inProgressChip")}`, cls: "in-progress" });
     }
 
-    if (includeSourceList) {
-      if (task.list_id) {
-        const lst = getListById(task.list_id);
-        if (lst) metaItems.push({ text: `${lst.icon || "☰"} ${lst.name}`, cls: "" });
-      } else if (state.activeView !== "tasks") {
-        metaItems.push({ text: `🏠 ${t("smartTasks")}`, cls: "" });
-      }
+    // Unified date + time + duration cluster (suppresses redundant "Today" in My Day / Planned Today)
+    const hasDate = Boolean(task.start_date || endDate);
+    const isOverdue = !task.completed && Boolean(endDate && endDate < today);
+    const isSingleToday = hasDate && (!task.start_date || task.start_date === today) && (!endDate || endDate === today);
+    const showDate = hasDate && (!isTodayContext || isOverdue || !isSingleToday);
+
+    const timeParts = [];
+    if (showDate) {
+      timeParts.push(I18n.formatDateRange(task.start_date, endDate, state.lang));
+    }
+    if (task.scheduled_time) {
+      timeParts.push(task.scheduled_time);
+    }
+    if (task.duration_minutes) {
+      timeParts.push(I18n.formatDuration(task.duration_minutes, state.lang));
     }
 
-    if (task.my_day_date === today && (state.activeView !== "my-day" || state.searchQuery.trim())) {
-      metaItems.push({ text: `☀ ${t("smartMyDay")}`, cls: "" });
-    }
-
-    if (task.start_date || endDate) {
-      const ref = endDate || task.start_date;
-      let cls = "";
-      if (!task.completed && endDate && endDate < today) cls = "overdue";
-      else if (ref === today) cls = "due-today";
+    if (timeParts.length > 0) {
+      let timeCls = "meta-time-cluster";
+      if (isOverdue) timeCls += " overdue";
+      else if (showDate && isSingleToday) timeCls += " due-today";
+      else if (task.scheduled_time) timeCls += " time-block";
       metaItems.push({
-        text: `📅 ${I18n.formatDateRange(task.start_date, endDate, state.lang)}`,
-        cls
+        icon: showDate ? "calendar" : "clock",
+        text: timeParts.join(" · "),
+        cls: timeCls
       });
     }
 
-    if (task.duration_minutes) {
+    const taskReminders = getTaskReminders(task);
+    if (taskReminders.length > 0 && !task.completed) {
+      const remSummary = formatReminderMetaSummary(task);
       metaItems.push({
-        text: `⏱ ${I18n.formatDuration(task.duration_minutes, state.lang)}`,
-        cls: "duration"
+        icon: "bell",
+        text: remSummary,
+        cls: "reminder is-compact-icon",
+        title: remSummary
+      });
+    }
+
+    if (task.recurrence) {
+      const recSummary = NLP.formatRecurrence(task.recurrence, state.lang);
+      metaItems.push({
+        icon: "repeat",
+        text: recSummary,
+        cls: "recurrence is-compact-icon",
+        title: recSummary
       });
     }
 
     if (task.deadline) {
       const breached = isTaskDeadlineBreached(task, today);
       metaItems.push({
-        text: `⏳ ${I18n.formatDueDate(task.deadline, state.lang)}`,
+        icon: "hourglass",
+        text: I18n.formatDueDate(task.deadline, state.lang),
         cls: breached ? "deadline-danger" : "deadline"
       });
     }
 
-    if (task.scheduled_time) {
-      metaItems.push({
-        text: `🕐 ${task.scheduled_time}`,
-        cls: "time-block"
-      });
+    if (task.my_day_date === today && !isTodayContext && (state.activeView !== "my-day" || state.searchQuery.trim())) {
+      metaItems.push({ text: `☀ ${t("smartMyDay")}`, cls: "meta-plain meta-myday" });
     }
 
-    const taskReminders = getTaskReminders(task);
-    if (taskReminders.length > 0 && !task.completed) {
-      metaItems.push({
-        text: `🔔 ${formatReminderMetaSummary(task)}`,
-        cls: "reminder"
-      });
-    }
-
-    if (task.recurrence) {
-      metaItems.push({
-        text: `🔁 ${NLP.formatRecurrence(task.recurrence, state.lang)}`,
-        cls: "recurrence"
-      });
+    if (includeSourceList) {
+      if (task.list_id) {
+        const lst = getListById(task.list_id);
+        if (lst) {
+          const parsed = splitLeadingEmoji(lst.name);
+          const listIcon = lst.icon && lst.icon !== "☰" ? lst.icon : parsed.icon;
+          const labelText = parsed.label || lst.name;
+          metaItems.push({
+            text: labelText,
+            listIcon,
+            title: labelText,
+            ellipsis: true,
+            cls: "meta-plain meta-list-name"
+          });
+        }
+      } else if (state.activeView !== "tasks") {
+        const tasksLabel = t("smartTasks");
+        metaItems.push({
+          text: tasksLabel,
+          title: tasksLabel,
+          ellipsis: true,
+          cls: "meta-plain meta-list-name"
+        });
+      }
     }
 
     if (task.goal_id) {
       const g = (state.goals || []).find((x) => x.id === task.goal_id);
       if (g) {
         metaItems.push({
-          text: `${g.icon || "🎯"} ${g.title}`,
-          cls: "goal-tag"
+          icon: "target",
+          text: g.title,
+          cls: "goal-tag",
+          title: g.title,
+          ellipsis: true
         });
       }
     }
 
     if (task.steps && task.steps.length > 0) {
       const doneSteps = task.steps.filter((s) => s.completed).length;
-      metaItems.push({ text: `☑ ${doneSteps}/${task.steps.length}`, cls: "" });
+      metaItems.push({ text: `☑ ${doneSteps}/${task.steps.length}`, cls: "meta-plain meta-steps" });
     }
 
     if (task.note && task.note.trim()) {
-      metaItems.push({ text: `📝 ${t("notesChip")}`, cls: "" });
+      metaItems.push({ text: `📝 ${t("notesChip")}`, cls: "meta-plain meta-note" });
     }
 
     return metaItems;
   }
 
   // Rendering: List View
-  function createTaskRowElement(task) {
+  function createTaskRowElement(task, opts = {}) {
     const row = document.createElement("div");
     row.className = "task-row";
     if (task.priority && task.priority !== "none") row.classList.add(`prio-${task.priority}`);
@@ -4022,7 +4181,8 @@
 
     const checkBtn = document.createElement("button");
     checkBtn.type = "button";
-    checkBtn.className = "task-checkbox" + (task.completed ? " checked" : "");
+    const prioCls = `priority-${task.priority || "none"}`;
+    checkBtn.className = `task-checkbox ${prioCls}` + (task.completed ? " checked" : "");
     checkBtn.setAttribute("aria-label", task.completed ? t("markIncompleteLabel") : t("markCompleteLabel"));
     checkBtn.addEventListener("click", (e) => {
       e.stopPropagation();
@@ -4038,7 +4198,7 @@
     content.appendChild(titleEl);
 
     const includeList = Boolean(state.searchQuery.trim()) || !state.activeView.startsWith("list:");
-    const metaItems = buildTaskMetaItems(task, includeList);
+    const metaItems = buildTaskMetaItems(task, includeList, opts);
 
     if (metaItems.length > 0) {
       const metaEl = document.createElement("div");
@@ -4046,7 +4206,7 @@
       for (const item of metaItems) {
         const span = document.createElement("span");
         span.className = "meta-chip" + (item.cls ? ` ${item.cls}` : "");
-        span.textContent = item.text;
+        setChipContent(span, item.text, item.icon, { title: item.title, ellipsis: item.ellipsis, listIcon: item.listIcon });
         metaEl.appendChild(span);
       }
       content.appendChild(metaEl);
@@ -4146,7 +4306,7 @@
     if (state.activeView === "my-day" && !task.completed && task.mit_date !== todayISO()) {
       const mitQuickBtn = document.createElement("button");
       mitQuickBtn.type = "button";
-      mitQuickBtn.className = "task-row-mit-btn";
+      mitQuickBtn.className = "task-row-mit-btn mit-promote-btn";
       setTrustedSvg(mitQuickBtn, "target");
       mitQuickBtn.title = t("mitSetBtn");
       mitQuickBtn.setAttribute("aria-label", t("mitSetBtn"));
@@ -4167,7 +4327,7 @@
     return row;
   }
 
-  function renderCollapsibleSection(label, tasks, isCollapsed, onToggle, extraClass = "", headerAction = null) {
+  function renderCollapsibleSection(label, tasks, isCollapsed, onToggle, extraClass = "", headerAction = null, rowOpts = {}) {
     const frag = document.createDocumentFragment();
     const headerRow = headerAction ? document.createElement("div") : null;
     if (headerRow) {
@@ -4199,7 +4359,7 @@
       const listDiv = document.createElement("div");
       listDiv.className = "task-group-list";
       for (const task of tasks) {
-        listDiv.appendChild(createTaskRowElement(task));
+        listDiv.appendChild(createTaskRowElement(task, rowOpts));
       }
       frag.appendChild(listDiv);
     }
@@ -4568,7 +4728,8 @@
               renderTasks();
             },
             g.extra,
-            headerAction
+            headerAction,
+            { groupKey: g.key }
           )
         );
       }
@@ -5064,6 +5225,18 @@
     positionNow();
   }
 
+  function setTriagePopoverItem(btn, iconKey, label) {
+    btn.textContent = "";
+    const ic = document.createElement("span");
+    ic.className = "triage-pop-ic";
+    ic.setAttribute("aria-hidden", "true");
+    setTrustedSvg(ic, iconKey);
+    const lbl = document.createElement("span");
+    lbl.className = "triage-pop-lbl";
+    lbl.textContent = label;
+    btn.append(ic, lbl);
+  }
+
   function openTriageOpsPopover(task, anchorEl, today) {
     closeAllPopovers();
     const { pop, positionNow } = mountFloatingMitPopover(anchorEl, "triage-action-popover");
@@ -5071,7 +5244,7 @@
     const addTodayBtn = document.createElement("button");
     addTodayBtn.type = "button";
     addTodayBtn.className = "popover-item";
-    addTodayBtn.textContent = `☀️ ${t("triageAddToOpsToday")}`;
+    setTriagePopoverItem(addTodayBtn, "sun", t("triageAddToOpsToday"));
     addTodayBtn.addEventListener("click", async (e) => {
       e.stopPropagation();
       closeMitPopover();
@@ -5082,7 +5255,7 @@
     const dismissBtn = document.createElement("button");
     dismissBtn.type = "button";
     dismissBtn.className = "popover-item";
-    dismissBtn.textContent = `✓ ${t("triageMarkHandledLater")}`;
+    setTriagePopoverItem(dismissBtn, "checkMark", t("triageMarkHandledLater"));
     dismissBtn.addEventListener("click", (e) => {
       e.stopPropagation();
       closeMitPopover();
@@ -5103,7 +5276,7 @@
     const deferBtn = document.createElement("button");
     deferBtn.type = "button";
     deferBtn.className = "popover-item";
-    deferBtn.textContent = `📅 ${t("triageDeferNextMonday")} (${formatCompactWeekdayDate(nextMonday)})`;
+    setTriagePopoverItem(deferBtn, "calendar", `${t("triageDeferNextMonday")} (${formatCompactWeekdayDate(nextMonday)})`);
     deferBtn.addEventListener("click", async (e) => {
       e.stopPropagation();
       closeMitPopover();
@@ -5114,7 +5287,7 @@
     const delBtn = document.createElement("button");
     delBtn.type = "button";
     delBtn.className = "popover-item danger";
-    delBtn.textContent = `🗑 ${t("triageDeleteTask")}`;
+    setTriagePopoverItem(delBtn, "trash", t("triageDeleteTask"));
     delBtn.addEventListener("click", async (e) => {
       e.stopPropagation();
       closeMitPopover();
@@ -5169,7 +5342,7 @@
 
     const checkBtn = document.createElement("button");
     checkBtn.type = "button";
-    checkBtn.className = "task-checkbox mit-checkbox" + (task.completed ? " checked" : "");
+    checkBtn.className = `task-checkbox mit-checkbox priority-${task.priority || "none"}` + (task.completed ? " checked" : "");
     checkBtn.setAttribute("aria-label", task.completed ? t("markIncompleteLabel") : t("markCompleteLabel"));
     checkBtn.addEventListener("click", (e) => {
       e.stopPropagation();
@@ -5187,7 +5360,7 @@
     const pills = [];
     const goalObj = task.goal_id ? goalById.get(task.goal_id) : null;
     if (goalObj) {
-      pills.push({ text: `🎯 ${goalObj.title}`, cls: "is-goal" });
+      pills.push({ icon: "target", text: goalObj.title, cls: "is-goal" });
       if (goalObj.area) {
         const aLbl = getGoalAreaLabel(goalObj.area);
         if (aLbl) pills.push({ text: `★ ${aLbl}`, cls: "is-area" });
@@ -5197,7 +5370,7 @@
       const parts = [];
       if (task.scheduled_time) parts.push(task.scheduled_time);
       if (task.duration_minutes) parts.push(I18n.formatDuration(task.duration_minutes, state.lang));
-      pills.push({ text: `🕒 ${parts.join(" · ")}`, cls: "is-time" });
+      pills.push({ icon: "clock", text: parts.join(" · "), cls: "is-time" });
     }
     if (Array.isArray(task.steps) && task.steps.length > 0) {
       const doneSteps = task.steps.filter((s) => s.completed).length;
@@ -5209,7 +5382,8 @@
       for (const p of pills) {
         const sp = document.createElement("span");
         sp.className = `mit-pill ${p.cls}`;
-        sp.textContent = p.text;
+        if (p.icon) setIconLabel(sp, p.icon, p.text);
+        else sp.textContent = p.text;
         pillRow.appendChild(sp);
       }
       body.appendChild(pillRow);
@@ -5350,19 +5524,73 @@
       sumLeft.className = "myday-triage-summary-text";
       setIconLabel(sumLeft, "inbox", t("triageSummaryLabel", triageTasks.length));
 
-      const compassQuickBtn = document.createElement("button");
-      compassQuickBtn.type = "button";
-      compassQuickBtn.className = "myday-triage-compass-btn";
-      setIconLabel(compassQuickBtn, "compass", t("lcCompassBtnLabel"));
-      compassQuickBtn.title = t("lcCompassBtnTitle");
-      compassQuickBtn.addEventListener("click", (e) => {
+      const reviewToggle = document.createElement("span");
+      reviewToggle.className = "myday-triage-review-btn";
+      reviewToggle.setAttribute("aria-hidden", "true");
+      const reviewLbl = document.createElement("span");
+      reviewLbl.textContent = t("triageReviewBtn", triageTasks.length);
+      const reviewChev = document.createElement("span");
+      reviewChev.className = "myday-triage-chev";
+      reviewChev.innerHTML = ICONS.chevronDown;
+      reviewToggle.append(reviewLbl, reviewChev);
+
+      sumEl.append(sumLeft, reviewToggle);
+      det.appendChild(sumEl);
+
+      // Slim Compass reminder strip inside expanded Triage (North Star + 3 Focus Areas)
+      const yrKey = String(new Date().getFullYear());
+      const yrVision = (state.yearVisions && state.yearVisions[yrKey]) || null;
+      const nsText = yrVision && yrVision.north_star ? String(yrVision.north_star).trim() : "";
+      const focusAreaIds = yrVision && Array.isArray(yrVision.focus_areas) ? yrVision.focus_areas.slice(0, 3) : [];
+
+      const compassBar = document.createElement("div");
+      compassBar.className = "myday-triage-compass-bar";
+
+      const compassIconBtn = document.createElement("button");
+      compassIconBtn.type = "button";
+      compassIconBtn.className = "myday-triage-compass-icon-btn";
+      compassIconBtn.title = t("lcCompassBtnTitle");
+      compassIconBtn.setAttribute("aria-label", t("lcCompassBtnTitle"));
+      setTrustedSvg(compassIconBtn, "compass");
+      compassIconBtn.addEventListener("click", (e) => {
         e.preventDefault();
         e.stopPropagation();
-        $("btn-life-compass")?.click();
+        if (window.LifeCanvas && typeof window.LifeCanvas.toggleCompassPopover === "function") {
+          window.LifeCanvas.toggleCompassPopover(compassIconBtn);
+        } else {
+          $("btn-life-compass")?.click();
+        }
       });
 
-      sumEl.append(sumLeft, compassQuickBtn);
-      det.appendChild(sumEl);
+      const compassText = document.createElement("div");
+      compassText.className = "myday-triage-compass-text";
+      if (nsText || focusAreaIds.length > 0) {
+        if (nsText) {
+          const nsSpan = document.createElement("span");
+          nsSpan.className = "myday-triage-ns";
+          nsSpan.textContent = nsText;
+          compassText.appendChild(nsSpan);
+        }
+        if (focusAreaIds.length > 0) {
+          const faWrap = document.createElement("span");
+          faWrap.className = "myday-triage-focus-areas";
+          for (const aid of focusAreaIds) {
+            const chip = document.createElement("span");
+            chip.className = "myday-triage-focus-chip";
+            chip.textContent = getGoalAreaLabel(aid) || aid;
+            faWrap.appendChild(chip);
+          }
+          compassText.appendChild(faWrap);
+        }
+      } else {
+        const emptySpan = document.createElement("span");
+        emptySpan.className = "myday-triage-compass-empty";
+        emptySpan.textContent = t("triageCompassEmptyHint");
+        compassText.appendChild(emptySpan);
+      }
+
+      compassBar.append(compassIconBtn, compassText);
+      det.appendChild(compassBar);
 
       const triageList = document.createElement("div");
       triageList.className = "myday-triage-list";
@@ -5400,7 +5628,7 @@
         const btnNo = document.createElement("button");
         btnNo.type = "button";
         btnNo.className = "triage-dec-btn is-no";
-        btnNo.textContent = `✕ ${t("triageBtnNo")}`;
+        setIconLabel(btnNo, "close", t("triageBtnNo"));
         btnNo.addEventListener("click", (e) => {
           e.stopPropagation();
           openTriageNoPopover(tTask, btnNo, today);
@@ -5524,8 +5752,9 @@
     if (groupMode === "list") {
       columns.push({
         key: "__tasks__",
-        title: `🏠 ${t("smartTasks")}`,
+        title: `📥 ${t("smartTasks")}`,
         dotClass: "todo",
+        accentColor: getListVisualColor(null),
         patchOnDrop: { list_id: null },
         defaultCreate: { list_id: null },
         items: sortTasks(filtered.filter((task) => task.list_id === null))
@@ -5535,6 +5764,7 @@
           key: lst.id,
           title: `${lst.icon || "☰"} ${lst.name}`,
           dotClass: "in_progress",
+          accentColor: getListVisualColor(lst.id),
           patchOnDrop: { list_id: lst.id },
           defaultCreate: { list_id: lst.id },
           items: sortTasks(filtered.filter((task) => task.list_id === lst.id))
@@ -5546,6 +5776,7 @@
           key: "todo",
           title: t("colTodo"),
           dotClass: "todo",
+          accentColor: "#5b8def",
           patchOnDrop: { status: "todo" },
           defaultCreate: { status: "todo" },
           items: sortTasks(filtered.filter((task) => getTaskStatus(task) === "todo"))
@@ -5554,6 +5785,7 @@
           key: "in_progress",
           title: t("colInProgress"),
           dotClass: "in_progress",
+          accentColor: "#e59a24",
           patchOnDrop: { status: "in_progress" },
           defaultCreate: { status: "in_progress" },
           items: sortTasks(filtered.filter((task) => getTaskStatus(task) === "in_progress"))
@@ -5562,6 +5794,7 @@
           key: "done",
           title: t("colDone"),
           dotClass: "done",
+          accentColor: "#2ea86b",
           patchOnDrop: { status: "done" },
           defaultCreate: { status: "done" },
           items: sortTasks(filtered.filter((task) => getTaskStatus(task) === "done"))
@@ -5575,6 +5808,10 @@
     for (const col of columns) {
       const colEl = document.createElement("div");
       colEl.className = "board-column";
+      colEl.dataset.colKey = col.key;
+      if (col.accentColor) {
+        colEl.style.setProperty("--board-col-accent", col.accentColor);
+      }
 
       colEl.addEventListener("dragover", (e) => {
         e.preventDefault();
@@ -5697,7 +5934,7 @@
 
     const cb = document.createElement("button");
     cb.type = "button";
-    cb.className = "task-checkbox" + (task.completed ? " checked" : "");
+    cb.className = `task-checkbox priority-${task.priority || "none"}` + (task.completed ? " checked" : "");
     cb.addEventListener("click", (e) => {
       e.stopPropagation();
       toggleTaskCompleted(task, cb);
@@ -5730,7 +5967,7 @@
       for (const m of meta) {
         const span = document.createElement("span");
         span.className = "meta-chip" + (m.cls ? ` ${m.cls}` : "");
-        span.textContent = m.text;
+        setChipContent(span, m.text, m.icon, { title: m.title, ellipsis: m.ellipsis, listIcon: m.listIcon });
         metaEl.appendChild(span);
       }
       card.appendChild(metaEl);
@@ -6002,9 +6239,13 @@
     return out;
   }
 
-  function isCalendarTimeGridActive() {
+  function isCalendarViewActive() {
     const isSpecial = !state.searchQuery.trim() && (state.activeView === "weekly-report" || state.activeView === "goals");
-    return !isSpecial && getViewMode() === "calendar" && (state.calendarMode === "day" || state.calendarMode === "week");
+    return !isSpecial && getViewMode() === "calendar";
+  }
+
+  function isCalendarTimeGridActive() {
+    return isCalendarViewActive() && (state.calendarMode === "day" || state.calendarMode === "week");
   }
 
   function formatCalendarTaskTitle(task) {
@@ -6409,16 +6650,22 @@
     const mainArea = $("main-area");
     if (!mainHeader) return;
 
-    if (!isCalendarTimeGridActive()) {
+    if (!isCalendarViewActive()) {
+      mainHeader.classList.remove("is-cal-unified");
+      mainArea?.classList.remove("is-cal-unified");
       mainHeader.classList.remove("is-cal-timegrid");
       mainArea?.classList.remove("is-cal-timegrid");
       return;
     }
 
-    mainHeader.classList.add("is-cal-timegrid");
-    mainArea?.classList.add("is-cal-timegrid");
+    const isTimeGrid = isCalendarTimeGridActive();
+    mainHeader.classList.add("is-cal-unified");
+    mainArea?.classList.add("is-cal-unified");
+    mainHeader.classList.toggle("is-cal-timegrid", isTimeGrid);
+    mainArea?.classList.toggle("is-cal-timegrid", isTimeGrid);
 
     if (!state.calendarCursor) state.calendarCursor = todayISO();
+    const cursorDt = parseISODate(state.calendarCursor);
     const customList = getActiveCustomList();
     const isArchivedCustom = Boolean(customList && customList.archived);
 
@@ -6426,23 +6673,12 @@
     host.id = "cal-header-controls";
     host.className = "cal-header-controls";
 
-    // Left-center navigation group: < Today > + Smart Week/Day Title
+    // Google Calendar style navigation group: [Today] [<] [>] + Period Title
     const navGroup = document.createElement("div");
     navGroup.className = "cal-hdr-nav";
 
     const navPills = document.createElement("div");
     navPills.className = "cal-nav-cluster";
-
-    const btnPrev = document.createElement("button");
-    btnPrev.type = "button";
-    btnPrev.className = "toolbar-btn cal-nav-icon-btn";
-    btnPrev.setAttribute("aria-label", "Previous");
-    setTrustedSvg(btnPrev, "chevronLeft");
-    btnPrev.addEventListener("click", () => {
-      state.calendarCursor = addDaysISO(state.calendarCursor, state.calendarMode === "day" ? -1 : -7);
-      renderHeader();
-      renderTasks();
-    });
 
     const btnToday = document.createElement("button");
     btnToday.type = "button";
@@ -6455,18 +6691,34 @@
       renderTasks();
     });
 
+    const shiftCursor = (dir) => {
+      if (state.calendarMode === "day") {
+        state.calendarCursor = addDaysISO(state.calendarCursor, dir);
+      } else if (state.calendarMode === "week") {
+        state.calendarCursor = addDaysISO(state.calendarCursor, dir * 7);
+      } else {
+        const d = new Date(cursorDt.getFullYear(), cursorDt.getMonth() + dir, 1);
+        state.calendarCursor = toISODate(d);
+      }
+      renderHeader();
+      renderTasks();
+    };
+
+    const btnPrev = document.createElement("button");
+    btnPrev.type = "button";
+    btnPrev.className = "toolbar-btn cal-nav-icon-btn";
+    btnPrev.setAttribute("aria-label", "Previous");
+    setTrustedSvg(btnPrev, "chevronLeft");
+    btnPrev.addEventListener("click", () => shiftCursor(-1));
+
     const btnNext = document.createElement("button");
     btnNext.type = "button";
     btnNext.className = "toolbar-btn cal-nav-icon-btn";
     btnNext.setAttribute("aria-label", "Next");
     setTrustedSvg(btnNext, "chevronRight");
-    btnNext.addEventListener("click", () => {
-      state.calendarCursor = addDaysISO(state.calendarCursor, state.calendarMode === "day" ? 1 : 7);
-      renderHeader();
-      renderTasks();
-    });
+    btnNext.addEventListener("click", () => shiftCursor(1));
 
-    navPills.append(btnPrev, btnToday, btnNext);
+    navPills.append(btnToday, btnPrev, btnNext);
 
     const titleInfo = getCalendarTitleInfo();
     const titleEl = document.createElement("span");
@@ -6476,11 +6728,13 @@
 
     navGroup.append(navPills, titleEl);
 
-    // Right action cluster: [+ Add task (ONLY when side rail collapsed)] [✨ AI parse] [Sync] [Steps] [Day|Week|Month]
+    // Right action cluster:
+    // Desktop: [+ Add task (when rail collapsed)] [Week ▾] [⋯]
+    // Mobile:  Segmented Day | Week | Month (unchanged)
     const actionGroup = document.createElement("div");
     actionGroup.className = "cal-hdr-actions";
 
-    if (state.calSideRailCollapsed && !isArchivedCustom && !state.searchQuery.trim()) {
+    if (isTimeGrid && state.calSideRailCollapsed && !isArchivedCustom && !state.searchQuery.trim()) {
       const btnQuickAdd = document.createElement("button");
       btnQuickAdd.type = "button";
       btnQuickAdd.id = "btn-cal-quick-add";
@@ -6498,75 +6752,178 @@
       actionGroup.appendChild(btnQuickAdd);
     }
 
-    if (!isArchivedCustom && !state.searchQuery.trim()) {
-      const btnAi = document.createElement("button");
-      btnAi.type = "button";
-      btnAi.id = "btn-cal-ai-parse";
-      btnAi.className = "toolbar-btn cal-hdr-ai-btn";
-      btnAi.title = t("aiParseBtnTitle");
-      const spIcon = document.createElement("span");
-      spIcon.setAttribute("aria-hidden", "true");
-      setTrustedSvg(spIcon, "sparkles");
-      const spText = document.createElement("span");
-      spText.textContent = t("aiParseBtnLabel");
-      btnAi.append(spIcon, spText);
-      btnAi.addEventListener("click", (e) => {
-        e.stopPropagation();
-        openAiParseModalFlow();
-      });
-      actionGroup.appendChild(btnAi);
-    }
-
-    const hasExtCals = (state.externalCalendars || []).length > 0;
-    const btnSync = document.createElement("button");
-    btnSync.type = "button";
-    btnSync.className = "toolbar-btn cal-sync-btn cal-hdr-sync-btn";
-    btnSync.title = hasExtCals ? t("calSyncBtn") : t("calNoExtHint");
-    const syncIcon = document.createElement("span");
-    syncIcon.setAttribute("aria-hidden", "true");
-    setTrustedSvg(syncIcon, "sync");
-    const syncLbl = document.createElement("span");
-    syncLbl.className = "cal-sync-text-full";
-    syncLbl.textContent = hasExtCals ? t("calSyncBtn").replace(/^↻\s*/, "") : t("calNoExtHint");
-    const syncShort = document.createElement("span");
-    syncShort.className = "cal-sync-text-short";
-    syncShort.textContent = hasExtCals ? t("calSyncShort") : t("calConnectShort");
-    btnSync.append(syncIcon, syncLbl, syncShort);
-    btnSync.addEventListener("click", () => {
-      if (hasExtCals) {
-        syncAllExternalCalendars(btnSync);
-      } else {
-        renderExternalCalendarsSettings();
-        loadExternalCalendars();
-        els.settingsModal.classList.remove("hidden");
-      }
-    });
-    actionGroup.appendChild(btnSync);
-
-    // Separate Steps toggle button (distinct from Day | Week | Month)
-    const btnSteps = document.createElement("button");
-    btnSteps.type = "button";
-    btnSteps.className = "toolbar-btn cal-hdr-steps-btn" + (state.showCalendarSteps ? " active" : "");
-    btnSteps.title = `${t("calToggleStepsTitle")} (${t("toggleStepsBtn")})`;
-    btnSteps.setAttribute("aria-pressed", String(state.showCalendarSteps));
-    setTrustedSvg(btnSteps, "stepsToggle");
-    btnSteps.addEventListener("click", () => {
-      state.showCalendarSteps = !state.showCalendarSteps;
-      localStorage.setItem("localTodo.calSteps", String(state.showCalendarSteps));
-      renderHeader();
-      renderTasks();
-    });
-    actionGroup.appendChild(btnSteps);
-
-    // Segmented Day | Week | Month
-    const seg = document.createElement("div");
-    seg.className = "fluent-segmented cal-mode-seg";
-    seg.setAttribute("role", "group");
-    for (const m of [
+    const modeItems = [
       { id: "day", label: t("calDay") },
       { id: "week", label: t("calWeek") },
       { id: "month", label: t("calMonth") }
-    ]) {
+    ];
+    const activeModeItem = modeItems.find((m) => m.id === state.calendarMode) || modeItems[1];
+
+    // Desktop Mode Dropdown ([Week ▾])
+    const modeDropWrap = document.createElement("div");
+    modeDropWrap.className = "dropdown-wrap cal-mode-dropdown-wrap";
+    const btnModeDrop = document.createElement("button");
+    btnModeDrop.type = "button";
+    btnModeDrop.id = "btn-cal-mode-dropdown";
+    btnModeDrop.className = "toolbar-btn cal-mode-dropdown-btn";
+    btnModeDrop.setAttribute("aria-haspopup", "menu");
+    btnModeDrop.setAttribute("aria-expanded", "false");
+    const modeTxt = document.createElement("span");
+    modeTxt.textContent = activeModeItem.label;
+    const modeChev = document.createElement("span");
+    modeChev.className = "cal-mode-chev";
+    modeChev.setAttribute("aria-hidden", "true");
+    modeChev.innerHTML = `<svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8l4 4 4-4"/></svg>`;
+    btnModeDrop.append(modeTxt, modeChev);
+
+    const modeMenu = document.createElement("div");
+    modeMenu.id = "cal-mode-menu";
+    modeMenu.className = "popover-menu cal-mode-menu hidden";
+    modeMenu.setAttribute("role", "menu");
+    for (const m of modeItems) {
+      const item = document.createElement("button");
+      item.type = "button";
+      item.className = "popover-item cal-mode-menu-item" + (state.calendarMode === m.id ? " active" : "");
+      item.setAttribute("role", "menuitem");
+      const lblSpan = document.createElement("span");
+      lblSpan.textContent = m.label;
+      item.appendChild(lblSpan);
+      if (state.calendarMode === m.id) {
+        const chk = document.createElement("span");
+        chk.className = "cal-menu-check";
+        chk.textContent = "✓";
+        item.appendChild(chk);
+      }
+      item.addEventListener("click", (e) => {
+        e.stopPropagation();
+        state.calendarMode = m.id;
+        localStorage.setItem("localTodo.calMode", m.id);
+        closeCalendarQuickAddPopover();
+        closeAllPopovers();
+        renderHeader();
+        renderTasks();
+      });
+      modeMenu.appendChild(item);
+    }
+    btnModeDrop.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const willOpen = modeMenu.classList.contains("hidden");
+      closeAllPopovers();
+      if (willOpen) {
+        modeMenu.classList.remove("hidden");
+        btnModeDrop.setAttribute("aria-expanded", "true");
+      }
+    });
+    modeMenu.addEventListener("click", (e) => e.stopPropagation());
+    modeDropWrap.append(btnModeDrop, modeMenu);
+    actionGroup.appendChild(modeDropWrap);
+
+    // Desktop Calendar Overflow Menu ([⋯])
+    const hasExtCals = (state.externalCalendars || []).length > 0;
+    const calMoreWrap = document.createElement("div");
+    calMoreWrap.className = "dropdown-wrap cal-more-wrap";
+    const btnCalMore = document.createElement("button");
+    btnCalMore.type = "button";
+    btnCalMore.id = "btn-cal-more";
+    btnCalMore.className = "toolbar-btn cal-more-btn";
+    btnCalMore.title = t("calMoreTitle");
+    btnCalMore.setAttribute("aria-label", t("calMoreTitle"));
+    btnCalMore.setAttribute("aria-haspopup", "menu");
+    btnCalMore.setAttribute("aria-expanded", "false");
+    btnCalMore.innerHTML = `<svg class="ui-svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><circle cx="4.5" cy="10" r="1.45"/><circle cx="10" cy="10" r="1.45"/><circle cx="15.5" cy="10" r="1.45"/></svg>`;
+
+    const calMoreMenu = document.createElement("div");
+    calMoreMenu.id = "cal-more-menu";
+    calMoreMenu.className = "popover-menu cal-more-menu hidden";
+    calMoreMenu.setAttribute("role", "menu");
+
+    const addCalMenuItem = (label, onClick, { iconKey = null, checked = null } = {}) => {
+      const it = document.createElement("button");
+      it.type = "button";
+      it.className = "popover-item cal-more-item";
+      it.setAttribute("role", "menuitem");
+      if (iconKey) {
+        const ic = document.createElement("span");
+        ic.className = "cal-more-ic";
+        ic.setAttribute("aria-hidden", "true");
+        setTrustedSvg(ic, iconKey);
+        it.appendChild(ic);
+      }
+      const sp = document.createElement("span");
+      sp.className = "cal-more-lbl";
+      sp.textContent = label;
+      it.appendChild(sp);
+      if (checked !== null) {
+        const chk = document.createElement("span");
+        chk.className = "cal-menu-check" + (checked ? " is-on" : "");
+        chk.textContent = checked ? "✓" : "";
+        it.appendChild(chk);
+      }
+      it.addEventListener("click", (e) => {
+        e.stopPropagation();
+        closeAllPopovers();
+        onClick();
+      });
+      calMoreMenu.appendChild(it);
+    };
+
+    if (!isArchivedCustom && !state.searchQuery.trim()) {
+      addCalMenuItem(t("aiParseBtnLabel"), () => openAiParseModalFlow(), { iconKey: "sparkles" });
+    }
+    addCalMenuItem(
+      hasExtCals ? t("calSyncBtn").replace(/^↻\s*/, "") : t("calNoExtHint"),
+      () => {
+        if (hasExtCals) {
+          syncAllExternalCalendars(btnCalMore);
+        } else {
+          renderExternalCalendarsSettings();
+          loadExternalCalendars();
+          els.settingsModal.classList.remove("hidden");
+        }
+      },
+      { iconKey: "sync" }
+    );
+    const sep = document.createElement("div");
+    sep.className = "popover-divider";
+    calMoreMenu.appendChild(sep);
+    addCalMenuItem(
+      t("calToggleStepsTitle"),
+      () => {
+        state.showCalendarSteps = !state.showCalendarSteps;
+        localStorage.setItem("localTodo.calSteps", String(state.showCalendarSteps));
+        renderHeader();
+        renderTasks();
+      },
+      { iconKey: "stepsToggle", checked: Boolean(state.showCalendarSteps) }
+    );
+    addCalMenuItem(
+      t("calHideListPrefix"),
+      () => {
+        state.calHideListPrefix = !state.calHideListPrefix;
+        localStorage.setItem("localTodo.calHideListPrefix", String(state.calHideListPrefix));
+        renderTasks();
+      },
+      { iconKey: "tagFilter", checked: Boolean(state.calHideListPrefix) }
+    );
+
+    btnCalMore.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const willOpen = calMoreMenu.classList.contains("hidden");
+      closeAllPopovers();
+      if (willOpen) {
+        calMoreMenu.classList.remove("hidden");
+        btnCalMore.setAttribute("aria-expanded", "true");
+      }
+    });
+    calMoreMenu.addEventListener("click", (e) => e.stopPropagation());
+    calMoreWrap.append(btnCalMore, calMoreMenu);
+    actionGroup.appendChild(calMoreWrap);
+
+    // Segmented Day | Week | Month (kept for Mobile <= 768px untouched)
+    const seg = document.createElement("div");
+    seg.className = "fluent-segmented cal-mode-seg cal-mobile-only-seg";
+    seg.setAttribute("role", "group");
+    for (const m of modeItems) {
       const b = document.createElement("button");
       b.type = "button";
       b.className = "fluent-seg-btn" + (state.calendarMode === m.id ? " active" : "");
@@ -6603,7 +6960,7 @@
 
   function renderTimeGridCalendarView(days, calFiltered, unscheduledTasks, opts = {}) {
     const HOUR_PX = 56;
-    const GRID_TOP_PAD = 12;
+    const GRID_TOP_PAD = 20;
     const today = todayISO();
     const isDay = days.length === 1;
     const isEmbedded = Boolean(opts && opts.containerEl);
@@ -6876,68 +7233,36 @@
         col.appendChild(nowLine);
       }
 
-      // Drag-to-Create Time-Block on empty slot (15-min snap, custom duration!)
+      // Drag-to-Create (mouse) & Tap-to-Create (touch, preserving smooth vertical scroll)
       col.addEventListener("selectstart", (e) => e.preventDefault());
       col.addEventListener("pointerdown", (e) => {
-        if (e.button !== 0) return;
+        if (!e.isPrimary || e.button !== 0) return;
         if (e.target.closest(".tg-event-block, .tg-resize-handle, .tg-quick-create-popover")) return;
 
-        e.preventDefault();
-        if (window.getSelection) {
-          try { window.getSelection().removeAllRanges(); } catch (_) {}
-        }
-
-        document.querySelectorAll(".tg-quick-create-popover, .tg-create-ghost").forEach((el) => el.remove());
-
+        const isTouch = e.pointerType === "touch";
         const anchorMin = getSnappedMinutesFromEvent(e);
+        const startX = e.clientX;
         const startY = e.clientY;
-        let hasDragged = false;
-        let curStart = anchorMin;
-        let curEnd = Math.min(24 * 60, anchorMin + 30);
 
-        const ghost = document.createElement("div");
-        ghost.className = "tg-create-ghost";
-        const updateGhost = () => {
-          const dur = Math.max(15, curEnd - curStart);
-          ghost.style.top = `${(curStart / 60) * HOUR_PX + GRID_TOP_PAD}px`;
-          ghost.style.height = `${Math.max(18, (dur / 60) * HOUR_PX - 2)}px`;
-          ghost.textContent = `${minutesToHHMM(curStart)}–${minutesToHHMM(curEnd)} (${I18n.formatDuration(dur, state.lang)})`;
-        };
+        const openQuickCreatePopover = (startMin, initEndMin) => {
+          document.querySelectorAll(".tg-quick-create-popover, .tg-create-ghost").forEach((el) => el.remove());
 
-        const onMove = (mv) => {
-          mv.preventDefault();
-          if (window.getSelection) {
-            try { window.getSelection().removeAllRanges(); } catch (_) {}
-          }
-          if (!hasDragged && Math.abs(mv.clientY - startY) < 8) return;
-          if (!hasDragged) {
-            hasDragged = true;
-            col.appendChild(ghost);
-          }
-          const dragMin = getSnappedMinutesFromEvent(mv);
-          if (dragMin >= anchorMin) {
-            curStart = anchorMin;
-            curEnd = Math.min(24 * 60, Math.max(anchorMin + 15, dragMin));
-          } else {
-            curStart = Math.max(0, dragMin);
-            curEnd = Math.min(24 * 60, Math.max(curStart + 15, anchorMin));
-          }
-          updateGhost();
-        };
+          let curStart = startMin;
+          let curEnd = Math.min(24 * 60, Math.max(startMin + 15, initEndMin));
+          let durationMinutes = Math.max(15, curEnd - curStart);
 
-        const onUp = () => {
-          document.removeEventListener("pointermove", onMove);
-          document.removeEventListener("pointerup", onUp);
-          if (window.getSelection) {
-            try { window.getSelection().removeAllRanges(); } catch (_) {}
-          }
-          if (!hasDragged) return;
+          const ghost = document.createElement("div");
+          ghost.className = "tg-create-ghost";
+          const syncGhost = () => {
+            curEnd = Math.min(24 * 60, curStart + durationMinutes);
+            ghost.style.top = `${(curStart / 60) * HOUR_PX + GRID_TOP_PAD}px`;
+            ghost.style.height = `${Math.max(18, (durationMinutes / 60) * HOUR_PX - 2)}px`;
+            ghost.textContent = `${minutesToHHMM(curStart)}–${minutesToHHMM(curEnd)} (${I18n.formatDuration(durationMinutes, state.lang)})`;
+          };
+          syncGhost();
+          col.appendChild(ghost);
 
-          const startMin = curStart;
-          const durationMinutes = Math.max(15, curEnd - curStart);
-          const startHHMM = minutesToHHMM(startMin);
-          const endHHMM = minutesToHHMM(curEnd);
-
+          const startHHMM = minutesToHHMM(curStart);
           const pop = document.createElement("form");
           pop.className = "tg-quick-create-popover";
           pop.addEventListener("pointerdown", (ev) => ev.stopPropagation());
@@ -6945,7 +7270,33 @@
 
           const meta = document.createElement("div");
           meta.className = "tg-qc-meta";
-          meta.textContent = `🕐 ${I18n.formatDueDate(dayISO, state.lang)} · ${startHHMM}–${endHHMM} (${I18n.formatDuration(durationMinutes, state.lang)})`;
+          const syncMeta = () => {
+            meta.textContent = `🕐 ${I18n.formatDueDate(dayISO, state.lang)} · ${startHHMM}–${minutesToHHMM(curEnd)} (${I18n.formatDuration(durationMinutes, state.lang)})`;
+          };
+          syncMeta();
+
+          const durRow = document.createElement("div");
+          durRow.className = "tg-qc-dur-row";
+          const durChips = [
+            { mins: 30, label: state.lang === "vi" ? "30p" : "30m" },
+            { mins: 60, label: state.lang === "vi" ? "1g" : "1h" },
+            { mins: 90, label: state.lang === "vi" ? "1.5g" : "1.5h" }
+          ];
+          const durBtnEls = [];
+          for (const dc of durChips) {
+            const db = document.createElement("button");
+            db.type = "button";
+            db.className = "tg-qc-dur-chip" + (durationMinutes === dc.mins ? " active" : "");
+            db.textContent = dc.label;
+            db.addEventListener("click", () => {
+              durationMinutes = dc.mins;
+              syncGhost();
+              syncMeta();
+              durBtnEls.forEach((b, idx) => b.classList.toggle("active", durChips[idx].mins === durationMinutes));
+            });
+            durBtnEls.push(db);
+            durRow.appendChild(db);
+          }
 
           const inp = document.createElement("input");
           inp.type = "text";
@@ -6965,12 +7316,12 @@
           saveBtn.className = "primary-btn goal-small-btn";
           saveBtn.textContent = t("calDragCreateSave");
           btns.append(cancelBtn, saveBtn);
-          pop.append(meta, inp, btns);
+          pop.append(meta, durRow, inp, btns);
 
           const cleanup = () => {
             pop.remove();
             ghost.remove();
-            document.removeEventListener("mousedown", outsideHandler, true);
+            document.removeEventListener("pointerdown", outsideHandler, true);
           };
           const outsideHandler = (ev) => {
             if (!pop.contains(ev.target)) cleanup();
@@ -6987,36 +7338,137 @@
             ev.preventDefault();
             const titleVal = inp.value.trim();
             if (!titleVal) return;
+            const finalDur = durationMinutes;
             cleanup();
             await createTaskWithSmartDefaults(titleVal, {
               start_date: dayISO,
               end_date: dayISO,
               scheduled_time: startHHMM,
-              duration_minutes: durationMinutes
+              duration_minutes: finalDur
             });
             notifyEmbeddedMutate();
           });
 
           document.body.appendChild(pop);
-          const gRect = ghost.getBoundingClientRect();
-          const popW = pop.offsetWidth || 270;
-          const popH = pop.offsetHeight || 132;
-          let left = gRect.right + 10;
-          if (left + popW > window.innerWidth - 12) {
-            left = Math.max(12, gRect.left - popW - 10);
+          const popH = pop.offsetHeight || 164;
+          if (window.innerWidth <= 768) {
+            const vv = window.visualViewport;
+            const vh = vv ? vv.height : window.innerHeight;
+            const vt = vv ? vv.offsetTop : 0;
+            pop.style.left = "16px";
+            pop.style.right = "16px";
+            pop.style.margin = "0 auto";
+            pop.style.width = "auto";
+            pop.style.maxWidth = "360px";
+            const topPx = Math.max(16, Math.round(vt + Math.min(vh * 0.22, Math.max(16, vh - popH - 24))));
+            pop.style.top = `${topPx}px`;
+          } else {
+            const gRect = ghost.getBoundingClientRect();
+            const popW = pop.offsetWidth || 274;
+            let left = gRect.right + 10;
+            if (left + popW > window.innerWidth - 12) {
+              left = Math.max(12, gRect.left - popW - 10);
+            }
+            const top = Math.max(12, Math.min(gRect.top, window.innerHeight - popH - 12));
+            pop.style.left = `${left}px`;
+            pop.style.top = `${top}px`;
           }
-          let top = Math.max(12, Math.min(gRect.top, window.innerHeight - popH - 12));
-          pop.style.left = `${left}px`;
-          pop.style.top = `${top}px`;
 
           setTimeout(() => {
             inp.focus();
-            document.addEventListener("mousedown", outsideHandler, true);
-          }, 10);
+            document.addEventListener("pointerdown", outsideHandler, true);
+          }, 15);
+        };
+
+        if (isTouch) {
+          const scrollWrap = col.closest(".tg-body-scroll, .main-scroll");
+          const scrollBefore = scrollWrap ? scrollWrap.scrollTop : 0;
+          let moved = false;
+          const onTouchMove = (mv) => {
+            if (!mv.isPrimary) return;
+            if (Math.abs(mv.clientX - startX) > 10 || Math.abs(mv.clientY - startY) > 10) {
+              moved = true;
+            }
+          };
+          const cleanupTouch = () => {
+            document.removeEventListener("pointermove", onTouchMove);
+            document.removeEventListener("pointerup", onTouchUp);
+            document.removeEventListener("pointercancel", onTouchCancel);
+          };
+          const onTouchCancel = () => {
+            moved = true;
+            cleanupTouch();
+          };
+          const onTouchUp = (up) => {
+            if (!up.isPrimary) return;
+            cleanupTouch();
+            const scrollAfter = scrollWrap ? scrollWrap.scrollTop : 0;
+            if (moved || Math.abs(scrollAfter - scrollBefore) > 4) return;
+            openQuickCreatePopover(anchorMin, Math.min(24 * 60, anchorMin + 60));
+          };
+          document.addEventListener("pointermove", onTouchMove, { passive: true });
+          document.addEventListener("pointerup", onTouchUp);
+          document.addEventListener("pointercancel", onTouchCancel);
+          return;
+        }
+
+        e.preventDefault();
+        if (window.getSelection) {
+          try { window.getSelection().removeAllRanges(); } catch (_) {}
+        }
+
+        document.querySelectorAll(".tg-quick-create-popover, .tg-create-ghost").forEach((el) => el.remove());
+
+        let hasDragged = false;
+        let curStart = anchorMin;
+        let curEnd = Math.min(24 * 60, anchorMin + 30);
+
+        const dragGhost = document.createElement("div");
+        dragGhost.className = "tg-create-ghost";
+        const updateGhost = () => {
+          const dur = Math.max(15, curEnd - curStart);
+          dragGhost.style.top = `${(curStart / 60) * HOUR_PX + GRID_TOP_PAD}px`;
+          dragGhost.style.height = `${Math.max(18, (dur / 60) * HOUR_PX - 2)}px`;
+          dragGhost.textContent = `${minutesToHHMM(curStart)}–${minutesToHHMM(curEnd)} (${I18n.formatDuration(dur, state.lang)})`;
+        };
+
+        const onMove = (mv) => {
+          if (!mv.isPrimary) return;
+          mv.preventDefault();
+          if (window.getSelection) {
+            try { window.getSelection().removeAllRanges(); } catch (_) {}
+          }
+          if (!hasDragged && Math.abs(mv.clientY - startY) < 8) return;
+          if (!hasDragged) {
+            hasDragged = true;
+            col.appendChild(dragGhost);
+          }
+          const dragMin = getSnappedMinutesFromEvent(mv);
+          if (dragMin >= anchorMin) {
+            curStart = anchorMin;
+            curEnd = Math.min(24 * 60, Math.max(anchorMin + 15, dragMin));
+          } else {
+            curStart = Math.max(0, dragMin);
+            curEnd = Math.min(24 * 60, Math.max(curStart + 15, anchorMin));
+          }
+          updateGhost();
+        };
+
+        const onUp = (up) => {
+          if (!up.isPrimary) return;
+          document.removeEventListener("pointermove", onMove);
+          document.removeEventListener("pointerup", onUp);
+          document.removeEventListener("pointercancel", onUp);
+          if (window.getSelection) {
+            try { window.getSelection().removeAllRanges(); } catch (_) {}
+          }
+          if (!hasDragged) return;
+          openQuickCreatePopover(curStart, curEnd);
         };
 
         document.addEventListener("pointermove", onMove);
         document.addEventListener("pointerup", onUp);
+        document.addEventListener("pointercancel", onUp);
       });
 
       // Collect external timed events + timed tasks for this day
@@ -7432,6 +7884,280 @@
   }
 
   // Rendering: Calendar View
+  function renderMobileMonthCalendarView(days, cursorDt, calFiltered, today) {
+    const cursorMonth = cursorDt.getMonth();
+    const cursorYear = cursorDt.getFullYear();
+    const firstOfMonthISO = toISODate(new Date(cursorYear, cursorMonth, 1));
+    const daySet = new Set(days);
+
+    if (!state.calendarSelectedDay || !daySet.has(state.calendarSelectedDay)) {
+      state.calendarSelectedDay = (today.slice(0, 7) === firstOfMonthISO.slice(0, 7) && daySet.has(today))
+        ? today
+        : firstOfMonthISO;
+    }
+
+    const scheduledTasks = calFiltered.filter((task) => Boolean(getTaskEnd(task) || task.start_date));
+    const deadlineTasks = calFiltered.filter((task) => Boolean(task.deadline));
+    const sortedFiltered = sortTasks(calFiltered);
+
+    const getDayBundle = (dayISO) => {
+      const extEvents = (state.externalEvents || []).filter(
+        (ev) => ev.start_date <= dayISO && ev.end_date >= dayISO
+      );
+      const dayTasks = sortTasks(
+        scheduledTasks.filter((task) => {
+          const s = task.start_date || getTaskEnd(task);
+          const e = getTaskEnd(task) || task.start_date;
+          return dayISO >= s && dayISO <= e;
+        })
+      );
+      const renderedIds = new Set(dayTasks.map((tk) => tk.id));
+      const dayDeadlines = sortTasks(
+        deadlineTasks.filter((task) => task.deadline === dayISO && !renderedIds.has(task.id))
+      );
+      const daySteps = [];
+      if (state.showCalendarSteps) {
+        for (const tk of sortedFiltered) {
+          for (const st of (tk.steps || [])) {
+            if (st.deadline === dayISO) {
+              daySteps.push({ task: tk, step: st });
+            }
+          }
+        }
+      }
+      return { extEvents, dayTasks, dayDeadlines, daySteps };
+    };
+
+    const card = document.createElement("div");
+    card.className = "cal-mobile-month-card";
+
+    const weekdaysRow = document.createElement("div");
+    weekdaysRow.className = "cal-mobile-weekdays";
+    for (const wd of I18n.getWeekdaysShort(state.lang)) {
+      const cell = document.createElement("div");
+      cell.className = "cal-mobile-weekday";
+      cell.textContent = wd;
+      weekdaysRow.appendChild(cell);
+    }
+
+    const grid = document.createElement("div");
+    grid.className = "cal-mobile-month-grid";
+
+    const agendaWrap = document.createElement("div");
+    agendaWrap.className = "cal-mobile-agenda";
+
+    const openQuickAddForDay = (dayISO) => {
+      state.draft.dueDate = dayISO;
+      renderDraftOptions();
+      openMobileAddSheet();
+    };
+
+    const renderAgenda = (dayISO) => {
+      agendaWrap.textContent = "";
+      const { extEvents, dayTasks, dayDeadlines, daySteps } = getDayBundle(dayISO);
+      const totalCount = extEvents.length + dayTasks.length + dayDeadlines.length + daySteps.length;
+
+      const hdr = document.createElement("div");
+      hdr.className = "cal-mobile-agenda-head";
+
+      const titleWrap = document.createElement("div");
+      titleWrap.className = "cal-mobile-agenda-title-wrap";
+      const titleEl = document.createElement("h3");
+      titleEl.className = "cal-mobile-agenda-title";
+      titleEl.textContent = I18n.formatCalendarDayTitle(dayISO, state.lang);
+      const badge = document.createElement("span");
+      badge.className = "cal-mobile-agenda-count";
+      badge.textContent = String(totalCount);
+      titleWrap.append(titleEl, badge);
+
+      const addBtn = document.createElement("button");
+      addBtn.type = "button";
+      addBtn.className = "cal-mobile-agenda-add";
+      addBtn.title = t("calAddOnDay");
+      addBtn.setAttribute("aria-label", t("calAddOnDay"));
+      addBtn.textContent = "+";
+      addBtn.addEventListener("click", () => openQuickAddForDay(dayISO));
+
+      hdr.append(titleWrap, addBtn);
+      agendaWrap.appendChild(hdr);
+
+      if (totalCount === 0) {
+        const empty = document.createElement("div");
+        empty.className = "cal-mobile-agenda-empty";
+        const msg = document.createElement("p");
+        msg.textContent = t("mobileMonthEmptyDay");
+        const cta = document.createElement("button");
+        cta.type = "button";
+        cta.className = "secondary-btn btn-sm";
+        cta.textContent = `+ ${t("mobileMonthAddDay")}`;
+        cta.addEventListener("click", () => openQuickAddForDay(dayISO));
+        empty.append(msg, cta);
+        agendaWrap.appendChild(empty);
+        return;
+      }
+
+      const list = document.createElement("div");
+      list.className = "cal-mobile-agenda-list";
+
+      for (const ev of extEvents) {
+        const row = document.createElement("div");
+        row.className = "cal-mobile-agenda-item is-ext";
+        row.style.setProperty("--item-color", getThemeHex(ev.calendar_color));
+        const dot = document.createElement("span");
+        dot.className = "cal-mobile-agenda-dot";
+        const main = document.createElement("div");
+        main.className = "cal-mobile-agenda-main";
+        const tt = document.createElement("div");
+        tt.className = "cal-mobile-agenda-name";
+        tt.textContent = ev.title;
+        const meta = document.createElement("div");
+        meta.className = "cal-mobile-agenda-meta";
+        const timePart = !ev.all_day && ev.start_time
+          ? `${ev.start_time}${ev.end_time ? `–${ev.end_time}` : ""}`
+          : t("calExternalTag");
+        meta.textContent = `${ev.calendar_name} · ${timePart}`;
+        main.append(tt, meta);
+        row.append(dot, main);
+        list.appendChild(row);
+      }
+
+      const appendTaskRow = (task, isDeadlineOnly = false) => {
+        const listColor = getListVisualColor(task.list_id);
+        const row = document.createElement("div");
+        row.className = "cal-mobile-agenda-item"
+          + (task.completed ? " completed" : "")
+          + (isDeadlineOnly ? " is-deadline" : "")
+          + (state.selectedTaskId === task.id ? " selected" : "");
+        row.style.setProperty("--item-color", listColor);
+        row.addEventListener("click", () => selectTask(task.id));
+
+        const cb = document.createElement("button");
+        cb.type = "button";
+        cb.className = "task-checkbox" + (task.completed ? " checked" : "");
+        cb.setAttribute("aria-label", task.completed ? t("markIncompleteLabel") : t("markCompleteLabel"));
+        cb.addEventListener("click", (e) => {
+          e.stopPropagation();
+          toggleTaskCompleted(task);
+        });
+
+        const main = document.createElement("div");
+        main.className = "cal-mobile-agenda-main";
+        const tt = document.createElement("div");
+        tt.className = "cal-mobile-agenda-name";
+        tt.textContent = (isDeadlineOnly ? "⏳ " : "") + (task.important ? "★ " : "") + task.title;
+
+        const metaParts = [];
+        if (task.scheduled_time) metaParts.push(`🕒 ${task.scheduled_time}`);
+        if (task.duration_minutes) metaParts.push(I18n.formatDuration(task.duration_minutes, state.lang));
+        if (isDeadlineOnly || (task.deadline && task.deadline === dayISO)) metaParts.push(`⏳ ${t("deadlineLabel")}`);
+        const lst = task.list_id ? getListById(task.list_id) : null;
+        if (lst) metaParts.push(lst.name);
+
+        main.appendChild(tt);
+        if (metaParts.length) {
+          const meta = document.createElement("div");
+          meta.className = "cal-mobile-agenda-meta";
+          meta.textContent = metaParts.join(" · ");
+          main.appendChild(meta);
+        }
+
+        row.append(cb, main);
+        list.appendChild(row);
+      };
+
+      for (const task of dayTasks) appendTaskRow(task, false);
+      for (const task of dayDeadlines) appendTaskRow(task, true);
+
+      for (const { task, step } of daySteps) {
+        const listColor = getListVisualColor(task.list_id);
+        const row = document.createElement("div");
+        row.className = "cal-mobile-agenda-item is-step" + (step.completed ? " completed" : "");
+        row.style.setProperty("--item-color", listColor);
+        row.addEventListener("click", () => selectTask(task.id));
+
+        const cb = document.createElement("button");
+        cb.type = "button";
+        cb.className = "cal-step-cb" + (step.completed ? " checked" : "");
+        cb.textContent = step.completed ? "✓" : "";
+        cb.addEventListener("click", (e) => {
+          e.stopPropagation();
+          toggleStepCompleted(step);
+        });
+
+        const main = document.createElement("div");
+        main.className = "cal-mobile-agenda-main";
+        const tt = document.createElement("div");
+        tt.className = "cal-mobile-agenda-name";
+        tt.textContent = step.title;
+        const meta = document.createElement("div");
+        meta.className = "cal-mobile-agenda-meta";
+        meta.textContent = `↳ ${task.title}`;
+        main.append(tt, meta);
+        row.append(cb, main);
+        list.appendChild(row);
+      }
+
+      agendaWrap.appendChild(list);
+    };
+
+    for (const dayISO of days) {
+      const dt = parseISODate(dayISO);
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "cal-mobile-day-btn";
+      btn.dataset.dayIso = dayISO;
+      if (dt.getMonth() !== cursorMonth) btn.classList.add("other-month");
+      if (dt.getDay() === 0 || dt.getDay() === 6) btn.classList.add("weekend");
+      if (dayISO === today) btn.classList.add("is-today");
+      if (dayISO === state.calendarSelectedDay) btn.classList.add("is-selected");
+
+      const num = document.createElement("span");
+      num.className = "cal-mobile-day-num";
+      num.textContent = String(dt.getDate());
+      btn.appendChild(num);
+
+      const bundle = getDayBundle(dayISO);
+      const dotColors = [];
+      for (const tk of bundle.dayTasks) {
+        if (dotColors.length >= 3) break;
+        dotColors.push(tk.completed ? "var(--text-muted)" : getListVisualColor(tk.list_id));
+      }
+      for (const ev of bundle.extEvents) {
+        if (dotColors.length >= 3) break;
+        dotColors.push(getThemeHex(ev.calendar_color));
+      }
+      if (bundle.dayDeadlines.length && dotColors.length < 3) {
+        dotColors.push("var(--danger)");
+      }
+      if (bundle.daySteps.length && dotColors.length < 3) {
+        dotColors.push("var(--accent)");
+      }
+
+      const dotsWrap = document.createElement("span");
+      dotsWrap.className = "cal-mobile-dots";
+      for (const c of dotColors) {
+        const dot = document.createElement("span");
+        dot.className = "cal-mobile-dot";
+        dot.style.background = c;
+        dotsWrap.appendChild(dot);
+      }
+      btn.appendChild(dotsWrap);
+
+      btn.addEventListener("click", () => {
+        state.calendarSelectedDay = dayISO;
+        grid.querySelectorAll(".cal-mobile-day-btn.is-selected").forEach((el) => el.classList.remove("is-selected"));
+        btn.classList.add("is-selected");
+        renderAgenda(dayISO);
+      });
+
+      grid.appendChild(btn);
+    }
+
+    card.append(weekdaysRow, grid);
+    els.tasksContainer.append(card, agendaWrap);
+    renderAgenda(state.calendarSelectedDay);
+  }
+
   function renderCalendarView(filtered) {
     const today = todayISO();
     if (!state.calendarCursor) state.calendarCursor = today;
@@ -7442,7 +8168,7 @@
     // In Month view, keep the toolbar inside #tasks-container (with segmented Day|Week|Month and separated Steps toggle).
     if (!isTimeGrid) {
       const toolbar = document.createElement("div");
-      toolbar.className = "view-toolbar";
+      toolbar.className = "view-toolbar cal-month-legacy-toolbar";
 
       const navGroup = document.createElement("div");
       navGroup.className = "toolbar-group";
@@ -7662,6 +8388,11 @@
 
     if (state.calendarMode === "day" || state.calendarMode === "week") {
       renderTimeGridCalendarView(days, calFiltered, unscheduledForTimeGrid);
+      return;
+    }
+
+    if (window.innerWidth <= 768) {
+      renderMobileMonthCalendarView(days, cursorDt, calFiltered, today);
       return;
     }
 
@@ -8112,9 +8843,9 @@
   function renderTimelineView(filtered) {
     const today = todayISO();
     const rangeCfg = {
-      "2w": { days: 14, colW: 44 },
-      "1m": { days: 30, colW: 32 },
-      "3m": { days: 90, colW: 16 }
+      "2w": { days: 14, colW: 48 },
+      "1m": { days: 30, colW: 36 },
+      "3m": { days: 90, colW: 18 }
     };
     const cfg = rangeCfg[state.timelineRange] || rangeCfg["1m"];
     const startISO = state.timelineStart;
@@ -8234,7 +8965,9 @@
       cell.style.width = `${cfg.colW}px`;
       if (dt.getDay() === 0 || dt.getDay() === 6) cell.classList.add("weekend");
       if (dISO === today) cell.classList.add("is-today");
-      cell.textContent = cfg.colW >= 24 ? `${dt.getDate()}/${dt.getMonth() + 1}` : String(dt.getDate());
+      cell.textContent = cfg.colW >= 34
+        ? `${dt.getDate()}/${dt.getMonth() + 1}`
+        : (dt.getDate() === 1 ? `1/${dt.getMonth() + 1}` : String(dt.getDate()));
       daysHead.appendChild(cell);
     }
     headerRow.append(leftHead, daysHead);
@@ -10964,10 +11697,19 @@
       );
     } else {
       const wkEnd = addDaysISO(state.goalWeekStart, 6);
-      periodLabel.textContent = `${I18n.formatDueDate(state.goalWeekStart, state.lang)} – ${I18n.formatDueDate(wkEnd, state.lang)}`;
+      const formatCompactDayMo = (iso) => {
+        const mo = Number(iso.slice(5, 7));
+        const dy = Number(iso.slice(8, 10));
+        if (state.lang === "vi") return `${String(dy).padStart(2, "0")}/${String(mo).padStart(2, "0")}`;
+        const enMos = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+        return `${enMos[mo - 1] || mo} ${dy}`;
+      };
+      periodLabel.textContent = window.innerWidth <= 768
+        ? `${formatCompactDayMo(state.goalWeekStart)} – ${formatCompactDayMo(wkEnd)}`
+        : `${I18n.formatDueDate(state.goalWeekStart, state.lang)} – ${I18n.formatDueDate(wkEnd, state.lang)}`;
       const todayBtn = document.createElement("button");
       todayBtn.type = "button";
-      todayBtn.className = "toolbar-btn";
+      todayBtn.className = "toolbar-btn goals-week-today-btn";
       todayBtn.textContent = t("today");
       todayBtn.addEventListener("click", () => {
         state.goalWeekStart = getMondayOfWeekISO(todayISO());
@@ -10982,7 +11724,79 @@
       );
     }
 
-    host.append(horizonSeg, periodNav);
+    const hostLeft = document.createElement("div");
+    hostLeft.className = "goals-hdr-left";
+    hostLeft.append(periodNav);
+
+    const hostRight = document.createElement("div");
+    hostRight.className = "goals-hdr-right";
+
+    // Desktop Horizon Dropdown ([Year ▾] — Google Calendar style)
+    const horizonItems = [
+      { id: "year", label: t("goalHorizonYear") },
+      { id: "quarter", label: t("goalHorizonQuarter") },
+      { id: "month", label: t("goalHorizonMonth") },
+      { id: "week", label: t("goalHorizonWeek") }
+    ];
+    const activeHorizonItem = horizonItems.find((h) => h.id === horizon) || horizonItems[0];
+    const hDropWrap = document.createElement("div");
+    hDropWrap.className = "dropdown-wrap goals-horizon-dropdown-wrap";
+    const hDropBtn = document.createElement("button");
+    hDropBtn.type = "button";
+    hDropBtn.id = "btn-goals-horizon-dropdown";
+    hDropBtn.className = "toolbar-btn cal-mode-dropdown-btn goals-horizon-dropdown-btn";
+    hDropBtn.title = t("goalsHorizonTitle");
+    hDropBtn.setAttribute("aria-haspopup", "menu");
+    hDropBtn.setAttribute("aria-expanded", "false");
+    const hTxt = document.createElement("span");
+    hTxt.textContent = activeHorizonItem.label;
+    const hChev = document.createElement("span");
+    hChev.className = "cal-mode-chev";
+    hChev.setAttribute("aria-hidden", "true");
+    setTrustedSvg(hChev, "chevronDown");
+    hDropBtn.append(hTxt, hChev);
+
+    const hMenu = document.createElement("div");
+    hMenu.id = "goals-horizon-menu";
+    hMenu.className = "popover-menu cal-mode-menu hidden";
+    hMenu.setAttribute("role", "menu");
+    for (const h of horizonItems) {
+      const it = document.createElement("button");
+      it.type = "button";
+      it.className = "popover-item cal-mode-menu-item" + (horizon === h.id ? " active" : "");
+      it.setAttribute("role", "menuitem");
+      const sp = document.createElement("span");
+      sp.textContent = h.label;
+      it.appendChild(sp);
+      if (horizon === h.id) {
+        const chk = document.createElement("span");
+        chk.className = "cal-menu-check";
+        chk.textContent = "✓";
+        it.appendChild(chk);
+      }
+      it.addEventListener("click", async (e) => {
+        e.stopPropagation();
+        await flushNorthStarSave();
+        state.goalHorizon = h.id;
+        localStorage.setItem("localTodo.goalHorizon", h.id);
+        closeAllPopovers();
+        renderHeader();
+        renderTasks();
+      });
+      hMenu.appendChild(it);
+    }
+    hDropBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const willOpen = hMenu.classList.contains("hidden");
+      closeAllPopovers();
+      if (willOpen) {
+        hMenu.classList.remove("hidden");
+        hDropBtn.setAttribute("aria-expanded", "true");
+      }
+    });
+    hMenu.addEventListener("click", (e) => e.stopPropagation());
+    hDropWrap.append(hDropBtn, hMenu);
+    hostRight.appendChild(hDropWrap);
 
     if (horizon !== "year" && yearGoals.length > 1) {
       const allCollapsed = yearGoals.every((g) => state.collapsedGoals.has(g.id));
@@ -11000,7 +11814,7 @@
         renderHeader();
         renderTasks();
       });
-      host.appendChild(toggleAllBtn);
+      hostRight.appendChild(toggleAllBtn);
     }
 
     if (horizon === "year") {
@@ -11015,7 +11829,7 @@
           window.LifeCanvas.openStudio(state.goalYear);
         }
       });
-      host.appendChild(studioBtn);
+      hostRight.appendChild(studioBtn);
     }
 
     const newGoalBtn = document.createElement("button");
@@ -11024,7 +11838,10 @@
     newGoalBtn.className = "primary-btn goals-new-btn";
     newGoalBtn.textContent = `+ ${horizon === "year" ? t("visionNewBtn") : t("goalNewBtn")}`;
     newGoalBtn.addEventListener("click", () => openGoalModal(null));
-    host.appendChild(newGoalBtn);
+    hostRight.appendChild(newGoalBtn);
+
+    horizonSeg.classList.add("goals-mobile-only-seg");
+    host.append(horizonSeg, hostLeft, hostRight);
 
     const mainHeader = $("main-header");
     if (mainHeader && actionsEl && actionsEl.parentNode === mainHeader) {
@@ -11248,14 +12065,24 @@
       nsTitleInp.placeholder = t("visionNorthStarPlaceholder");
       nsTitleInp.setAttribute("aria-label", t("visionNorthStarEyebrow", state.goalYear));
 
-      const nsSubInp = document.createElement("input");
-      nsSubInp.type = "text";
+      const nsSubInp = document.createElement("textarea");
+      nsSubInp.rows = 1;
       nsSubInp.id = "vision-north-star-subtitle";
       nsSubInp.className = "north-star-subtitle-input";
       nsSubInp.maxLength = 500;
       nsSubInp.value = curVision.subtitle || "";
       nsSubInp.placeholder = t("visionSubtitlePlaceholder");
       nsSubInp.setAttribute("aria-label", t("visionSubtitlePlaceholder"));
+      const syncNsSubHeight = () => {
+        nsSubInp.style.height = "auto";
+        nsSubInp.style.height = `${Math.max(24, nsSubInp.scrollHeight)}px`;
+      };
+      nsSubInp.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          nsSubInp.blur();
+        }
+      });
 
       const scheduleNorthStarSave = () => {
         const targetYear = state.goalYear;
@@ -11285,12 +12112,16 @@
       };
 
       nsTitleInp.addEventListener("input", scheduleNorthStarSave);
-      nsSubInp.addEventListener("input", scheduleNorthStarSave);
+      nsSubInp.addEventListener("input", () => {
+        syncNsSubHeight();
+        scheduleNorthStarSave();
+      });
       nsTitleInp.addEventListener("blur", () => flushNorthStarSave());
       nsSubInp.addEventListener("blur", () => flushNorthStarSave());
 
       nsBlock.append(nsTop, nsTitleInp, nsSubInp);
       wrap.appendChild(nsBlock);
+      requestAnimationFrame(syncNsSubHeight);
 
       if (focusAreasList.length > 0) {
         const resStrip = document.createElement("section");
@@ -11516,14 +12347,7 @@
         areaOrderCounts.set(areaKey, areaOrderIdx + 1);
 
         const hasWhy = Boolean((goal.why || "").trim());
-        const hasProgress =
-          goalPct > 0 ||
-          (goal.sub_goals || []).some(
-            (sg) =>
-              sg.completed ||
-              (sg.metric_current || 0) > 0 ||
-              (sg.checkins && sg.checkins.length > 0)
-          );
+        const hasProgress = goalPct > 0;
 
         const card = document.createElement("article");
         card.className =
@@ -11913,13 +12737,19 @@
           sgName.className = "subgoal-title";
           sgName.textContent = sg.title;
 
-          const hBadge = document.createElement("span");
-          hBadge.className = "subgoal-horizon-badge";
-          hBadge.textContent = formatSubGoalHorizonBadge(sg);
+          const hBadgeTxt = formatSubGoalHorizonBadge(sg);
+          const sgTitleLow = String(sg.title || "").trim().toLowerCase();
+          const hBadgeLow = String(hBadgeTxt || "").trim().toLowerCase();
+          const dupHorizonBadge = Boolean(
+            hBadgeLow && (sgTitleLow.startsWith(`${hBadgeLow}:`) || sgTitleLow.startsWith(`${hBadgeLow} `) || sgTitleLow.startsWith(`${hBadgeLow}-`))
+          );
 
           const pctSpan = document.createElement("span");
           pctSpan.className = "subgoal-pct";
           pctSpan.textContent = `${pInfo.pct}%`;
+          const isHundredPctMetric = Boolean(
+            sg.metric_target && Number(sg.metric_target) === 100 && String(sg.metric_unit || "").trim() === "%"
+          );
 
           const sgEdit = document.createElement("button");
           sgEdit.type = "button";
@@ -11927,7 +12757,15 @@
           setTrustedSvg(sgEdit, "edit");
           sgEdit.addEventListener("click", () => openSubGoalModal(goal.id, sg));
 
-          topRow.append(chk, sgName, hBadge, pctSpan, sgEdit);
+          topRow.append(chk, sgName);
+          if (hBadgeTxt && !dupHorizonBadge) {
+            const hBadge = document.createElement("span");
+            hBadge.className = "subgoal-horizon-badge";
+            hBadge.textContent = hBadgeTxt;
+            topRow.appendChild(hBadge);
+          }
+          if (!isHundredPctMetric) topRow.appendChild(pctSpan);
+          topRow.appendChild(sgEdit);
           sgEl.appendChild(topRow);
 
           // Metric stepper if metric_target is set
@@ -11944,7 +12782,10 @@
             });
             const mVal = document.createElement("span");
             mVal.className = "subgoal-metric-val";
-            mVal.textContent = `${sg.metric_current || 0} / ${sg.metric_target} ${sg.metric_unit || ""}`.trim();
+            const uStr = String(sg.metric_unit || "").trim();
+            mVal.textContent = uStr === "%"
+              ? (Number(sg.metric_target) === 100 ? `${sg.metric_current || 0}%` : `${sg.metric_current || 0}/${sg.metric_target}%`)
+              : `${sg.metric_current || 0} / ${sg.metric_target}${uStr ? ` ${uStr}` : ""}`.trim();
             const plusBtn = document.createElement("button");
             plusBtn.type = "button";
             plusBtn.className = "metric-step-btn";
@@ -12274,6 +13115,7 @@
     // 1. Visual Hero Banner
     const hero = document.createElement("div");
     hero.className = "vision-detail-hero" + (goal.cover_image ? " has-cover" : "");
+    hero.style.setProperty("--goal-color", gColor);
     if (goal.cover_image) {
       const img = document.createElement("img");
       img.className = "vision-card-cover-img";
@@ -12299,14 +13141,23 @@
     areaPill.textContent = `${getGoalAreaIcon(goal.area)} ${getGoalAreaLabel(goal.area)} · ${goal.year}`;
     const topRight = document.createElement("div");
     topRight.className = "vision-card-top-right";
-    const closeBtn = document.createElement("button");
-    closeBtn.type = "button";
-    closeBtn.className = "vision-detail-close-btn";
-    closeBtn.setAttribute("aria-label", "Close");
-    closeBtn.textContent = "✕";
-    closeBtn.addEventListener("click", closeVisionDetailModal);
-    topRight.append(buildVisionRingSvg(goalPct), closeBtn);
+    if (goalPct > 0) {
+      topRight.appendChild(buildVisionRingSvg(goalPct));
+    }
     heroTop.append(areaPill, topRight);
+
+    // Pin close button directly onto .vision-detail-card outside scroll area so it stays visible while scrolling
+    const modalCard = root.parentElement;
+    if (modalCard) {
+      modalCard.querySelectorAll(":scope > .vision-detail-close-btn").forEach((el) => el.remove());
+      const closeBtn = document.createElement("button");
+      closeBtn.type = "button";
+      closeBtn.className = "vision-detail-close-btn";
+      closeBtn.setAttribute("aria-label", "Close");
+      closeBtn.textContent = "✕";
+      closeBtn.addEventListener("click", closeVisionDetailModal);
+      modalCard.appendChild(closeBtn);
+    }
 
     const heroHead = document.createElement("div");
     heroHead.className = "vision-card-headline";
@@ -12464,18 +13315,32 @@
           const sgName = document.createElement("span");
           sgName.className = "subgoal-title";
           sgName.textContent = sg.title;
-          const hBadge = document.createElement("span");
-          hBadge.className = "subgoal-horizon-badge";
-          hBadge.textContent = formatSubGoalHorizonBadge(sg);
+          const hBadgeTxt = formatSubGoalHorizonBadge(sg);
+          const sgTitleLow = String(sg.title || "").trim().toLowerCase();
+          const hBadgeLow = String(hBadgeTxt || "").trim().toLowerCase();
+          const dupHorizonBadge = Boolean(
+            hBadgeLow && (sgTitleLow.startsWith(`${hBadgeLow}:`) || sgTitleLow.startsWith(`${hBadgeLow} `) || sgTitleLow.startsWith(`${hBadgeLow}-`))
+          );
           const pctSpan = document.createElement("span");
           pctSpan.className = "subgoal-pct";
           pctSpan.textContent = `${pInfo.pct}%`;
+          const isHundredPctMetric = Boolean(
+            sg.metric_target && Number(sg.metric_target) === 100 && String(sg.metric_unit || "").trim() === "%"
+          );
           const sgEdit = document.createElement("button");
           sgEdit.type = "button";
           sgEdit.className = "icon-btn subgoal-edit-btn";
           setTrustedSvg(sgEdit, "edit");
           sgEdit.addEventListener("click", () => openSubGoalModal(goal.id, sg));
-          topRow.append(chk, sgName, hBadge, pctSpan, sgEdit);
+          topRow.append(chk, sgName);
+          if (hBadgeTxt && !dupHorizonBadge) {
+            const hBadge = document.createElement("span");
+            hBadge.className = "subgoal-horizon-badge";
+            hBadge.textContent = hBadgeTxt;
+            topRow.appendChild(hBadge);
+          }
+          if (!isHundredPctMetric) topRow.appendChild(pctSpan);
+          topRow.appendChild(sgEdit);
           sgEl.appendChild(topRow);
 
           if (sg.metric_target && sg.metric_target > 0) {
@@ -12491,7 +13356,10 @@
             });
             const mVal = document.createElement("span");
             mVal.className = "subgoal-metric-val";
-            mVal.textContent = `${sg.metric_current || 0} / ${sg.metric_target} ${sg.metric_unit || ""}`.trim();
+            const uStr = String(sg.metric_unit || "").trim();
+            mVal.textContent = uStr === "%"
+              ? (Number(sg.metric_target) === 100 ? `${sg.metric_current || 0}%` : `${sg.metric_current || 0}/${sg.metric_target}%`)
+              : `${sg.metric_current || 0} / ${sg.metric_target}${uStr ? ` ${uStr}` : ""}`.trim();
             const plusBtn = document.createElement("button");
             plusBtn.type = "button";
             plusBtn.className = "metric-step-btn";
@@ -12808,7 +13676,7 @@
       const dismissBtn = document.createElement("button");
       dismissBtn.type = "button";
       dismissBtn.className = "suggestion-dismiss-btn";
-      dismissBtn.textContent = "×";
+      setTrustedSvg(dismissBtn, "close");
       dismissBtn.title = t("suggestionsDismissTitle");
       dismissBtn.setAttribute("aria-label", t("suggestionsDismissTitle"));
       dismissBtn.addEventListener("click", (e) => {
@@ -12820,7 +13688,7 @@
       const addBtn = document.createElement("button");
       addBtn.type = "button";
       addBtn.className = "suggestion-add-btn";
-      addBtn.textContent = "+";
+      setTrustedSvg(addBtn, "plus");
       addBtn.title = t("addToMyDayTitle");
       addBtn.setAttribute("aria-label", t("addToMyDayTitle"));
       addBtn.addEventListener("click", (e) => {
@@ -12830,16 +13698,16 @@
         updateTask(task.id, { my_day_date: today });
       });
 
-      actions.append(dismissBtn, addBtn);
+      actions.append(addBtn, dismissBtn);
       item.append(info, actions);
       return item;
     };
 
     const groupMeta = {
-      recent_my_day: { icon: "↩️", label: t("suggestionsGroupRecent") },
-      weekly_focus: { icon: "📌", label: t("suggestionsGroupWeekly") },
-      upcoming: { icon: "⏰", label: t("suggestionsGroupUpcoming") },
-      important: { icon: "⭐", label: t("suggestionsGroupImportant") }
+      recent_my_day: { iconKey: "undo", label: t("suggestionsGroupRecent") },
+      weekly_focus: { iconKey: "pin", label: t("suggestionsGroupWeekly") },
+      upcoming: { iconKey: "clock", label: t("suggestionsGroupUpcoming") },
+      important: { iconKey: "star", label: t("suggestionsGroupImportant") }
     };
 
     if (sug.curatedCount === 0) {
@@ -12849,7 +13717,7 @@
       els.suggestionsList.appendChild(p);
     } else {
       for (const group of sug.groups) {
-        const meta = groupMeta[group.key] || { icon: "•", label: group.key };
+        const meta = groupMeta[group.key] || { iconKey: null, label: group.key };
         const section = document.createElement("div");
         section.className = "suggestion-group";
 
@@ -12857,7 +13725,8 @@
         header.className = "suggestion-group-header";
 
         const hText = document.createElement("span");
-        hText.textContent = `${meta.icon} ${meta.label}`;
+        hText.className = "suggestion-group-title";
+        setIconLabel(hText, meta.iconKey, meta.label);
         const hCount = document.createElement("span");
         hCount.className = "suggestion-group-count";
         hCount.textContent = String(group.items.length);
@@ -13613,6 +14482,10 @@
     if (document.activeElement !== els.detailTitleInput) {
       els.detailTitleInput.value = task.title;
     }
+    if (window.innerWidth > 768 && els.detailTitleInput) {
+      els.detailTitleInput.style.height = "auto";
+      els.detailTitleInput.style.height = `${els.detailTitleInput.scrollHeight}px`;
+    }
     els.detailStarBtn.className = "star-btn" + (task.important ? " starred" : "");
     els.detailStarBtn.textContent = task.important ? "★" : "☆";
 
@@ -14013,6 +14886,7 @@
     if (!els.addTaskSection) return;
     closeMobileSidebar();
     closeAllPopovers();
+    document.body.classList.add("mobile-add-open");
     els.addTaskSection.classList.remove("hidden");
     els.addTaskSection.classList.add("mobile-sheet-open");
     const bd = $("mobile-add-backdrop");
@@ -14028,6 +14902,7 @@
   }
 
   function closeMobileAddSheet() {
+    document.body.classList.remove("mobile-add-open");
     if (!els.addTaskSection) return;
     const wasOpen = els.addTaskSection.classList.contains("mobile-sheet-open");
     els.addTaskSection.classList.remove("mobile-sheet-open");
@@ -14086,10 +14961,13 @@
       menu.appendChild(d);
     };
 
-    addItem(`🧭 ${t("lcCompassBtnTitle")}`, () => {
+    const compassLabel = window.innerWidth <= 768
+      ? String(t("lcCompassBtnTitle") || "").replace(/\s*\([^)]*\)\s*$/, "")
+      : t("lcCompassBtnTitle");
+    addItem(`🧭 ${compassLabel}`, () => {
       const cBtn = $("btn-life-compass");
       if (window.LifeCanvas && typeof window.LifeCanvas.toggleCompassPopover === "function") {
-        window.LifeCanvas.toggleCompassPopover(cBtn || btn);
+        window.LifeCanvas.toggleCompassPopover(window.innerWidth <= 768 ? btn : (cBtn || btn));
       }
     });
     if (state.activeView === "goals" && (state.goalHorizon || "year") === "year") {
@@ -14100,7 +14978,13 @@
     addDivider();
 
     const isCalTG = isCalendarTimeGridActive();
-    if (isCalTG) {
+    const isAnyCalView = isCalTG || (
+      !state.searchQuery.trim() &&
+      state.activeView !== "weekly-report" &&
+      state.activeView !== "goals" &&
+      getViewMode() === "calendar"
+    );
+    if (isAnyCalView) {
       addItem(`✨ ${t("aiParseBtnLabel")}`, () => openAiParseModalFlow());
       const hasExtCals = (state.externalCalendars || []).length > 0;
       addItem(
@@ -14110,6 +14994,7 @@
           else {
             renderExternalCalendarsSettings();
             loadExternalCalendars();
+            syncMobileSettingsAccordions("settings-sec-calendars-wrap");
             els.settingsModal.classList.remove("hidden");
           }
         }
@@ -14190,7 +15075,12 @@
         } else {
           hidden = true;
         }
-      } else if (state.searchQuery.trim() || isArchivedCustom || state.activeView === "weekly-report") {
+      } else if (
+        state.searchQuery.trim() ||
+        isArchivedCustom ||
+        state.activeView === "weekly-report" ||
+        (getViewMode() === "calendar" && state.calendarMode === "month")
+      ) {
         hidden = true;
       } else if (state.activeView === "goals") {
         mode = "goal";
@@ -14849,10 +15739,46 @@
   }
 
   function closeAllPopovers() {
+    const isVisible = (el) => Boolean(el && !el.classList.contains("hidden"));
+    const trackedEls = [
+      els.viewModeMenu,
+      els.sortMenu,
+      els.bgPickerMenu,
+      els.listOptionsMenu,
+      $("cal-mode-menu"),
+      $("cal-more-menu"),
+      $("goals-horizon-menu"),
+      $("mobile-more-menu"),
+      els.contextMenu,
+      els.sidebarListPopover,
+      $("fluent-select-popover"),
+      $("fluent-date-popover"),
+      $("fluent-recurrence-popover"),
+      $("fluent-reminder-popover"),
+      $("nlp-hash-autocomplete"),
+      $("life-compass-popover")
+    ];
+    let closedAny = trackedEls.some(isVisible);
+    if (document.querySelector(".diary-portal-popover:not(.hidden), .triage-action-popover:not(.hidden), .mit-picker-popover:not(.hidden), .mit-slot-switch-popover:not(.hidden), .mit-replace-popover:not(.hidden), .cal-quick-add-popover:not(.hidden), .tg-quick-create-popover:not(.hidden)")) {
+      closedAny = true;
+    }
+
     els.viewModeMenu.classList.add("hidden");
     els.sortMenu.classList.add("hidden");
     els.bgPickerMenu.classList.add("hidden");
     els.listOptionsMenu.classList.add("hidden");
+    const calModeMenu = $("cal-mode-menu");
+    const calModeBtn = $("btn-cal-mode-dropdown");
+    if (calModeMenu) calModeMenu.classList.add("hidden");
+    if (calModeBtn) calModeBtn.setAttribute("aria-expanded", "false");
+    const calMoreMenu = $("cal-more-menu");
+    const calMoreBtn = $("btn-cal-more");
+    if (calMoreMenu) calMoreMenu.classList.add("hidden");
+    if (calMoreBtn) calMoreBtn.setAttribute("aria-expanded", "false");
+    const goalsHMenu = $("goals-horizon-menu");
+    const goalsHBtn = $("btn-goals-horizon-dropdown");
+    if (goalsHMenu) goalsHMenu.classList.add("hidden");
+    if (goalsHBtn) goalsHBtn.setAttribute("aria-expanded", "false");
     const mMoreMenu = $("mobile-more-menu");
     const mMoreBtn = $("btn-mobile-more");
     if (mMoreMenu) mMoreMenu.classList.add("hidden");
@@ -14870,6 +15796,7 @@
     if (window.LifeCanvas && typeof window.LifeCanvas.closeCompassPopover === "function") {
       window.LifeCanvas.closeCompassPopover();
     }
+    return closedAny;
   }
 
   function selectTask(taskId) {
@@ -15621,7 +16548,7 @@
       if (item.end_date || item.start_date) {
         const sp = document.createElement("span");
         sp.className = "meta-chip";
-        sp.textContent = `📅 ${I18n.formatDateRange(item.start_date, item.end_date, state.lang)}`;
+        setChipContent(sp, I18n.formatDateRange(item.start_date, item.end_date, state.lang), "calendar");
         meta.appendChild(sp);
       }
       if (item.deadline) {
@@ -16462,7 +17389,7 @@
       if (willOpen) els.viewModeMenu.classList.remove("hidden");
     });
 
-    els.viewModeMenu.querySelectorAll(".view-mode-opt").forEach((opt) => {
+    document.querySelectorAll(".view-mode-opt").forEach((opt) => {
       opt.addEventListener("click", () => {
         setViewSetting(getEffectiveViewKey(), { view_mode: opt.dataset.viewMode });
         closeAllPopovers();
@@ -16671,6 +17598,7 @@
         loadUpdateStatus();
         checkDiaryMigrateAvailability();
       }
+      syncMobileSettingsAccordions(null);
       els.settingsModal.classList.remove("hidden");
     });
     if (els.btnCloudLogout) {
@@ -16921,15 +17849,15 @@
 
     if (els.segStyleFluent) {
       els.segStyleFluent.addEventListener("click", () => {
-        state.designStyle = "fluent";
-        localStorage.setItem("localTodo.designStyle", "fluent");
+        state.designStyle = "glass";
+        localStorage.setItem("localTodo.designStyle", "glass");
         applyThemeAndAccent();
       });
     }
     if (els.segStyleMaterial) {
       els.segStyleMaterial.addEventListener("click", () => {
-        state.designStyle = "material";
-        localStorage.setItem("localTodo.designStyle", "material");
+        state.designStyle = "glass";
+        localStorage.setItem("localTodo.designStyle", "glass");
         applyThemeAndAccent();
       });
     }
@@ -16972,10 +17900,12 @@
     els.segLangVi.addEventListener("click", () => {
       state.lang = I18n.setLang("vi");
       renderAll();
+      renderUpdateUI();
     });
     els.segLangEn.addEventListener("click", () => {
       state.lang = I18n.setLang("en");
       renderAll();
+      renderUpdateUI();
     });
 
     els.switchNlp.addEventListener("click", () => {
@@ -17490,6 +18420,12 @@
       });
     }
 
+    els.detailTitleInput.addEventListener("input", () => {
+      if (window.innerWidth > 768) {
+        els.detailTitleInput.style.height = "auto";
+        els.detailTitleInput.style.height = `${els.detailTitleInput.scrollHeight}px`;
+      }
+    });
     els.detailTitleInput.addEventListener("keydown", (e) => {
       if (e.key === "Enter") {
         e.preventDefault();
@@ -17893,6 +18829,7 @@
         closeGoalModal();
         renderAiConfig();
         renderUnsplashConfig();
+        syncMobileSettingsAccordions("settings-sec-unsplash-wrap");
         els.settingsModal.classList.remove("hidden");
         setTimeout(() => {
           $("settings-sec-unsplash-wrap")?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -18320,7 +19257,7 @@
       }
 
       if (e.key === "Escape") {
-        closeAllPopovers();
+        if (closeAllPopovers()) return;
         if (els.lifeAreasModal && !els.lifeAreasModal.classList.contains("hidden")) {
           els.lifeAreasModal.classList.add("hidden");
         } else if (els.goalAiModal && !els.goalAiModal.classList.contains("hidden")) {
@@ -18680,6 +19617,10 @@
     const btnBannerLater = $("btn-banner-update-later");
 
     if (secTitle) secTitle.textContent = t("settingsSecUpdate");
+    if (btnCheck && (!updateState || updateState.state !== "checking")) {
+      btnCheck.textContent = t("updateCheckBtn");
+    }
+    if (btnApply) btnApply.textContent = t("updateApplyBtn");
     if (btnBannerLater) btnBannerLater.textContent = t("updateLaterBtn");
 
     if (isCloudMode() || isStaticMode() || !updateState || updateState.enabled === false) {
@@ -18852,8 +19793,71 @@
     }
   }
 
+  function initMobileSettingsAccordions() {
+    const body = document.querySelector(".settings-modal-body");
+    if (!body || body.dataset.mobileAccordionBound === "1") return;
+    body.dataset.mobileAccordionBound = "1";
+
+    const collapsibleIds = new Set([
+      "settings-sec-guide-wrap",
+      "settings-sec-ai-wrap",
+      "settings-sec-unsplash-wrap",
+      "settings-sec-calendars-wrap",
+      "settings-sec-remote-wrap",
+      "settings-sec-update-wrap"
+    ]);
+
+    body.querySelectorAll(".settings-section").forEach((sec) => {
+      const hasDataTitle = Boolean(sec.querySelector("#settings-sec-data"));
+      const isGuide = sec.id === "settings-sec-guide-wrap";
+      if (!collapsibleIds.has(sec.id) && !hasDataTitle) return;
+
+      let titleEl = sec.querySelector(".settings-section-title");
+      if (!titleEl && isGuide) {
+        const strong = sec.querySelector("#settings-guide-title");
+        titleEl = document.createElement("div");
+        titleEl.className = "settings-section-title settings-mobile-only-title";
+        titleEl.textContent = strong ? strong.textContent : "Life OS Guide";
+        sec.insertBefore(titleEl, sec.firstChild);
+      }
+      if (!titleEl) return;
+
+      sec.classList.add("is-mobile-accordion");
+      titleEl.setAttribute("role", "button");
+      titleEl.setAttribute("tabindex", "0");
+      titleEl.setAttribute("aria-expanded", "true");
+
+      const toggleSec = () => {
+        if (window.innerWidth > 768) return;
+        const collapsed = sec.classList.toggle("is-mobile-collapsed");
+        titleEl.setAttribute("aria-expanded", String(!collapsed));
+      };
+      titleEl.addEventListener("click", toggleSec);
+      titleEl.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          toggleSec();
+        }
+      });
+    });
+  }
+
+  function syncMobileSettingsAccordions(expandSectionId = null) {
+    initMobileSettingsAccordions();
+    const isMob = window.innerWidth <= 768;
+    const body = document.querySelector(".settings-modal-body");
+    if (!body) return;
+    body.querySelectorAll(".settings-section.is-mobile-accordion").forEach((sec) => {
+      const shouldExpand = !isMob || (expandSectionId && sec.id === expandSectionId);
+      sec.classList.toggle("is-mobile-collapsed", !shouldExpand);
+      const titleEl = sec.querySelector(".settings-section-title");
+      if (titleEl) titleEl.setAttribute("aria-expanded", String(Boolean(shouldExpand)));
+    });
+  }
+
   bindEvents();
   bindUpdateEvents();
+  initMobileSettingsAccordions();
   registerServiceWorker();
   renderAll();
   (async () => {

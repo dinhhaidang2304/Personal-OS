@@ -265,6 +265,7 @@
     mirror: `<svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="10" cy="9.2" rx="5.2" ry="6.2"/><path d="M8 6.8l2.6-2.4M7.6 10.2l4.4-4M7.2 17h5.6M10 15.4V17"/></svg>`,
     shield: `<svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.8l5.8 2.4v4.4c0 3.7-2.4 6.4-5.8 7.6-3.4-1.2-5.8-3.9-5.8-7.6V5.2L10 2.8z"/></svg>`,
     moon: `<svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15.8 12.6A6.5 6.5 0 017.4 4.2a6.6 6.6 0 108.4 8.4z"/></svg>`,
+    sunset: `<svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.2v3.2M8.3 5l1.7 1.7L11.7 5"/><path d="M5.4 13.4a4.6 4.6 0 019.2 0"/><path d="M2.8 13.4h14.4M5.2 16.4h9.6"/><path d="M4.2 8.2l1.1 1.1M15.8 8.2l-1.1 1.1"/></svg>`,
     sprout: `<svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 16.8V9.2"/><path d="M10 9.6C10 6.2 7.2 4 3.8 4c0 3.4 2.2 5.6 6.2 5.6z"/><path d="M10 11.4c0-3 2.5-5.2 6.2-5.2 0 3.2-2.2 5.2-6.2 5.2z"/></svg>`,
     pin: `<svg class="ui-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12.4 3.6l4 4-2.2 2.2.8 3.6-2.4-1.2-3.4 3.4-1.2-1.2 3.4-3.4-1.2-2.4 3.6.8z"/><path d="M6.8 13.2L3.5 16.5"/></svg>`
   };
@@ -314,7 +315,7 @@
   // CORE HELPERS & API
   // =========================================================================
   function bridge() { return window.LocalTodoBridge || null; }
-  function isEn() { return document.documentElement.lang === "en"; }
+  function isEn() { return window.TodoI18n ? window.TodoI18n.getLang() === "en" : (document.documentElement.lang !== "vi"); }
   function L(vi, en) { return isEn() ? en : vi; }
   function isDark() { return document.body.dataset.theme === "dark"; }
   function esc(str) {
@@ -441,19 +442,23 @@
   function formatDateHeading(iso) {
     const [y, m, d] = iso.split("-").map(Number);
     const dt = new Date(Date.UTC(y, m - 1, d));
-    const compact = window.innerWidth <= 480;
+    const compact = window.innerWidth <= 768;
+    const sameYear = String(y) === TODAY.slice(0, 4);
     if (isEn()) {
       const days = compact
         ? ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
         : ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
       const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
       return compact
-        ? `${days[dt.getUTCDay()]}, ${months[m - 1]} ${d}`
+        ? `${days[dt.getUTCDay()]}, ${months[m - 1]} ${d}${sameYear ? "" : `, ${y}`}`
         : `${days[dt.getUTCDay()]}, ${months[m - 1]} ${d}, ${y}`;
     }
     const days = compact
       ? ["CN", "T2", "T3", "T4", "T5", "T6", "T7"]
       : ["Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
+    if (compact) {
+      return `${days[dt.getUTCDay()]}, ${String(d).padStart(2, "0")}/${String(m).padStart(2, "0")}${sameYear ? "" : `/${y}`}`;
+    }
     return `${days[dt.getUTCDay()]}, ${String(d).padStart(2, "0")}/${String(m).padStart(2, "0")}/${y}`;
   }
 
@@ -1078,10 +1083,15 @@
   function syncSearchPlaceholder() {
     const inp = document.getElementById("search-input");
     if (!inp) return;
+    const isMob = window.innerWidth <= 768;
     if (state.mode === "reflect") {
-      inp.placeholder = I18n ? I18n.t("diarySearchPlaceholder") : L("Tìm nhật ký & tổng kết... (Ctrl+K)", "Search notes & reviews... (Ctrl+K)");
+      inp.placeholder = I18n
+        ? I18n.t(isMob ? "mobileDiarySearchPlaceholder" : "diarySearchPlaceholder")
+        : (isMob ? L("Tìm nhật ký & tổng kết...", "Search notes & reviews...") : L("Tìm nhật ký... (Ctrl+K)", "Search journal... (Ctrl+K)"));
     } else {
-      inp.placeholder = I18n ? I18n.t("searchPlaceholder") : L("Tìm kiếm... (Ctrl+K)", "Search... (Ctrl+K)");
+      inp.placeholder = I18n
+        ? I18n.t(isMob ? "mobileSearchPlaceholder" : "searchPlaceholder")
+        : (isMob ? L("Tìm kiếm...", "Search...") : L("Tìm kiếm... (Ctrl+K)", "Search... (Ctrl+K)"));
     }
   }
 
@@ -1109,7 +1119,7 @@
       sw.innerHTML = `
         <div class="fluent-segmented" role="tablist" aria-label="Workspace mode">
           <button type="button" class="fluent-seg-btn ${state.mode === "work" ? "active" : ""}" data-ws-mode="work">${SVGS.checkBox} <span>${I18n ? I18n.t("diaryModeTasks") : L("Công việc", "Tasks")}</span></button>
-          <button type="button" class="fluent-seg-btn ${state.mode === "reflect" ? "active" : ""}" data-ws-mode="reflect">${SVGS.journal} <span>${I18n ? I18n.t("diaryModeReflect") : L("Sổ phản tư", "Reflect")}</span></button>
+          <button type="button" class="fluent-seg-btn ${state.mode === "reflect" ? "active" : ""}" data-ws-mode="reflect">${SVGS.journal} <span>${I18n ? I18n.t("diaryModeReflect") : L("Sổ phản tư", "Reflection")}</span></button>
         </div>
       `;
       sw.querySelectorAll("[data-ws-mode]").forEach((btn) => {
@@ -1283,7 +1293,7 @@
     const wrapLbl = I18n ? I18n.t("eveningWrapupBtn") : L("Khép ngày", "Wrap Up");
     if (wrapChip.dataset.renderKey !== wrapLbl) {
       wrapChip.dataset.renderKey = wrapLbl;
-      wrapChip.innerHTML = `<span class="wrapup-moon-ic" aria-hidden="true">${SVGS.moon}</span><span>${esc(wrapLbl)}</span>`;
+      wrapChip.innerHTML = `<span class="wrapup-moon-ic" aria-hidden="true">${SVGS.sunset}</span><span>${esc(wrapLbl)}</span>`;
     }
   }
 
@@ -1464,7 +1474,7 @@
       rightWrap.className = "diary-hdr-daily-actions";
       rightWrap.innerHTML = `
         <button type="button" class="diary-btn diary-wrapup-hdr-btn ${state.eveningWrapupOpen ? "active" : ""}" id="btn-d-evening-wrapup" title="Alt + E">
-          <span aria-hidden="true">${SVGS.moon}</span>
+          <span aria-hidden="true">${SVGS.sunset}</span>
           <span>${esc(wrapBtnLbl)}</span>
           ${wrapHasDone ? `<span class="diary-wrapup-done-tick" title="${esc(L("Đã có Khép ngày / MITs ngày mai", "Wrap-up or tomorrow's MITs ready"))}">✓</span>` : ""}
         </button>
@@ -1708,7 +1718,7 @@
         `).join("") : `<div style="font-size:12.5px;color:var(--text-muted)">${L("Chưa tạo thói quen lối sống trong Mục tiêu.", "No lifestyle habits set under Goals yet.")}</div>`}
       </div>
       <div>
-        <div class="drawer-sec-title">📅 ${L("Lịch sự kiện (.ics)", "Calendar Events (.ics)")}</div>
+        <div class="drawer-sec-title"><svg class="meta-svg-ic" viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> ${L("Lịch sự kiện (.ics)", "Calendar Events (.ics)")}</div>
         ${ctx.external_events.length ? ctx.external_events.map((ev) => `
           <div class="drawer-item-row">
             <span style="flex:1;min-width:0">${ev.start_time ? `<strong>${esc(ev.start_time)}</strong> ` : ""}${esc(ev.title)}</span>
@@ -1985,8 +1995,8 @@
   const DEFAULT_DAILY_WRAPUP_PROMPTS = [
     {
       id: "highlight",
-      vi: "1. Hôm nay có sự kiện nổi bật nào bạn nhớ nhất? (Vì sao? Cảm xúc, suy nghĩ, hành động của bạn là gì? Có nhu cầu hay thông điệp gì ở phía dưới sự kiện đó?)",
-      en: "1. What standout moment from today stays with you most? (Why? What were your feelings, thoughts, and actions? What underlying need or message sat beneath it?)"
+      vi: "1. Hôm nay có sự kiện nổi bật nào bạn nhớ nhất? Vì sao? Cảm xúc, suy nghĩ, hành động của bạn là gì, và có nhu cầu hay thông điệp gì ẩn phía dưới?",
+      en: "1. What standout moment from today stays with you most? Why — what were your feelings, thoughts, and actions, and what underlying need or message sat beneath it?"
     },
     {
       id: "different",
@@ -2575,7 +2585,7 @@
     card.innerHTML = `
       <div class="ew-header">
         <div class="ew-header-left">
-          <h3 class="ew-title">${SVGS.moon} ${esc(L("Khép ngày & Chốt 3 MITs ngày mai", "Evening Wrap-up & Tomorrow's 3 MITs"))}</h3>
+          <h3 class="ew-title">${SVGS.sunset} ${esc(L("Khép ngày & Chốt 3 MITs ngày mai", "Evening Wrap-up & Tomorrow's 3 MITs"))}</h3>
           <span class="ew-sub">${esc(L("Nghi thức 5–15 phút · Tự động lưu thành tờ ghi chú ngày này", "5–15 min closing ritual · Auto-saved as today's wrap-up note"))}</span>
         </div>
         <div class="ew-header-actions">
@@ -2764,18 +2774,41 @@
       root.appendChild(banner);
     }
 
-    if (state.eveningWrapupOpen) {
-      renderEveningWrapupCard(root);
-    }
-
     const wrapRef = getWrapupSourceRef(state.currentDate);
     const allNotes = state.dayBundle?.notes || [];
     const notes = state.eveningWrapupOpen
       ? allNotes.filter((n) => n && n.source_ref !== wrapRef)
       : allNotes;
 
+    if (state.eveningWrapupOpen) {
+      const split = document.createElement("div");
+      split.className = "daily-desk-split " + (notes.length > 0 ? "has-notes" : "no-notes");
+
+      if (notes.length > 0) {
+        const notesPane = document.createElement("div");
+        notesPane.className = "daily-split-notes";
+        const notesHdr = document.createElement("div");
+        notesHdr.className = "daily-split-notes-hdr";
+        notesHdr.textContent = L(`Ghi chú hôm nay (${notes.length})`, `Today's Notes (${notes.length})`);
+        notesPane.appendChild(notesHdr);
+
+        const desk = document.createElement("div");
+        desk.className = "notes-desk in-split";
+        notes.forEach((note) => desk.appendChild(buildStickyNoteElement(note, { mode: "daily" })));
+        notesPane.appendChild(desk);
+        split.appendChild(notesPane);
+      }
+
+      const wrapPane = document.createElement("div");
+      wrapPane.className = "daily-split-wrapup";
+      renderEveningWrapupCard(wrapPane);
+      split.appendChild(wrapPane);
+
+      root.appendChild(split);
+      return;
+    }
+
     if (!notes.length) {
-      if (state.eveningWrapupOpen) return;
       const empty = document.createElement("div");
       empty.className = "notes-desk single-note";
       empty.innerHTML = `
@@ -2784,7 +2817,7 @@
           <p style="font-size:13.5px;color:var(--paper-ink-soft);max-width:420px;margin:0 0 16px">${L("Viết tự do bất kỳ điều gì đang trong đầu — không biểu mẫu, không áp lực.", "Write freely whatever is on your mind — no rigid forms, zero friction.")}<span class="kbd-hint"> ${L("(Bấm Alt + Q bất cứ lúc nào)", "(Press Alt + Q anytime)")}</span></p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
             <button type="button" class="diary-btn primary" id="btn-empty-new-note">${SVGS.plus} ${L("Mở tờ giấy đầu tiên", "Start First Note")}</button>
-            <button type="button" class="diary-btn" id="btn-empty-wrapup">${SVGS.moon} ${L("Khép ngày & Chốt 3 MITs ngày mai", "Evening Wrap-up & Tomorrow's MITs")}</button>
+            <button type="button" class="diary-btn" id="btn-empty-wrapup">${SVGS.sunset} ${L("Khép ngày & Chốt 3 MITs ngày mai", "Evening Wrap-up & Tomorrow's MITs")}</button>
           </div>
         </div>
       `;
@@ -3277,7 +3310,32 @@
   function renderPixelsShelf(root) {
     const px = state.pixelsCache || { year: state.pixelYear, days: {}, months: [] };
     const yr = px.year || state.pixelYear;
+    const enMonths = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     const rows = [];
+
+    const curYr = Number(TODAY.slice(0, 4));
+    const totalWritten = Number(px.total_days || Object.keys(px.days || {}).length || 0);
+    if (yr === curYr && totalWritten <= 5) {
+      const prevYr = yr - 1;
+      const hintBanner = document.createElement("div");
+      hintBanner.className = "rev-recent-ended-banner";
+      hintBanner.innerHTML = `
+        <span>⏪ ${esc(L(`Năm ${yr} mới bắt đầu (${totalWritten} ngày). Xem trọn bức tranh năm ${prevYr}?`, `${yr} just started (${totalWritten} days). View full ${prevYr} Year in Pixels?`))}</span>
+        <button type="button" class="rev-recent-ended-btn" id="btn-px-jump-prev-year">${esc(L(`Xem năm ${prevYr} →`, `View ${prevYr} →`))}</button>
+      `;
+      hintBanner.querySelector("#btn-px-jump-prev-year")?.addEventListener("click", () => {
+        state.pixelYear = prevYr;
+        loadAndRenderReflectionMode();
+      });
+      root.appendChild(hintBanner);
+    }
+
+    const dayMarks = new Set([1, 5, 10, 15, 20, 25, 31]);
+    let headerCells = "";
+    for (let d = 1; d <= 31; d++) {
+      headerCells += `<span class="pixel-day-num">${dayMarks.has(d) ? d : ""}</span>`;
+    }
+    rows.push(`<div class="pixel-row pixel-header-row" aria-hidden="true"><span class="pixel-month-lbl"></span><div class="pixel-days">${headerCells}</div></div>`);
 
     for (let m = 1; m <= 12; m++) {
       const dim = new Date(Date.UTC(yr, m, 0)).getUTCDate();
@@ -3294,7 +3352,8 @@
           cells += `<button type="button" class="pixel-cell" data-px="${iso}" title="${d}/${m}/${yr}"></button>`;
         }
       }
-      rows.push(`<div class="pixel-row"><span class="pixel-month-lbl">T${m}</span><div class="pixel-days">${cells}</div></div>`);
+      const mLbl = isEn() ? enMonths[m - 1] : `T${m}`;
+      rows.push(`<div class="pixel-row"><span class="pixel-month-lbl">${mLbl}</span><div class="pixel-days">${cells}</div></div>`);
     }
 
     const c1 = document.createElement("section");
@@ -3329,7 +3388,8 @@
         const gp = tot ? Math.round(((qd.green || 0) / tot) * 100) : 0;
         const rp = tot ? Math.round(((qd.red || 0) / tot) * 100) : 0;
         const bp = tot ? Math.max(0, 100 - yp - gp - rp) : 0;
-        return `<div class="month-balance-row"><span style="font-size:12.5px;font-weight:600;min-width:68px">${L("Tháng", "Month")} ${mt.month}</span><div class="month-stacked-bar"><span style="width:${yp}%;background:var(--mm-yellow)"></span><span style="width:${gp}%;background:var(--mm-green)"></span><span style="width:${rp}%;background:var(--mm-red)"></span><span style="width:${bp}%;background:var(--mm-blue)"></span></div><span style="font-size:12px;color:var(--text-muted);min-width:62px;text-align:right">${mt.days_written || 0} ${L("ngày", "d")}</span></div>`;
+        const moDisp = isEn() ? enMonths[mt.month - 1] : `Tháng ${mt.month}`;
+        return `<div class="month-balance-row"><span style="font-size:12.5px;font-weight:600;min-width:68px">${moDisp}</span><div class="month-stacked-bar"><span style="width:${yp}%;background:var(--mm-yellow)"></span><span style="width:${gp}%;background:var(--mm-green)"></span><span style="width:${rp}%;background:var(--mm-red)"></span><span style="width:${bp}%;background:var(--mm-blue)"></span></div><span style="font-size:12px;color:var(--text-muted);min-width:62px;text-align:right">${mt.days_written || 0} ${L("ngày", "d")}</span></div>`;
       }).join("")}
     `;
     root.append(c1, c2);
